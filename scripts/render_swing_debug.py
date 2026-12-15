@@ -21,8 +21,10 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import math
+from html import escape
 from pathlib import Path
 from typing import Any
 
@@ -196,23 +198,41 @@ def _payload(bundle: dict, source_frames: list[np.ndarray]) -> dict:
         head_xy = detection.get("bat_head_position")
         head = point(head_xy, space)
         line = None
+        geometry = "center only; bat orientation or length unavailable"
         if center is not None and head is not None:
             line = [[2 * c - h for c, h in zip(center, head)], head]
-        elif center is not None and _number(detection.get("length_pixels")):
+            geometry = "line reconstructed from detection; endpoints are not new observations"
+        elif center is not None and _number(detection.get("length_pixels")) and detection["length_pixels"] > 0:
             angle = detection.get("orientation_angle")
-            if _number(angle):
+            # The legacy wrist-only estimator encodes unknown orientation as
+            # zero, with no head point. Do not invent a horizontal bat for that
+            # normalized prediction. A supplied head still resolves geometry.
+            unknown_wrist_orientation = (
+                space == "normalized" and detection.get("is_predicted")
+                and _number(angle) and angle % 360 == 0
+            )
+            if unknown_wrist_orientation:
+                geometry = "center only; headless normalized prediction has no confirmed orientation"
+            elif _number(angle):
                 x, y = center_xy[:2]
+                length = detection["length_pixels"]
                 if space == "normalized":
                     x, y = x * width, y * height
-                radius = detection["length_pixels"] / 2
+                    # WristBatEstimator's normalized length is a fraction of
+                    # canvas height, despite the historical length_pixels name.
+                    length *= height
+                radius = length / 2
                 dx, dy = radius * math.cos(math.radians(angle)), radius * math.sin(math.radians(angle))
                 line = [point([x - dx, y - dy], "pixel"), point([x + dx, y + dy], "pixel")]
+                geometry = "line reconstructed from detection; endpoints are not new observations"
+        elif head is not None:
+            geometry = "supplied head only; no line geometry"
         if center is not None or head is not None:
             target["bat"].append({
                 "center": center, "head": head, "line": line,
                 "predicted": bool(detection.get("is_predicted")),
                 "confidence": detection.get("confidence"),
-                "geometry": "line reconstructed from detection; endpoints are not new observations",
+                "geometry": geometry,
             })
 
     engine_bat = accuracy.get("bat") or {}
@@ -281,21 +301,60 @@ def _payload(bundle: dict, source_frames: list[np.ndarray]) -> dict:
         "events": events, "candidates": accuracy.get("candidates", {}),
         "ground_truth_events": bundle.get("ground_truth_events", []),
         "diagnostics": {**(accuracy.get("diagnostics") or {}),
+                        "analysis_scope": accuracy.get("analysis_scope"),
                         "engine_status": accuracy.get("status"),
                         "engine_reason": accuracy.get("reason"),
                         "learned_phase_status": learned.get("status"),
                         "learned_phase_reason": learned.get("reason")},
         "engine_version": accuracy.get("schema_version", "unavailable"),
         "has_refined": any(f["refined"] for f in frames),
+        "source_verification": {
+            "status": "unverified",
+            "reason": (
+                "Source identity unverified: no media_sha256 in the bundle."
+                if "media_sha256" not in bundle else
+                "Source identity unverified: decoded frames were supplied without source-file verification."
+            ),
+        },
     }
 
 
-def render_debug(bundle: dict, source_frames: list[np.ndarray], output: Path) -> None:
-    """Write a standalone synchronized HTML review; does not alter the bundle."""
-    payload = _payload(bundle, source_frames)
+def _write_debug(payload: dict, output: Path) -> None:
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(_HTML.replace("__SWING_DATA__", _script_json(payload)), encoding="utf-8")
+    html = _HTML.replace("__SOURCE_VERIFICATION__", escape(payload["source_verification"]["reason"]))
+    output.write_text(html.replace("__SWING_DATA__", _script_json(payload)), encoding="utf-8")
+
+
+def render_debug(bundle: dict, source_frames: list[np.ndarray], output: Path) -> None:
+    """Write an offline review from decoded frames, without claiming file verification.
+
+    Frames alone cannot verify an encoded media hash. Use the CLI to verify the
+    source file against the bundle's media_sha256 before decoding.
+    """
+    _write_debug(_payload(bundle, source_frames), output)
+
+
+def _verify_source_media(bundle: dict, video: Path) -> dict:
+    """Match encoded media bytes before OpenCV sees them; never trust a status field."""
+    if "media_sha256" not in bundle:
+        return {
+            "status": "unverified",
+            "reason": "Source identity unverified: no media_sha256 in the bundle.",
+        }
+    expected = bundle["media_sha256"]
+    if (not isinstance(expected, str) or len(expected) != 64
+            or any(c not in "0123456789abcdefABCDEF" for c in expected)):
+        raise ValueError("Bundle media_sha256 must be a 64-character SHA-256 hex digest")
+    with video.open("rb") as source:
+        actual = hashlib.file_digest(source, "sha256").hexdigest()
+    if actual != expected.lower():
+        raise ValueError("Source video media_sha256 does not match the analysis bundle")
+    return {
+        "status": "verified",
+        "reason": "Source identity verified: media SHA-256 matches the bundle (checked before decoding).",
+        "media_sha256": actual,
+    }
 
 
 _HTML = r'''<!doctype html>
@@ -307,6 +366,7 @@ _HTML = r'''<!doctype html>
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,sans-serif}main{max-width:1700px;margin:auto;padding:24px}h1{font-size:24px;margin:0}h2{font-size:16px;margin:0 0 10px}h3{font-size:14px;margin:0 0 8px}.muted{color:var(--muted)}header{display:flex;gap:20px;align-items:baseline;justify-content:space-between}section,.pane{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:16px}.panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pane{min-width:0}.pane canvas{width:100%;height:auto;background:#06090d;border-radius:4px}button,select,input[type=number]{font:inherit;background:#26364a;color:var(--ink);border:1px solid #526581;border-radius:5px;padding:6px 10px}button{cursor:pointer}button:hover{background:#354b65}input[type=range]{width:100%;accent-color:var(--cyan)}.controls,.legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.readout{font-size:18px;font-variant-numeric:tabular-nums;margin:10px 0}.legend{font-size:12px;color:var(--muted);margin-top:10px}.cyan{color:var(--cyan)}.orange{color:var(--orange)}.green{color:var(--green)}.purple{color:var(--purple)}.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plot canvas{display:block;width:100%;height:160px;cursor:crosshair}.plot small{display:block;color:var(--muted)}#phaseCanvas{width:100%;height:105px;display:block;cursor:crosshair}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}.card{background:#101b28;border:1px solid var(--line);border-radius:7px;padding:12px}.card button{font-size:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);max-height:300px;overflow:auto;font-size:12px}summary{cursor:pointer;color:var(--muted)}.note{color:var(--orange);min-height:22px}.marker-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}label{cursor:pointer}table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:5px;text-align:left;border-bottom:1px solid var(--line)}.table-wrap{overflow:auto;max-height:260px}@media(max-width:900px){.panes{grid-template-columns:1fr}.plots{grid-template-columns:1fr}header{display:block}}
 </style></head><body><main>
 <header><div><h1>MySwing · accuracy review</h1><div id="clip" class="muted"></div></div><div class="muted">Local artifact · no network requests</div></header>
+<div id="sourceVerification" class="note" role="status">__SOURCE_VERIFICATION__</div>
 <section><div class="controls"><button id="previous" aria-label="Previous analyzed frame">←</button><button id="play">Play</button><button id="next" aria-label="Next analyzed frame">→</button><label>Source frame <input id="sourceInput" type="number" min="0" style="width:95px"></label><button id="go">Go to exact frame</button><label><input type="checkbox" id="poseToggle" checked> Pose</label><label><input type="checkbox" id="batToggle" checked> Bat</label><label><input type="checkbox" id="trailToggle"> Trails (last 20 samples)</label><label>Joint <select id="joint"></select></label></div>
 <div id="readout" class="readout"></div><input id="scrubber" type="range" min="0" value="0" aria-label="Analyzed frame"><div id="timeNote" class="muted"></div><div id="notice" class="note" role="status"></div><small class="muted">Arrow keys: one analyzed sample · Shift + arrow: 10 · Home / End · Space: playback. Displayed source IDs remain exact when sampling is uneven.</small></section>
 <div class="panes"><div class="pane"><h2>Original source</h2><canvas id="original"></canvas></div><div class="pane"><h2>Raw pose + bat evidence</h2><canvas id="raw"></canvas></div><div class="pane"><h2 id="refinedTitle">Refined pose + bat evidence</h2><canvas id="refined"></canvas></div></div>
@@ -345,11 +405,12 @@ function eventSource(e){if(finite(e.source_frame))return e.source_frame;if(Numbe
 function drawPhases(){const{ctx,w,h}=canvas('phaseCanvas',105);ctx.font='11px system-ui';ctx.fillStyle='#aabacf';ctx.fillText('Legacy',0,24);ctx.fillText('Events',0,60);ctx.fillText('Labels',0,93);for(const [i,r]of D.legacy_ranges.entries()){const x=xAt(r.start,w),end=xAt(r.end,w);ctx.fillStyle=colors[i%colors.length]+'66';ctx.fillRect(x,10,Math.max(3,end-x),22);ctx.fillStyle='#fff';ctx.fillText(r.name,x+3,25);}for(const e of Object.values(D.events)){const source=eventSource(e);if(finite(source)){ctx.fillStyle='#55deef';ctx.fillRect(xAt(source,w)-1,43,3,22);}}for(const e of D.ground_truth_events){const start=finite(e.source_frame)?e.source_frame:e.source_frame_start,end=finite(e.source_frame_end)?e.source_frame_end:start;if(finite(start)){ctx.fillStyle='#9ce49e77';ctx.fillRect(xAt(start,w)-1,77,Math.max(3,xAt(end,w)-xAt(start,w)),22);}}ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(xAt(sourceIds[index],w),0);ctx.lineTo(xAt(sourceIds[index],w),h);ctx.stroke();}
 function attachEvidence(parent,value){const details=node('details'),summary=node('summary','Evidence / full record'),pre=node('pre',JSON.stringify(value,null,2));details.append(summary,pre);parent.append(details);}
 function cards(){el('eventCards').replaceChildren();for(const[name,e]of Object.entries(D.events)){const card=node('div',undefined,'card');card.append(node('h3',name),node('div','Status: '+(e.status||'unspecified'),'muted'));const source=eventSource(e);if(finite(source)){const b=node('button','Source '+source+' · score '+(finite(e.score)?e.score.toFixed(3):'unavailable'));b.addEventListener('click',()=>seekSource(source));card.append(b);}card.append(node('p',e.reason||'No additional reason provided.'));if(e.temporal_support)card.append(node('small','Support '+e.temporal_support.source_frame_start+'–'+e.temporal_support.source_frame_end+' · '+e.temporal_support.kind,'muted'));attachEvidence(card,e);el('eventCards').append(card);}if(!Object.keys(D.events).length)el('eventCards').append(node('p','No new-engine event result in this bundle.','muted'));for(const[name,records]of Object.entries(D.candidates)){const card=node('div',undefined,'card');card.append(node('h3',name));for(const e of Array.isArray(records)?records:[]){const source=eventSource(e)??e.source_frame_start;if(finite(source)){const b=node('button','Source '+source+(finite(e.score)?' · '+e.score.toFixed(3):''));b.addEventListener('click',()=>seekSource(source));card.append(b);}}attachEvidence(card,records);el('candidateCards').append(card);}for(const e of D.ground_truth_events){const start=finite(e.source_frame)?e.source_frame:e.source_frame_start,kind=e.label_kind||e.provenance||'unknown provenance';const b=node('button',(e.name||e.event||'reference')+' · '+kind+(finite(start)?' · source '+start:''));if(finite(start))b.addEventListener('click',()=>seekSource(start));el('referenceList').append(b);}el('referenceNote').textContent=D.ground_truth_events.length?'Reference labels retain their supplied definitions. Public phase proxies are not physical-contact truth.':'No reference event labels supplied; these plots alone do not measure accuracy.';el('diagnostics').textContent=JSON.stringify(D.diagnostics,null,2);}
-function observations(){const frame=F[index],a=new Map(frame.raw.map(p=>[p.name,p])),b=new Map(frame[refinedKey()].map(p=>[p.name,p]));el('jointTable').replaceChildren();for(const name of D.joint_names){const p=a.get(name),q=b.get(name),row=node('tr');const flags=q?['interpolated','corrected','ambiguous'].filter(k=>q[k]).concat(q.usable===false?['unusable']:[]):[];for(const text of [name,xyText(p),xyText(q),q&&finite(q.confidence)?q.confidence.toFixed(3):'unavailable',flags.join(', ')||'—'])row.append(node('td',text));el('jointTable').append(row);}el('batDetails').textContent=frame.bat.length?frame.bat.map(b=>(b.predicted?'Predicted/proxy bat':'Image-observed bat line')+' · confidence '+(finite(b.confidence)?b.confidence.toFixed(3):'unknown')).join(' | '):'No bat evidence at this source frame.';}
+function observations(){const frame=F[index],a=new Map(frame.raw.map(p=>[p.name,p])),b=new Map(frame[refinedKey()].map(p=>[p.name,p]));el('jointTable').replaceChildren();for(const name of D.joint_names){const p=a.get(name),q=b.get(name),row=node('tr');const flags=q?['interpolated','corrected','ambiguous'].filter(k=>q[k]).concat(q.usable===false?['unusable']:[]):[];for(const text of [name,xyText(p),xyText(q),q&&finite(q.confidence)?q.confidence.toFixed(3):'unavailable',flags.join(', ')||'—'])row.append(node('td',text));el('jointTable').append(row);}el('batDetails').textContent=frame.bat.length?frame.bat.map(b=>(b.predicted?'Predicted/proxy bat':'Image-observed bat evidence')+' · confidence '+(finite(b.confidence)?b.confidence.toFixed(3):'unknown')+' · '+b.geometry).join(' | '):'No bat evidence at this source frame.';}
 async function render(){const token=++drawToken,frame=F[index];el('scrubber').value=index;el('sourceInput').value=frame.source_frame;el('readout').textContent='Source frame '+frame.source_frame+' · analysis frame '+frame.analysis_frame+' / '+(F.length-1)+(finite(frame.pts)?' · playback PTS '+frame.pts.toFixed(4)+' s':'');drawPlots();drawPhases();observations();const image=await getImage(index);if(token!==drawToken)return;for(const[id,key]of[['original',null],['raw','raw'],['refined',refinedKey()]]){const c=el(id);c.width=frame.width;c.height=frame.height;const ctx=c.getContext('2d');ctx.drawImage(image,0,0);if(key){if(el('trailToggle').checked)drawTrails(ctx,key);if(el('poseToggle').checked)drawPose(ctx,getPose(frame,key));if(el('batToggle').checked)drawBat(ctx,frame);if(!getPose(frame,key).length){ctx.fillStyle='#000a';ctx.fillRect(0,0,c.width,28);ctx.fillStyle='#fff';ctx.font='15px system-ui';ctx.fillText('Pose unavailable on this frame',8,20);}}}}
 function stop(){playing=false;clearTimeout(timer);el('play').textContent='Play';}
 function tick(){if(!playing)return;if(index>=F.length-1){stop();return;}const current=index,next=index+1,delta=finite(F[next].pts)&&finite(F[current].pts)?1000*(F[next].pts-F[current].pts):100;timer=setTimeout(()=>{setIndex(next);tick();},Math.max(20,Math.min(2000,delta)));}
 el('clip').textContent=D.clip_id+' · '+D.engine_version;
+el('sourceVerification').className=D.source_verification.status==='verified'?'green':'note';
 el('scrubber').max=F.length-1;
 el('timeNote').textContent=D.timeline.verified_capture_fps?'Verified capture FPS: '+D.timeline.verified_capture_fps+'. Playback PTS is displayed separately.':'Capture FPS unknown. Source-frame units only; playback timestamps and viewer pacing are not physical timing.';
 if(!D.has_refined)el('refinedTitle').textContent='Legacy tracked pose (new refinement unavailable)';
@@ -373,6 +434,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.output.resolve() in {args.bundle.resolve(), args.video.resolve()}:
         parser.error("Debug output must not overwrite its source video or analysis bundle")
+    bundle = json.loads(args.bundle.read_text())
+    verification = _verify_source_media(bundle, args.video)
     import cv2
     capture = cv2.VideoCapture(str(args.video))
     if not capture.isOpened():
@@ -386,7 +449,9 @@ def main() -> None:
             frames.append(frame)
     finally:
         capture.release()
-    render_debug(json.loads(args.bundle.read_text()), frames, args.output)
+    payload = _payload(bundle, frames)
+    payload["source_verification"] = verification
+    _write_debug(payload, args.output)
     print(args.output)
 
 

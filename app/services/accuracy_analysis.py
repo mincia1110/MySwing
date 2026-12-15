@@ -3,15 +3,21 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 from pathlib import Path
 from typing import Any
 
-import numpy as np
+from celery.exceptions import SoftTimeLimitExceeded
 
 from app.models.bat import BatDetectionResult, BatTrajectory
 from app.models.pose import Keypoint, PoseResult
-from app.services.analysis_timeline import timeline_from_preprocessing
+from app.schemas.accuracy import public_accuracy_analysis
+from app.services.accuracy_input import (
+    validate_cached_accuracy_input,
+    validate_service_accuracy_input,
+)
+from app.services.accuracy_scope import scope_accuracy_inputs
 
 logger = logging.getLogger(__name__)
 
@@ -68,43 +74,38 @@ def run_accuracy_analysis(
     *,
     batting_direction: str = "right",
     temporal_model_path: str | None = None,
+    swing_window: dict | None = None,
+    single_swing_confirmed: bool = False,
+    public_output: bool = True,
 ) -> dict[str, Any]:
     """Analyze independent evidence; experimental failures are explicit data.
 
     This function never edits legacy phases or promotes a learned annotation
-    boundary into confirmed bat/ball contact. It accepts raw observations first.
+    boundary into confirmed bat/ball contact. Public service output is an
+    allowlist; offline callers explicitly opt into detailed research evidence.
+    Worker cancellation/time limits always propagate to task failure handling.
     """
+    error_code = "invalid_analysis_input"
     try:
         from app.pipeline.accuracy import analyze_sequence
 
-        timeline = timeline_from_preprocessing(preprocessing)
-        raw = pose_result.get("raw_pose_sequence", pose_result.get("pose_sequence", []))
+        validated = validate_service_accuracy_input(pose_result, preprocessing)
+        timeline = validated.timeline
+        scope = scope_accuracy_inputs(
+            pose_result, bat_result, validated.preprocessing,
+            swing_window=swing_window, single_swing_confirmed=single_swing_confirmed,
+        )
+        scoped_pose, scoped_bat = scope.pose_result, scope.bat_result
+        raw = scoped_pose.get("raw_pose_sequence", scoped_pose.get("pose_sequence", []))
         poses = deserialize_poses(raw)
         has_pose_observations = any(pose.keypoints for pose in poses)
-        if (
-            timeline.mirrored
-            and has_pose_observations
-            and pose_result.get("pose_label_transform")
-            != "swap_bilateral_names_after_pixel_mirroring"
-        ):
-            raise ValueError(
-                "Mirrored pose cache lacks source-side label provenance; re-extract video"
-            )
-        empty_frame_count = 0
-        if not poses:
-            # Empty observations preserve the video clock without inventing
-            # landmarks. Observed bat evidence can still use this frame map.
-            poses = [
-                PoseResult(i, [], 0, False, 0.0, True)
-                for i in range(len(timeline.source_frame_indices))
-            ]
-            empty_frame_count = len(poses)
         source_frames = [timeline.source_frame(p.frame_index) for p in poses]
         timestamps = (
             [timeline.capture_seconds(p.frame_index) for p in poses]
             if timeline.verified_capture_fps is not None
             else None
         )
+        error_code = "analysis_unavailable"
         result = analyze_sequence(
             poses,
             video_width=timeline.analysis_width,
@@ -112,21 +113,32 @@ def run_accuracy_analysis(
             source_frame_indices=source_frames,
             timestamps=timestamps,
             batting_direction=batting_direction,
-            bat_trajectory=deserialize_bat(bat_result.get("bat_trajectory", {})),
+            bat_trajectory=deserialize_bat(scoped_bat.get("bat_trajectory", {})),
         )
         result.update(
             status="completed",
             mode="shadow",
             timeline=timeline.to_dict(),
-            pose_input_kind="raw" if "raw_pose_sequence" in pose_result else "legacy_tracked",
-            pose_label_transform=pose_result.get("pose_label_transform", "none"),
+            pose_input_kind=validated.input_kind,
+            pose_label_transform=validated.pose_label_transform,
+            analysis_scope=scope.metadata,
         )
         result["diagnostics"].update(
             pose_observations_status="available" if has_pose_observations else "unavailable",
             pose_observations_reason=None if has_pose_observations else "no_pose_observations",
-            empty_pose_frame_placeholders=empty_frame_count,
+            empty_pose_frame_placeholders=scope.metadata["empty_pose_frame_placeholders"],
         )
-        if temporal_model_path:
+        if temporal_model_path and not scope.learned_eligible:
+            result["learned_phase_analysis"] = {
+                "status": "unavailable",
+                "reason_code": (
+                    "complete_swing_scope_unconfirmed" if scope.metadata["isolation_applied"]
+                    else "single_swing_scope_unconfirmed"
+                ),
+                "reason": scope.learned_reason,
+            }
+        elif temporal_model_path:
+            temporal_error_code = "temporal_model_unavailable"
             try:
                 from app.pipeline.accuracy.learned import TemporalPhaseModel
 
@@ -138,6 +150,7 @@ def run_accuracy_analysis(
                 provenance = model.metadata.get("provenance", {})
                 if provenance.get("feature_source") != "predicted_pose":
                     raise ValueError("Service inference requires a predicted-pose trained model")
+                temporal_error_code = "temporal_inference_unavailable"
                 learned = model.predict_pose_sequence(
                     poses,
                     video_width=timeline.analysis_width,
@@ -150,88 +163,64 @@ def run_accuracy_analysis(
                     Path(temporal_model_path).read_bytes()
                 ).hexdigest()
                 learned["status"] = "completed"
+                # Validate while this optional stage is still isolated from the
+                # legacy result's JSONB transaction, including nested metadata.
+                json.dumps(learned, allow_nan=False)
                 result["learned_phase_analysis"] = learned
+            except SoftTimeLimitExceeded:
+                raise
             except Exception as exc:
-                logger.warning("Optional temporal inference unavailable: %s", exc)
-                result["learned_phase_analysis"] = {"status": "unavailable", "reason": str(exc)}
-        return result
+                logger.warning("Optional temporal inference unavailable", exc_info=True)
+                result["learned_phase_analysis"] = {
+                    "status": "unavailable", "reason_code": temporal_error_code,
+                }
+                if not public_output:
+                    result["learned_phase_analysis"]["reason"] = str(exc)
+        error_code = "invalid_analysis_output"
+        json.dumps(result, allow_nan=False)
+        return public_accuracy_analysis(result) if public_output else result
+    except SoftTimeLimitExceeded:
+        raise
     except Exception as exc:
         logger.exception("Experimental evidence analysis unavailable")
-        return {
+        failure = {
             "schema_version": 1,
             "status": "unavailable",
             "mode": "shadow",
             "events": {},
-            "reason": str(exc),
+            "reason_code": error_code,
         }
+        if not public_output:
+            failure["reason"] = str(exc)
+        return public_accuracy_analysis(failure) if public_output else failure
 
 
-def analyze_cached_clip(clip: dict, *, temporal_model_path: str | None = None) -> dict:
+def analyze_cached_clip(
+    clip: dict, *, temporal_model_path: str | None = None,
+    single_swing_confirmed: bool = False,
+) -> dict:
     """Validate cached provenance, then use the service feature/inference path.
 
     Invalid cache geometry raises before inference. A supplied transform must
     agree with the declared crop/resize/mirror geometry: the debug renderer uses
     that stored transform, while inference reconstructs it from the declaration.
     """
-    timeline = clip["timeline"]
-    preprocessing = {
-        "video_width": timeline["analysis_width"],
-        "video_height": timeline["analysis_height"],
-        "original_video_width": timeline["source_width"],
-        "original_video_height": timeline["source_height"],
-        "frame_count": len(timeline["source_frame_indices"]),
-        "source_frame_indices": timeline["source_frame_indices"],
-        "normalization_crop_box": timeline.get("crop_box"),
-        "flip_horizontal": timeline.get("mirrored", False),
-        "presentation_timestamps_seconds": timeline.get("presentation_timestamps_seconds"),
-        "verified_capture_fps": timeline.get("verified_capture_fps"),
-    }
-    original_counts = [
-        count
-        for count in (
-            clip.get("original_frame_count"),
-            timeline.get("original_frame_count"),
-            (clip.get("legacy_prediction") or {}).get("decoded_frames"),
-        )
-        if count is not None
-    ]
-    if any(type(count) is not int or count <= 0 for count in original_counts):
-        raise ValueError("Cached original frame counts must be positive integers")
-    if len(set(original_counts)) > 1:
-        raise ValueError("Cached original frame counts disagree")
-    if original_counts:
-        preprocessing["original_frame_count"] = original_counts[0]
-    canonical_timeline = timeline_from_preprocessing(preprocessing)
-    if "analysis_to_source_matrix" in timeline:
-        stored_matrix = np.asarray(timeline["analysis_to_source_matrix"], dtype=float)
-        if (
-            stored_matrix.shape != (3, 3)
-            or not np.isfinite(stored_matrix).all()
-            or not np.allclose(
-                stored_matrix,
-                canonical_timeline.analysis_to_source_matrix,
-                rtol=1e-9,
-                atol=1e-6,
-            )
-        ):
-            raise ValueError("Cached transform disagrees with declared source geometry")
+    validated = validate_cached_accuracy_input(clip, allow_legacy_tracked=True)
     pose_input = (
-        {"raw_pose_sequence": clip["raw_pose_sequence"]}
-        if "raw_pose_sequence" in clip
-        else {"pose_sequence": clip.get("pose_sequence", [])}
+        {"raw_pose_sequence": validated.pose_sequence}
+        if validated.input_kind == "raw"
+        else {"pose_sequence": validated.pose_sequence}
     )
-    pose_input["pose_label_transform"] = clip.get("pose_label_transform", "none")
-    if "source_frame_indices" in clip:
-        sequence = pose_input.get("raw_pose_sequence", pose_input.get("pose_sequence", []))
-        mapped_sources = [canonical_timeline.source_frame(row["frame_index"]) for row in sequence]
-        if list(clip["source_frame_indices"]) != mapped_sources:
-            raise ValueError("Cached pose source frames disagree with the video timeline")
+    pose_input["pose_label_transform"] = validated.pose_label_transform
     result = run_accuracy_analysis(
         pose_input,
         clip.get("bat_result", {}),
-        preprocessing,
+        validated.preprocessing,
         batting_direction=clip.get("batting_direction") or "right",
         temporal_model_path=temporal_model_path,
+        swing_window=(clip.get("legacy_phases") or {}).get("swing_window"),
+        single_swing_confirmed=single_swing_confirmed,
+        public_output=False,
     )
     result["handedness_provenance"] = {
         "known": clip.get("batting_direction") in {"left", "right"},

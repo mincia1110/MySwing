@@ -1,0 +1,94 @@
+{
+  "review_url": "https://github.com/mincia1110/MySwing/pull/2#issuecomment-7721975859",
+  "parent_commit": "506c5ce29034f296a3a9692f00f6d1c2edff1481",
+  "backend": {
+    "command": "ORT_DISABLE_TELEMETRY=1 .venv/bin/pytest -q --disable-warnings --maxfail=3",
+    "passed": 1540,
+    "warnings": 3,
+    "elapsed_seconds": 11.38,
+    "log_sha256": "259aab2ed4987849317d3f4b5b71ca16928d0e06bb2c3de56306511f0977b029",
+    "scope": "complete automated repository suite; no live service deployment"
+  },
+  "frontend": {
+    "tests_passed": 134,
+    "test_files": 23,
+    "commands": [
+      "npm run test:run",
+      "npm run lint",
+      "npm run build"
+    ],
+    "all_succeeded": true,
+    "scope": "Vitest DOM tests, lint, production build; not rendered-browser verification"
+  },
+  "python_lint": {
+    "command": "ruff check on every changed/new Python file",
+    "succeeded": true
+  },
+  "debugger_tests": {
+    "passed": 25,
+    "included_in_backend_total": true
+  },
+  "shared_input_validation": {
+    "existing_clips": 170,
+    "raw_pose_samples": 7440,
+    "validation_failures": 0,
+    "new_pose_inference": false
+  },
+  "frozen_head_parity": {
+    "validation_clips": 57,
+    "events_compared": 114,
+    "mismatches": 0,
+    "refit": false
+  },
+  "service_replay": {
+    "validation_clips": 57,
+    "returned": 54,
+    "abstained": 3,
+    "report": "review_service_summary.json",
+    "single_swing_confirmed_override": false
+  },
+  "actual_cached_video_and_debugger": {
+    "clip_id": "0259",
+    "cached_replay_exit_code": 1,
+    "standalone_renderer_exit_code": 0,
+    "full_source_frames": 48,
+    "raw_pose_frames": 48,
+    "refined_source_bounds": [
+      0,
+      11
+    ],
+    "refined_frames": 12,
+    "verified_raw_source_coordinates": 960,
+    "verified_refined_source_coordinates": 240,
+    "analysis_scope": {
+      "schema_version": 1,
+      "status": "isolated_single_candidate",
+      "analysis_frame_start": 0,
+      "analysis_frame_end": 11,
+      "source_frame_start": 0,
+      "source_frame_end": 11,
+      "candidate_count": 2,
+      "isolation_applied": true,
+      "learned_eligible": false,
+      "reason": "selected_window_complete_swing_unconfirmed",
+      "empty_pose_frame_placeholders": 0
+    },
+    "learned_phase_status": "unavailable",
+    "learned_phase_reason_code": "complete_swing_scope_unconfirmed",
+    "learned_phase_reason": "selected_window_complete_swing_unconfirmed",
+    "source_verification": {
+      "status": "verified",
+      "reason": "Source identity verified: media SHA-256 matches the bundle (checked before decoding).",
+      "media_sha256": "4c7d25e3b98d95e5761c1e66b909d2d5de1205c423b46a8cd5377228bb45aa2a"
+    },
+    "rendered_browser_execution": false,
+    "browser_limitation": "System Chromium launcher exists but its executable /usr/lib/chromium/chromium is absent; Playwright launch failed with exit127."
+  },
+  "left_handed_backend_regression": "RTMPose and MediaPipe configuration paths tested with mocked backend observations; not fresh MediaPipe model inference",
+  "unperformed": [
+    "rendered browser interaction: Chromium executable absent",
+    "live PostgreSQL/MinIO/Celery deployment",
+    "user M4/RTX3070/Colab execution"
+  ],
+  "historical_experiment_artifacts_modified": false
+}

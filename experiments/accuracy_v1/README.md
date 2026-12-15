@@ -41,6 +41,10 @@
 | `pose_per_clip.csv` | 57개 영상 × 두 pixel origin × 세 관절 경로의 342행 |
 | `boundary_accuracy.svg` | 전체 57개를 분모로 한 허용 오차별 정확도 곡선 |
 | `independent_audit.json` | 저장 모델 재실행·서비스 일치·train 전용 정규화·원본 해시의 별도 읽기 전용 감사 |
+| `review_service_summary.json` | PR 리뷰 반영 후 동일 모델·57개 서비스 재생의 coverage/오차, 중간 실패와 최종 보류 정책 |
+| `review_service_scope_audit.json` | 리뷰 반영 서비스의 영상별 선택 범위와 입력·코드 해시 검증 |
+| `review_full_clip_head_parity.json` | 수정 후에도 원래 전체 클립 모델 114개 이벤트가 동일함을 확인 |
+| `review_validation.json` | 리뷰 반영 후 최종 테스트·CLI 실행과 미실행 항목 |
 
 공개 JSON은 반복되는 프레임별 score curve 등을 덜어낸 수치 요약이다. 각 파일의
 `artifact_projection`에 원래 전체 리포트의 SHA-256과 생략 항목을 명시했다.
@@ -72,3 +76,7 @@
 계산하지 않는다. 후자는 데이터/모델 의미 대응을 확인하기 위한 별도 진단이다.
 프레임마다 정답에 맞는 관절 이름을 고르지 않는다. 정답이 없는 발 착지, 배트 endpoint,
 물리적 contact, absent-event 오검출, 실제 3D 지표는 측정 불가로 남긴다.
+
+`review_*`는 이후 PR 리뷰 반영의 별도 기록이다. 최초 전체 클립 실험 JSON/CSV를
+덮어쓰지 않는다. 새 서비스는 기존 분류기가 분리한 구간에서 learned head를 보류하므로
+원래 전체 클립의 57/57 반환과 현재 서비스의 54/57 반환을 혼용하지 않는다.

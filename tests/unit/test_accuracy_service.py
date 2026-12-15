@@ -19,7 +19,7 @@ def test_shadow_rejects_missing_frame_provenance_without_mutating_legacy_inputs(
     before = json.dumps([pose, bat])
     broken = preprocessing()
     del broken["source_frame_indices"]
-    result = run_accuracy_analysis(pose, bat, broken)
+    result = run_accuracy_analysis(pose, bat, broken, public_output=False)
     assert result["status"] == "unavailable"
     assert "source-frame mapping" in result["reason"]
     assert json.dumps([pose, bat]) == before
@@ -28,7 +28,7 @@ def test_shadow_rejects_missing_frame_provenance_without_mutating_legacy_inputs(
 def test_shadow_preserves_source_mapping_and_does_not_promote_playback_fps():
     poses = [{"frame_index": i, "keypoints": []} for i in range(3)]
     pre = {**preprocessing(), "fps": 30, "original_fps": 120}
-    result = run_accuracy_analysis({"raw_pose_sequence": poses}, {}, pre)
+    result = run_accuracy_analysis({"raw_pose_sequence": poses}, {}, pre, public_output=False)
     assert result["status"] == "completed"
     assert result["pose_input_kind"] == "raw"
     assert result["timeline"]["source_frame_indices"] == (0, 4, 8)
@@ -44,6 +44,8 @@ def test_missing_optional_model_retains_independent_evidence():
         {},
         preprocessing(),
         temporal_model_path="/does-not-exist/temporal.npz",
+        single_swing_confirmed=True,
+        public_output=False,
     )
     assert result["status"] == "completed"
     assert result["events"]["contact"]["status"] == "unavailable"
@@ -71,6 +73,7 @@ def test_fresh_empty_mirrored_pose_reports_missing_observations_and_keeps_bat():
             "video_width": 1280, "video_height": 720,
         },
         batting_direction="left",
+        public_output=False,
     )
     assert result["status"] == "completed"
     assert result["diagnostics"]["pose_observations_status"] == "unavailable"
@@ -91,6 +94,7 @@ def test_nonempty_mirrored_pose_still_requires_name_restoration_provenance():
         }]},
         {},
         {**preprocessing(), "flip_horizontal": True},
+        public_output=False,
     )
     assert result["status"] == "unavailable"
     assert "source-side label provenance" in result["reason"]

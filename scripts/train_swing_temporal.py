@@ -35,6 +35,7 @@ from app.pipeline.accuracy.learned import (
     pose_features,
     validate_manifest_splits,
 )
+from app.services.accuracy_input import validate_cached_accuracy_input
 
 
 def _digest(path: Path) -> str:
@@ -83,17 +84,24 @@ def load_pose_cache(path: Path) -> tuple[dict[str, dict[str, Any]], dict[str, An
         raise ValueError("Pose cache clips must be a list")
     clips = {}
     for row in payload["clips"]:
+        if not isinstance(row, Mapping):
+            raise ValueError("Pose cache clips must be mappings")
         clip_id = row.get("clip_id")
         if not isinstance(clip_id, str) or not clip_id or clip_id in clips:
             raise ValueError("Pose cache clip_id values must be nonempty and unique")
         if row.get("feature_source", feature_source) != feature_source:
             raise ValueError("Predicted and oracle poses cannot be mixed in one model cache")
-        if not isinstance(row.get("pose_sequence"), list):
+        if not any(
+            isinstance(row.get(key), list) for key in ("pose_sequence", "raw_pose_sequence")
+        ):
             raise ValueError(
-                f"Pose cache lacks pose_sequence for {clip_id}; "
+                f"Pose cache lacks a pose sequence for {clip_id}; "
                 "use an empty list for failed extraction"
             )
-        clips[clip_id] = row
+        # Keep inherited oracle provenance when a clip leaves this container.
+        # Otherwise a later service caller could mistake oracle pose_sequence
+        # for an old predicted/tracked cache after losing the top-level marker.
+        clips[clip_id] = {**row, "feature_source": feature_source}
     return clips, {key: value for key, value in payload.items() if key != "clips"}
 
 
@@ -103,7 +111,14 @@ def prepare_features(
     feature_config: FeatureConfig,
     *,
     allow_missing_cache: bool = False,
+    feature_source: str = "predicted_pose",
 ) -> tuple[dict[str, PoseFeatures], list[dict[str, Any]]]:
+    """Use the same canonical raw poses and timeline as service inference.
+
+    A separate tracked pose_sequence can coexist with raw_pose_sequence. Only
+    explicitly declared oracle studies may train from non-predicted input.
+    Invalid provenance remains an error even when missing caches are allowed.
+    """
     features, failures = {}, []
     for row in rows:
         clip_id = row["clip_id"]
@@ -118,20 +133,12 @@ def prepare_features(
             continue
         if row.get("media_sha256") and clip.get("media_sha256") != row["media_sha256"]:
             raise ValueError(f"Cache media hash does not match the annotated video for {clip_id}")
-        timeline = clip.get("timeline") or {}
-        if not isinstance(timeline, Mapping):
-            raise ValueError(f"Invalid timeline metadata for {clip_id}")
-        mirrored = timeline.get("mirrored", False)
-        if type(mirrored) is not bool:
-            raise ValueError(f"timeline.mirrored must be a boolean for {clip_id}")
-        if mirrored and clip.get("pose_label_transform") != (
-            "swap_bilateral_names_after_pixel_mirroring"
-        ):
-            raise ValueError(
-                f"Mirrored pose cache {clip_id} requires explicit source anatomical-name "
-                "restoration provenance before training"
-            )
-        sequence = clip["pose_sequence"]
+        validated = validate_cached_accuracy_input(
+            clip,
+            feature_source=feature_source,
+            expected_original_frame_count=row["frames"],
+        )
+        sequence = validated.pose_sequence
         if not sequence:
             failures.append(
                 {"clip_id": clip_id, "reason": clip.get("error") or "empty_pose_sequence"}
@@ -141,13 +148,11 @@ def prepare_features(
         # malformed examples whose errors would otherwise disappear from MAE.
         feature = pose_features(
             sequence,
-            clip["video_width"],
-            clip["video_height"],
-            clip.get("source_frame_indices"),
+            validated.timeline.analysis_width,
+            validated.timeline.analysis_height,
+            validated.source_frame_indices,
             config=feature_config,
         )
-        if len(feature.source_frames) and feature.source_frames[-1] >= row["frames"]:
-            raise ValueError(f"Source-frame map extends past annotated video for {clip_id}")
         features[clip_id] = feature
     return features, failures
 
@@ -232,7 +237,11 @@ def run_training(
     if not train_rows or not evaluation_rows:
         raise ValueError(f"Manifest needs nonempty train and {evaluation_split} splits")
     features, failures = prepare_features(
-        rows, cached, cfg, allow_missing_cache=allow_missing_cache
+        rows,
+        cached,
+        cfg,
+        allow_missing_cache=allow_missing_cache,
+        feature_source=cache_metadata["feature_source"],
     )
     train_sequences, train_labels, used_rows, excluded = [], [], [], []
     failure_by_id = {row["clip_id"]: row["reason"] for row in failures}

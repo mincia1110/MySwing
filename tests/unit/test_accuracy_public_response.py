@@ -1,0 +1,136 @@
+"""Only the public evidence contract may leave the authenticated report API."""
+
+import copy
+import json
+import uuid
+from datetime import datetime, timezone
+from unittest.mock import AsyncMock, MagicMock, patch
+
+import pytest
+
+from app.api.analyses import get_analysis_report
+from app.schemas.accuracy import public_accuracy_analysis
+
+
+def research_result():
+    return {
+        "status": "completed", "engine": {"version": "0.1.0"},
+        "pose": {"raw_xy": [[123.0, 456.0]]},
+        "diagnostics": {"path": "/private/internal/cache"},
+        "reason": "/private/internal/exception",
+        "events": {
+            "peak_hand_speed": {
+                "status": "estimated", "source_frame": 0, "score": 0.8,
+                "timestamp_seconds": 0.0, "timestamp_verified": True,
+                "temporal_support": {"source_frame_start": 0, "source_frame_end": 2},
+                "reason": "sensitive-free-form", "evidence": ["private-training-clip"],
+            },
+            "contact": {"status": "unavailable"},
+            "private-event-id": {"status": "estimated", "source_frame": 9},
+        },
+        "analysis_scope": {
+            "status": "isolated_single_candidate", "isolation_applied": True,
+            "learned_eligible": True, "analysis_frame_start": 0, "analysis_frame_end": 5,
+            "source_frame_start": 0, "source_frame_end": 10, "candidate_count": 2,
+            "raw_candidates": [{"private": "payload"}], "reason": "/private/internal/scope",
+        },
+        "learned_phase_analysis": {
+            "status": "completed", "model_sha256": "a" * 64,
+            "model_metadata": {
+                "model_version": "myswing.temporal_phase.v1",
+                "feature_version": "body_relative_context.v3",
+                "decoder_version": "ordered_coarse_phase.v2_gap_aware_support",
+                "provenance": {
+                    "training_clip_ids": ["private-training-clip"],
+                    "media_sha256": "b" * 64, "path": "/private/internal/model.npz",
+                },
+            },
+            "events": {"contact_boundary": {
+                "status": "estimated", "source_frame": 4, "score": 0.5,
+                "timestamp_seconds": 2.0, "timestamp_verified": False,
+                "temporal_support": {"source_frame_start": 3, "source_frame_end": 5},
+            }},
+            "phase_probabilities": [[0.1, 0.2, 0.7]],
+        },
+    }
+
+
+def assert_no_research_details(value):
+    serialized = json.dumps(value, allow_nan=False)
+    for private in (
+        "private", "provenance", "training_clip_ids", "raw_xy", "phase_probabilities",
+        "sensitive-free-form", "raw_candidates", "b" * 64,
+    ):
+        assert private not in serialized
+
+
+def test_projection_retains_units_support_and_model_identity_without_research_payload():
+    original = research_result()
+    before = copy.deepcopy(original)
+    projected = public_accuracy_analysis(original)
+    assert projected["frame_unit"] == "source_frame_zero_based"
+    assert projected["timestamp_unit"] == "verified_capture_seconds_only"
+    assert projected["events"]["peak_hand_speed"]["source_frame"] == 0
+    assert projected["events"]["peak_hand_speed"]["timestamp_seconds"] == 0
+    learned = projected["learned_phase_analysis"]
+    assert learned["model"]["sha256"] == "a" * 64
+    assert learned["model"]["model_version"] == "myswing.temporal_phase.v1"
+    assert "timestamp_seconds" not in learned["events"]["contact_boundary"]
+    assert learned["events"]["contact_boundary"]["temporal_support"]["source_frame_start"] == 3
+    assert projected["analysis_scope"]["source_frame_end"] == 10
+    assert_no_research_details(projected)
+    assert original == before
+    assert public_accuracy_analysis(projected) == projected
+
+
+def test_projection_handles_old_failure_payloads_and_malformed_optional_fields():
+    projected = public_accuracy_analysis({
+        "status": "unavailable", "reason": "File not found: /private/internal/model.npz",
+        "reason_code": "private-error-code",
+    })
+    assert projected["reason_code"] == "analysis_unavailable"
+    assert_no_research_details(projected)
+    raw = research_result()
+    raw["analysis_scope"]["status"] = ["malformed"]
+    raw["events"]["peak_hand_speed"]["score"] = float("inf")
+    raw["events"]["peak_hand_speed"]["timestamp_seconds"] = float("nan")
+    raw["learned_phase_analysis"] = {
+        "status": "unavailable", "reason": "/private/model.npz",
+        "reason_code": "private-error-code", "events": raw["learned_phase_analysis"]["events"],
+    }
+    projected = public_accuracy_analysis(raw)
+    assert "analysis_scope" not in projected
+    assert "score" not in projected["events"]["peak_hand_speed"]
+    assert projected["learned_phase_analysis"]["events"] == {}
+    assert_no_research_details(projected)
+
+
+def _scalar(value):
+    query = MagicMock()
+    query.scalar_one_or_none.return_value = value
+    return query
+
+
+@pytest.mark.asyncio
+async def test_report_endpoint_filters_previously_persisted_research_results():
+    analysis_id, user_id = uuid.uuid4(), uuid.uuid4()
+    analysis = MagicMock(
+        id=analysis_id, user_id=user_id, video_id=uuid.uuid4(), status="completed",
+        created_at=datetime(2024, 1, 1, tzinfo=timezone.utc),
+    )
+    stored = MagicMock(
+        biomechanics_data={}, evaluations_data=[], improvements_data=[],
+        drill_recommendations=[], overlay_video_key=None,
+        swing_phases_data={"accuracy_analysis": research_result()},
+    )
+    db = AsyncMock()
+    db.execute.side_effect = [_scalar(analysis), _scalar(stored), _scalar(None)]
+    with patch("app.api.analyses.build_user_trends", new_callable=AsyncMock) as trends:
+        trends.side_effect = RuntimeError("trends not available in this test")
+        report = await get_analysis_report(
+            analysis_id=analysis_id, current_user_id=user_id, locale="en", db=db,
+        )
+    payload = report.model_dump(mode="json")["accuracy_analysis"]
+    assert payload["status"] == "completed"
+    assert payload["events"]["peak_hand_speed"]["source_frame"] == 0
+    assert_no_research_details(payload)

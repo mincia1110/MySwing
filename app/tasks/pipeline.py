@@ -612,6 +612,7 @@ def analyze_swing_task(self, analysis_id: str) -> dict[str, Any]:
                 pose_result, bat_result, preprocessing_result,
                 batting_direction=batting_direction,
                 temporal_model_path=settings.accuracy_temporal_model_path,
+                swing_window=swing_phases_result.get("swing_window"),
             )
 
         # ---- Step 4: Biomechanics Analysis ----

@@ -3,6 +3,7 @@
 import hashlib
 import json
 from copy import deepcopy
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -10,6 +11,7 @@ from scipy.io import savemat
 
 from app.pipeline.accuracy.config import AccuracyConfig
 from app.services.analysis_timeline import AnalysisTimeline
+from scripts import evaluate_pose_accuracy
 from scripts.evaluate_pose_accuracy import (
     METHODS,
     PENN_BODY_NAMES,
@@ -269,7 +271,18 @@ def test_bbox_normalization_is_per_clip_and_invisible_labels_are_excluded():
     assert stats["pck_all_visible"]["0.1"] == 1
 
 
-def test_real_mat_cache_path_verifies_hashes_and_counts_missing_clips(tmp_path):
+@pytest.mark.parametrize("script_location", ["absolute", "relative", "symlink"])
+def test_real_mat_cache_path_verifies_hashes_and_counts_missing_clips(
+    tmp_path, monkeypatch, script_location
+):
+    script = Path(evaluate_pose_accuracy.__file__).resolve()
+    if script_location == "relative":
+        monkeypatch.chdir(script.parents[1])
+        monkeypatch.setattr(evaluate_pose_accuracy, "__file__", "scripts/evaluate_pose_accuracy.py")
+    elif script_location == "symlink":
+        alias = tmp_path / "pose_evaluation_alias.py"
+        alias.symlink_to(script)
+        monkeypatch.setattr(evaluate_pose_accuracy, "__file__", str(alias))
     truth = ground_truth(3)
     rows = []
     for clip in ("0001", "0002"):
@@ -301,6 +314,9 @@ def test_real_mat_cache_path_verifies_hashes_and_counts_missing_clips(tmp_path):
         manifest=manifest, data_root=tmp_path, pose_cache=cache, output=tmp_path / "report.json"
     )
     assert report["missing_cache_clips_counted_as_unavailable"] == ["0002"]
+    assert report["code_sha256"]["scripts/evaluate_pose_accuracy.py"] == hashlib.sha256(
+        script.read_bytes()
+    ).hexdigest()
     assert set(report["origin_results"]) == {"zero", "one"}
     for method in METHODS:
         metrics = report["origin_results"]["zero"]["overall"]["methods"][method]

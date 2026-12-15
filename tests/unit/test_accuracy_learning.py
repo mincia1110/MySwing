@@ -20,7 +20,13 @@ from app.pipeline.accuracy.learned import (
     pose_features,
     validate_manifest_splits,
 )
-from scripts.train_swing_temporal import frame_ratio_baseline, prepare_features, run_training
+from app.services.analysis_timeline import AnalysisTimeline
+from scripts.train_swing_temporal import (
+    frame_ratio_baseline,
+    load_pose_cache,
+    prepare_features,
+    run_training,
+)
 
 
 def synthetic_pose(*, mirror=False, translation=0.0, missing=(), all_missing=False):
@@ -401,9 +407,12 @@ def test_mirrored_training_cache_requires_source_name_provenance(allow_missing):
         "a": {
             "clip_id": "a",
             "pose_sequence": synthetic_pose(),
+            "raw_pose_sequence": synthetic_pose(),
             "video_width": 640,
             "video_height": 480,
-            "timeline": {"mirrored": True},
+            "timeline": AnalysisTimeline(
+                tuple(range(24)), 640, 480, 640, 480, mirrored=True
+            ).to_dict(),
         }
     }
     with pytest.raises(ValueError, match="restoration provenance"):
@@ -414,6 +423,106 @@ def test_mirrored_training_cache_requires_source_name_provenance(allow_missing):
         cached,
         FeatureConfig(),
         allow_missing_cache=allow_missing,
+    )
+    assert "a" in features
+    assert not failures
+
+
+def test_training_uses_raw_even_when_valid_service_payload_contains_tracked_alias():
+    raw, tracked = synthetic_pose(), synthetic_pose()
+    tracked[8]["keypoints"][0]["y"] += 0.2
+    clip = {
+        "pose_sequence": tracked,
+        "raw_pose_sequence": raw,
+        "timeline": AnalysisTimeline(tuple(range(24)), 640, 480, 640, 480).to_dict(),
+        "source_frame_indices": list(range(24)),
+    }
+    features, failures = prepare_features(
+        [{"clip_id": "a", "frames": 24}], {"a": clip}, FeatureConfig()
+    )
+    assert not failures
+    np.testing.assert_array_equal(features["a"].values, pose_features(raw, 640, 480).values)
+    assert not np.array_equal(features["a"].values, pose_features(tracked, 640, 480).values)
+
+
+@pytest.mark.parametrize("allow_missing", [False, True])
+@pytest.mark.parametrize("defect", ["canvas", "pose_map", "raw", "bounds", "mirror", "count"])
+def test_training_and_cached_service_reject_same_invalid_input(allow_missing, defect):
+    from app.services.accuracy_analysis import analyze_cached_clip
+
+    clip = {
+        "raw_pose_sequence": synthetic_pose(),
+        "pose_sequence": synthetic_pose(),
+        "video_width": 640,
+        "video_height": 480,
+        "source_frame_indices": list(range(24)),
+        "timeline": AnalysisTimeline(tuple(range(24)), 640, 480, 640, 480).to_dict(),
+        "legacy_prediction": {"decoded_frames": 24},
+    }
+    if defect == "canvas":
+        clip["video_width"] = 639
+    elif defect == "pose_map":
+        clip["source_frame_indices"][-1] = 22
+    elif defect == "raw":
+        clip["raw_pose_sequence"] = None
+    elif defect == "bounds":
+        clip["timeline"]["source_frame_indices"] = [*range(23), 24]
+    elif defect == "mirror":
+        clip["pose_label_transform"] = "swap_bilateral_names_after_pixel_mirroring"
+    else:
+        clip["original_frame_count"] = 25
+    with pytest.raises(ValueError):
+        prepare_features(
+            [{"clip_id": "a", "frames": 24}],
+            {"a": clip},
+            FeatureConfig(),
+            allow_missing_cache=allow_missing,
+        )
+    with pytest.raises(ValueError):
+        analyze_cached_clip(clip)
+
+
+def test_empty_raw_training_evidence_does_not_fall_back_to_tracked_alias():
+    clip = {
+        "raw_pose_sequence": [],
+        "pose_sequence": synthetic_pose(),
+        "timeline": AnalysisTimeline(tuple(range(24)), 640, 480, 640, 480).to_dict(),
+        "source_frame_indices": [],
+    }
+    features, failures = prepare_features(
+        [{"clip_id": "a", "frames": 24}], {"a": clip}, FeatureConfig()
+    )
+    assert not features
+    assert failures == [{"clip_id": "a", "reason": "empty_pose_sequence"}]
+
+
+def test_inherited_oracle_provenance_cannot_be_lost_at_service_boundary(tmp_path):
+    from app.services.accuracy_analysis import analyze_cached_clip
+
+    clip = {
+        "clip_id": "a",
+        "pose_sequence": synthetic_pose(),
+        "timeline": AnalysisTimeline(tuple(range(24)), 640, 480, 640, 480).to_dict(),
+    }
+    path = tmp_path / "oracle.json"
+    path.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "feature_source": "ground_truth_pose_oracle",
+                "clips": [clip],
+            }
+        )
+    )
+    clips, metadata = load_pose_cache(path)
+    assert clips["a"]["feature_source"] == metadata["feature_source"]
+    rows = [{"clip_id": "a", "frames": 24}]
+    with pytest.raises(ValueError, match="feature source"):
+        prepare_features(rows, clips, FeatureConfig())
+    with pytest.raises(ValueError, match="feature source"):
+        analyze_cached_clip(clips["a"])
+    features, failures = prepare_features(
+        rows, clips, FeatureConfig(), feature_source=metadata["feature_source"]
     )
     assert "a" in features
     assert not failures
@@ -446,6 +555,9 @@ def test_cli_training_evaluates_missing_validation_clip_in_denominator(tmp_path)
                         "video_width": 640,
                         "video_height": 480,
                         "pose_sequence": synthetic_pose(),
+                        "timeline": AnalysisTimeline(
+                            tuple(range(24)), 640, 480, 640, 480
+                        ).to_dict(),
                     }
                     for row in rows[:-1]
                 ],

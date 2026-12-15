@@ -6,6 +6,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
+from app.schemas.accuracy import AccuracyAnalysisResponse
+
 
 class AnalysisCreateRequest(BaseModel):
     """Request schema for creating a new analysis job."""
@@ -194,7 +196,7 @@ class AnalysisReportResponse(BaseModel):
     swing_phases: list[SwingPhaseResponse] = Field(default_factory=list)
     phase_source: Optional[str] = None
     phase_evidence: dict[str, Any] = Field(default_factory=dict)
-    accuracy_analysis: Optional[dict[str, Any]] = None
+    accuracy_analysis: Optional[AccuracyAnalysisResponse] = None
     biomechanics: Optional[BiomechanicsResponse] = None
     metric_evaluations: list[MetricEvaluationResponse] = Field(default_factory=list)
     improvements: list[ImprovementAreaResponse] = Field(default_factory=list)

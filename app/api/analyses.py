@@ -30,6 +30,7 @@ from app.db.models import (
     VideoTable,
 )
 from app.db.session import get_async_db
+from app.schemas.accuracy import public_accuracy_analysis
 from app.schemas.analysis import (
     AnalysisCreateRequest,
     AnalysisCreateResponse,
@@ -556,7 +557,7 @@ async def get_analysis_report(
         swing_phases=swing_phases,
         phase_source=phase_source,
         phase_evidence=phase_evidence,
-        accuracy_analysis=(
+        accuracy_analysis=public_accuracy_analysis(
             phases_data.get("accuracy_analysis") if isinstance(phases_data, dict) else None
         ),
         biomechanics=biomechanics,

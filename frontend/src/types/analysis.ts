@@ -165,6 +165,13 @@ export interface AccuracyEvent {
   interval_source_frames?: [number, number] | null;
   score?: number | null;
   reason?: string | null;
+  reason_code?: string | null;
+  timestamp_verified?: boolean;
+  temporal_support?: {
+    source_frame_start: number;
+    source_frame_end: number;
+    kind: "evidence_window_not_statistical_ci" | "model_mass_not_calibrated_ci";
+  } | null;
 }
 
 export interface AccuracyAnalysis {
@@ -172,9 +179,28 @@ export interface AccuracyAnalysis {
   mode?: string;
   events: Record<string, AccuracyEvent>;
   reason?: string;
+  reason_code?: string;
+  frame_unit?: "source_frame_zero_based";
+  timestamp_unit?: "verified_capture_seconds_only";
+  analysis_scope?: {
+    status: "isolated_single_candidate" | "isolated_window_unconfirmed"
+      | "full_clip_single_candidate" | "full_clip_declared_single_swing" | "full_clip_unconfirmed";
+    source_frame_start?: number | null;
+    source_frame_end?: number | null;
+    isolation_applied: boolean;
+    learned_eligible: boolean;
+    reason_code?: string | null;
+  } | null;
   learned_phase_analysis?: {
     status: "completed" | "unavailable";
     events?: Record<string, AccuracyEvent>;
+    reason_code?: string | null;
+    model?: {
+      model_version?: string;
+      feature_version?: string;
+      decoder_version?: string;
+      sha256?: string;
+    } | null;
   };
 }
 

@@ -29,6 +29,13 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True, help="Local result directory")
     parser.add_argument("--cache", type=Path, help="Replay an existing single-clip evidence JSON")
     parser.add_argument("--model", type=Path, help="Trained temporal NPZ; optional")
+    parser.add_argument(
+        "--single-swing-confirmed", action="store_true",
+        help=(
+            "Explicitly declare one complete swing after reviewing the clip; "
+            "cannot override known multiple candidates"
+        ),
+    )
     parser.add_argument("--analysis-fps", type=float, default=None)
     parser.add_argument("--verified-capture-fps", type=float, default=None)
     parser.add_argument("--batting-direction", choices=["left", "right"])
@@ -64,7 +71,10 @@ def main() -> int:
     if args.batting_direction:
         clip["batting_direction"] = args.batting_direction
     model_path = str(args.model) if args.model else None
-    clip["accuracy_analysis"] = analyze_cached_clip(clip, temporal_model_path=model_path)
+    clip["accuracy_analysis"] = analyze_cached_clip(
+        clip, temporal_model_path=model_path,
+        single_swing_confirmed=args.single_swing_confirmed,
+    )
     if args.labels:
         clip["ground_truth_events"] = [
             row

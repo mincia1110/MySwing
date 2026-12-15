@@ -85,6 +85,9 @@ python -m scripts.analyze_swing_accuracy \
 - `--verified-capture-fps 240`: 실제 촬영 cadence가 확인된 경우에만 제공한다.
   AVI 재생 FPS 또는 슬로모션 export metadata를 확인된 촬영 FPS로 넣지 않는다.
 - `--model .accuracy-local/models/phase_head.npz`: 아래에서 학습한 모델을 추가한다.
+- `--single-swing-confirmed`: 영상을 직접 검토해 완전한 스윙 한 개임을 확인한
+  오프라인 입력에만 명시한다. 이미 검출된 복수 후보를 덮어쓰거나, 기존 분류기가
+  잘라낸 구간에 전체 세 단계가 있다고 승인하는 옵션은 아니다.
 - `--labels review.jsonl`: 독립적으로 판독한 이벤트 또는 출처가 명확한 reference를
   표시할 때 사용한다. 자세한 형식은 [디버거 문서](accuracy_debugging.md)에 있다.
 
@@ -105,6 +108,13 @@ python -m scripts.analyze_swing_accuracy \
 기존 캐시의 시간 지도나 handedness를 바꾸려면 영상을 다시 추출한다.
 legacy tracked pose만 있는 캐시에서는 deterministic 분석을 실행할 수 있지만,
 raw pose로 학습된 temporal 모델에 그 값을 몰래 대입하지 않는다.
+
+학습과 서비스/재생은 같은 입력 검증기를 사용한다. raw/추적 관절이 함께 있으면 raw를
+선택하고, 캔버스·프레임 지도·원본 길이·반전 이력의 모순을 거절한다. 기존 분류기가
+스윙을 분리했다면 독립 분석도 같은 구간만 사용하며 원본 번호를 유지한다. 그 구간이
+학습기의 세 단계 전체를 포함한다고 입증할 수 없어 학습된 경계는 보류한다. `--model`을
+요청했는데 경계가 보류된 경우 CLI는 종료 코드 1을 반환하지만, 원인을 확인할 수 있는
+JSON/HTML과 독립 동작 근거는 생성한다.
 
 ## 4. Penn 데이터 준비
 
@@ -251,6 +261,12 @@ export MYSWING_ACCURACY_TEMPORAL_MODEL_PATH=/absolute/path/phase_head.npz
 실험적 이벤트 표가 추가된다. 기존 phases, biomechanics anchor, 평가/추천 점수는
 새 후보로 변경하지 않는다. 새 엔진 또는 선택적 모델이 실패하면 그 원인과 unavailable
 상태를 기록하며 기존 결과를 유지한다. 기본 설정은 `off`다.
+
+worker의 `accuracy_analysis` JSONB 필드 및 공개 API에는 `myswing.accuracy.public.v1`의 허용된 이벤트·단위·
+지원 구간·선택 범위·모델 버전/해시·안전한 오류 코드만 저장/노출한다. 학습 코호트와
+상세 provenance, 관절 배열, 내부 경로와 예외 문자열은 오프라인 결과에만 남긴다.
+이전 DB에 저장된 전체 연구 결과도 API 조회 때 같은 허용 목록을 적용한다.
+worker soft timeout은 선택 기능 실패로 바꾸지 않고 기존 task 실패 처리에 전달한다.
 
 ## 8. 외부 GPU와 Colab으로 넘길 때
 

@@ -5,7 +5,7 @@ offline HTML artifact with embedded source frames. Open the file in a browser;
 it needs no API server, database, CDN, or network connection.
 
 ```sh
-.venv/bin/python scripts/render_swing_debug.py \
+.venv/bin/python -m scripts.render_swing_debug \
   --bundle /path/to/analysis-bundle.json \
   --video /path/to/original-swing.avi \
   --output /tmp/swing-review.html
@@ -17,6 +17,12 @@ mirroring, or frame sampling. The renderer applies
 frames named in `timeline.source_frame_indices`. Incorrect dimensions,
 out-of-range frame indices, mismatched engine source IDs, and unknown coordinate
 spaces raise errors instead of producing a plausibly aligned display.
+
+If the bundle declares `media_sha256`, the CLI checks the original file bytes
+**before decoding**. A different video is rejected even when its dimensions and
+frame count match. A legacy bundle without that hash has a visible
+**Source identity unverified** banner. The decoded-frame Python API below
+cannot verify encoded-file identity and always reports that limitation.
 
 The Python API is:
 
@@ -41,6 +47,9 @@ fallback clearly. Rendering does not silently run models or invent new results.
   Filled points and solid bat lines denote observations; hollow points and
   dashed lines denote interpolation/prediction. Identity corrections are square,
   and ambiguous/unusable points are crossed. Selecting a joint highlights it.
+  A headless normalized bat length uses the analysis canvas height as its scale.
+  Wrist-only predictions with the legacy unknown-orientation placeholder show
+  only a center point, not an invented horizontal bat.
 - The slider and arrow keys move through analyzed samples while displaying the
   exact original source frame. “Go to exact frame” rejects a source frame that
   was not analyzed. Clicking a curve or reference event selects the nearest

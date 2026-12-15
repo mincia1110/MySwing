@@ -808,7 +808,7 @@ def run_evaluation(
         }
     repo = Path(__file__).resolve().parents[1]
     code_paths = (
-        Path(__file__),
+        Path(__file__).resolve(),
         repo / "app/pipeline/accuracy/refinement.py",
         repo / "app/pipeline/accuracy/config.py",
         repo / "app/services/analysis_timeline.py",

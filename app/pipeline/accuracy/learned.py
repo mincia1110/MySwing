@@ -693,7 +693,10 @@ class TemporalPhaseModel:
         with np.load(path, allow_pickle=False) as archive:
             if set(archive.files) != {"mean", "scale", "weights", "bias", "metadata_json"}:
                 raise ValueError("Unexpected model archive members")
-            payload = json.loads(str(archive["metadata_json"].item()))
+            payload = json.loads(
+                str(archive["metadata_json"].item()), parse_constant=_reject_json_constant
+            )
+            _validate_model_payload(payload)
             arrays = {
                 key: np.asarray(archive[key], dtype=np.float64)
                 for key in ("mean", "scale", "weights", "bias")
@@ -709,6 +712,11 @@ class TemporalPhaseModel:
         feature_data["context_offsets"] = tuple(feature_data["context_offsets"])
         feature_cfg = FeatureConfig(**feature_data)
         expected_d = len(feature_cfg.context_offsets) * (len(JOINT_NAMES) * JOINT_FEATURE_COUNT + 1)
+        if (
+            "feature_dimension" in payload["metadata"]
+            and payload["metadata"]["feature_dimension"] != expected_d
+        ):
+            raise ValueError("Model metadata feature dimensions disagree with configuration")
         if arrays["mean"].shape != (expected_d,) or arrays["scale"].shape != (expected_d,):
             raise ValueError("Invalid model normalization dimensions")
         if arrays["weights"].shape != (expected_d, 3) or arrays["bias"].shape != (3,):
@@ -723,6 +731,41 @@ class TemporalPhaseModel:
             training_config=TrainingConfig(**payload["training_config"]),
             metadata=payload["metadata"],
         )
+
+
+def _reject_json_constant(value: str) -> None:
+    raise ValueError(f"Non-finite number in model metadata: {value}")
+
+
+def _validate_model_payload(payload: Any) -> None:
+    """Keep external NPZ metadata a finite JSON object before it reaches reports.
+
+    Parameter checksums do not cover metadata. Validate the envelope and the
+    nested object types used by inference, as well as exponent overflow (1e999),
+    which JSON's parse_constant hook alone cannot reject.
+    """
+    if not isinstance(payload, dict):
+        raise ValueError("Model metadata envelope must be an object")
+    for name in ("feature_config", "training_config", "metadata"):
+        if not isinstance(payload.get(name), dict):
+            raise ValueError(f"Model {name} must be an object")
+    metadata = payload["metadata"]
+    if "provenance" in metadata and not isinstance(metadata["provenance"], dict):
+        raise ValueError("Model provenance must be an object")
+    expected = {
+        "model_version": MODEL_VERSION,
+        "feature_version": FEATURE_VERSION,
+        "decoder_version": DECODER_VERSION,
+        "event_names": list(EVENT_NAMES),
+        "joint_feature_names": list(JOINT_FEATURE_NAMES),
+    }
+    for name, value in expected.items():
+        if name in metadata and metadata[name] != value:
+            raise ValueError(f"Model metadata {name} disagrees with supported format")
+    try:
+        json.dumps(payload, allow_nan=False)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("Model metadata must contain only finite JSON values") from exc
 
 
 def _parameter_checksum(arrays: Mapping[str, np.ndarray]) -> str:

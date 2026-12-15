@@ -1,0 +1,225 @@
+{
+  "schema_version": "myswing.post_review_service_replay_summary.v1",
+  "protocol": {
+    "split": "val",
+    "all_observable_clips": 57,
+    "feature_source": "predicted_pose",
+    "new_training_or_parameter_tuning": false,
+    "single_swing_confirmed_override": false,
+    "evaluation_role": "development_only",
+    "independent_generalization_claim": false
+  },
+  "frozen_input_sha256": {
+    "manifest": "0d1e2fade78e37c799436147755f5d0417413003a702bb3d055aaabafb991782",
+    "pose_cache": "326e644d0b343568be2136c99530ba84218db13716125b4b9e1ec8b2968444d5",
+    "model": "1ff5837c731ba19cf17b1f99e29b4b42adb92c7a690323aac73c013a32d10a4d",
+    "historical_service_report": "380df3564a9e6c4eaee6319e69a4ff0df397144b03f69b9781fd6460b308e3a0"
+  },
+  "inputs_unchanged_during_replay": true,
+  "code_unchanged_during_replay": true,
+  "strict_model_reload": {
+    "succeeded": true,
+    "model_version": "myswing.temporal_phase.v1",
+    "feature_version": "body_relative_context.v3",
+    "decoder_version": "ordered_coarse_phase.v2_gap_aware_support",
+    "feature_dimension": 665
+  },
+  "scope_counts": {
+    "scope_status_counts": {
+      "full_clip_single_candidate": 54,
+      "isolated_single_candidate": 3
+    },
+    "isolation_applied_counts": {
+      "False": 54,
+      "True": 3
+    },
+    "learned_eligible_counts": {
+      "True": 54,
+      "False": 3
+    },
+    "learned_status_counts": {
+      "completed": 54,
+      "unavailable": 3
+    },
+    "learned_unavailable_reasons": {
+      "complete_swing_scope_unconfirmed": 3
+    }
+  },
+  "isolated_abstentions": [
+    "0221",
+    "0229",
+    "0259"
+  ],
+  "historical_full_clip_contact": {
+    "observed_labels": 57,
+    "returned_observed": 57,
+    "abstained_observed": 0,
+    "coverage": 1.0,
+    "abstention_rate": 0.0,
+    "frame_error_on_returned": {
+      "n": 57,
+      "signed_bias": 0.03508771929824561,
+      "mae": 0.7368421052631579,
+      "median_absolute_error": 0.0,
+      "p90_absolute_error": 1.3999999999999986
+    },
+    "within_tolerance_counts": {
+      "1": 51,
+      "2": 53,
+      "3": 54,
+      "5": 56
+    },
+    "within_tolerance_accuracy_all_observed": {
+      "1": 0.8947368421052632,
+      "2": 0.9298245614035088,
+      "3": 0.9473684210526315,
+      "5": 0.9824561403508771
+    }
+  },
+  "intermediate_scope_replay_not_promoted": {
+    "result": "Integration-failure evidence retained separately",
+    "contact": {
+      "observed_labels": 57,
+      "returned_observed": 57,
+      "abstained_observed": 0,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "frame_error_on_returned": {
+        "n": 57,
+        "signed_bias": -0.7894736842105263,
+        "mae": 1.1403508771929824,
+        "median_absolute_error": 0.0,
+        "p90_absolute_error": 1.3999999999999986
+      },
+      "within_tolerance_counts": {
+        "1": 51,
+        "2": 54,
+        "3": 55,
+        "5": 56
+      },
+      "within_tolerance_accuracy_all_observed": {
+        "1": 0.8947368421052632,
+        "2": 0.9473684210526315,
+        "3": 0.9649122807017544,
+        "5": 0.9824561403508771
+      }
+    },
+    "observed_failure": {
+      "clip_id": "0259",
+      "selected_source_window": [
+        0,
+        11
+      ],
+      "coarse_contact_label_source_frame": 39,
+      "predicted_source_frame": 7,
+      "signed_error_frames": -32
+    },
+    "response": "All legacy-isolated windows now abstain from the learned complete-three-phase head, while independent evidence remains scoped. No clip-specific threshold, weights, or training hyperparameters changed."
+  },
+  "final_service_events": {
+    "backswing_end": {
+      "observed_labels": 57,
+      "returned_observed": 54,
+      "abstained_observed": 3,
+      "coverage": 0.9473684210526315,
+      "abstention_rate": 0.05263157894736842,
+      "frame_error_on_returned": {
+        "n": 54,
+        "signed_bias": -1.0925925925925926,
+        "mae": 1.8333333333333333,
+        "median_absolute_error": 2.0,
+        "p90_absolute_error": 3.0
+      },
+      "within_tolerance_counts": {
+        "1": 23,
+        "2": 42,
+        "3": 50,
+        "5": 51
+      },
+      "within_tolerance_accuracy_all_observed": {
+        "1": 0.40350877192982454,
+        "2": 0.7368421052631579,
+        "3": 0.8771929824561403,
+        "5": 0.8947368421052632
+      }
+    },
+    "contact_boundary": {
+      "observed_labels": 57,
+      "returned_observed": 54,
+      "abstained_observed": 3,
+      "coverage": 0.9473684210526315,
+      "abstention_rate": 0.05263157894736842,
+      "frame_error_on_returned": {
+        "n": 54,
+        "signed_bias": -0.18518518518518517,
+        "mae": 0.5555555555555556,
+        "median_absolute_error": 0.0,
+        "p90_absolute_error": 1.0
+      },
+      "within_tolerance_counts": {
+        "1": 50,
+        "2": 52,
+        "3": 53,
+        "5": 54
+      },
+      "within_tolerance_accuracy_all_observed": {
+        "1": 0.8771929824561403,
+        "2": 0.9122807017543859,
+        "3": 0.9298245614035088,
+        "5": 0.9473684210526315
+      }
+    }
+  },
+  "final_contact_changes": {
+    "historical_returned": 57,
+    "current_returned": 54,
+    "both_returned": 54,
+    "both_returned_same_source_frame": 54,
+    "current_unavailable": 3,
+    "historical_returned_current_abstained": 3
+  },
+  "full_clip_parity": {
+    "strict_metadata_load_succeeded": true,
+    "validation_clips": 57,
+    "full_event_dictionaries_compared": 114,
+    "mismatches": [],
+    "inputs_unchanged": true
+  },
+  "artifact_sha256": {
+    "historical": "380df3564a9e6c4eaee6319e69a4ff0df397144b03f69b9781fd6460b308e3a0",
+    "intermediate": "bafd5a4ad701889bba3811e12c1705bf0c882e8c6f9c3f5c24e50f97e5c832c5",
+    "final": "016d13cafb7445d3bee478bd21442bdb604df899efa8341a3c3ced579ebb50e6",
+    "final_audit": "be371b7d6921680a3f6641f3581f0693d5821bd4534306c5e4ddafe7bea7d464",
+    "head_parity": "befee268483beb960802140b7d496b0931ce39f1df0df743d2231ee051043c97"
+  },
+  "current_code_sha256": {
+    "app/pipeline/accuracy/learned.py": "ac9a5b6b7864487160c2a5730bc47a3d28f9ac58c01ced79bb3689e0ff7075d6",
+    "app/pipeline/accuracy/engine.py": "7e37fe29e115ebe6da515df29b1815758ffbdda3c7d02f6aff817a1bdf91afb9",
+    "app/pipeline/accuracy/refinement.py": "98a06db582aade042d639f6e108b952334fee12c33d8d5941e99247730c93868",
+    "app/pipeline/accuracy/config.py": "da20479032e3847dc14b1a857a6c550e5999c54ee60d71188c9a15d3df2c271b",
+    "app/services/accuracy_input.py": "82d7551c766c5eaa5746bb57b7f790f103f0b8dc81dd005fc13c754a98e96e95",
+    "app/services/accuracy_analysis.py": "32c5fd62bd52a3b70e7c499a001a70621a1e629d8432ab3cffec9130aa7df768",
+    "app/services/accuracy_scope.py": "0b65d5ff95066e05d026cdb4224ef3c38a8a5294b59ea21e6b97ec701690b6d7",
+    "app/services/analysis_timeline.py": "0e5dcdadb048c1e6bfb441f5a14a3ab362f477e75c92a863301312cbdbd7c769",
+    "scripts/train_swing_temporal.py": "7185f56f91cc477ff3dbcb4f0cc7c6666ce362d1d8547d8a4efa0317ab02d056",
+    "scripts/compare_accuracy_engines.py": "052a2d19a98c1bdd7918e0a0c30d0440629d4334c965d54c35c5f36c2990aa94"
+  },
+  "limitations": [
+    "The frozen full-clip benchmark remains reproducible. Its metrics must not be presented as the current scoped-service result.",
+    "The lower final conditional MAE follows abstention on three clips; all 54 returned contact frames are unchanged. It is not evidence of a more accurate event predictor.",
+    "All tolerance-accuracy denominators remain 57, including the three abstentions. No isolated clip was removed from evaluation.",
+    "The serving policy was reviewed after a development-cohort integration replay exposed an incomplete-window failure. This is not a fresh blind test or independent generalization result.",
+    "Algorithmic candidate coherence does not verify actual swing count or complete action semantics. No absent-event labels, athlete-disjoint guarantee, physical-contact labels, or verified capture FPS are available."
+  ],
+  "shared_validator_integration_review": {
+    "finding": "No remaining train/service raw-input or source-frame mismatch found in the reviewed paths.",
+    "checks": [
+      "Cached entry validates canonical raw input and source geometry before service execution.",
+      "Live entry validates input before applying scope; the full video timeline is retained and sample frame_index values are not renumbered.",
+      "Learned inference uses the scoped raw poses with source IDs rebuilt from that full timeline.",
+      "Explicit oracle inputs are rejected; deterministic-only tracked fallback cannot enter the learned path.",
+      "Every legacy-isolated window is now ineligible for learned three-phase inference, without changing independent-event scoping."
+    ],
+    "unverified": "A full-clip algorithmic candidate is not independent evidence that all three physical phases or contact are observable."
+  }
+}

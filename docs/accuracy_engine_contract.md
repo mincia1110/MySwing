@@ -60,6 +60,27 @@ The service's frame map owns crop, resize, and pixel-mirror provenance outside
 this engine. Source-side naming remains a model convention, not verified
 anatomical ground truth.
 
+### Shared service/training inputs and selected swing scope
+
+`app/services/accuracy_input.py` is the common cache/service validator. Raw
+observations are canonical; a separate tracked `pose_sequence` can coexist but
+cannot silently become the learned input. Canvas dimensions, original length,
+per-pose source IDs, the full timeline, and mirror/name-restoration provenance
+must agree. Explicit oracle studies use a separate, production-ineligible mode.
+
+When the legacy report sets `swing_window.isolation_applied`, the service limits
+raw/tracked poses and bat observations to those inclusive analysis-frame bounds.
+Original `frame_index` values and the full source timeline are retained. Missing
+pose rows become empty observations only inside the selected window.
+
+A coherent isolated motion candidate does **not** establish that the window
+contains all three phases required by the learned model. Such crops therefore
+keep independent evidence but abstain from learned decoding with
+`complete_swing_scope_unconfirmed`. Unknown full-clip scope uses
+`single_swing_scope_unconfirmed`. A whole-clip caller declaration cannot validate
+a cropped window or override explicitly detected multiplicity. These decisions
+do not depend on successful load/stride phase detection.
+
 ### Actual pixels versus abstract coordinate reflection
 
 The engine's algebraic mirror tests hold joint names fixed while reflecting x.
@@ -242,7 +263,8 @@ correctness of a particular bat line. A false detected line can still generate
 a misleading image-speed peak, which is why the event retains narrow semantics.
 
 The service adapter expands an empty pose list into empty observations on the
-declared video timeline. These are clock placeholders with no invented
+selected swing window, or the declared full timeline when no isolation applies.
+These are clock placeholders with no invented
 keypoints; `pose_observations_status="unavailable"` and
 `pose_observations_reason="no_pose_observations"` remain explicit. This lets
 independently supplied image bat evidence retain its original source mapping.
@@ -263,7 +285,7 @@ temporal sampling, even though they use the same evidence engine.
 
 ## Debug data and reproducibility
 
-`schema_version` is `myswing.accuracy.v1`. The result includes a frozen-config
+The offline engine's `schema_version` is `myswing.accuracy.v1`. Its result includes a frozen-config
 version and SHA-256 fingerprint, frame map, coordinate/reference metadata,
 independent events, overlapping intervals, and ranked foot-settle candidates.
 `pose` contains raw/refined pixel coordinates, raw/refined confidences, and
@@ -271,6 +293,20 @@ per-keypoint masks. `curves` contains hand/foot/body/bat speeds, activity scores
 decision thresholds, joint velocity vectors, and joint acceleration vectors.
 `bat` separates observed and predicted endpoint traces. Floating invalid values
 serialize as JSON `null`, never `NaN` or infinity.
+
+The web worker stores a separate `myswing.accuracy.public.v1` allowlisted
+response. It exposes known events, source-frame/capture-time units, support
+windows, selected scope, safe reason codes, and model version/hash. Raw arrays,
+training cohort IDs, research provenance, paths, and exception strings remain
+offline or in server diagnostics. The report API applies the same projection
+to older persisted full research results. `run_accuracy_analysis` defaults to
+public output; `analyze_cached_clip` explicitly requests offline detail.
+
+External NPZ metadata must be an object with valid nested config/provenance
+objects and finite JSON values; parameter checksums alone are insufficient.
+Optional learned results and complete research results are checked with
+`allow_nan=False` before persistence. Ordinary failures are isolated, while
+Celery `SoftTimeLimitExceeded` propagates to the task's timeout failure path.
 
 Run the component regression tests without loading service fixtures:
 
