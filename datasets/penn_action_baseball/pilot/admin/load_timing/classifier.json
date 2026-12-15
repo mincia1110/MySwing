@@ -1,0 +1,492 @@
+{
+  "S1": {
+    "load_frame": 17,
+    "clip_id": "0196",
+    "cohort": "pilot_discovery",
+    "media": "media/0196.avi",
+    "media_sha256": "54d39a674c113276dd431b4e2c7bfcc097cd2a6e9196e25c1d067997688b96f8",
+    "pose_sha256": "adaa503a13f4e621b9af61690a6e18d07f055e2a417656fda6654f4078116c98",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 41,
+    "avi_playback_fps": 30.0,
+    "source_capture_fps": null,
+    "batting_direction": "right",
+    "mirrored_for_inference": false,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 270
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 270
+    },
+    "analysis_crop_box_xywh": null,
+    "classifier_x_scale": 1.7777777777777777,
+    "keypoint_confidence_threshold": 0.5,
+    "signal_units": "normalized absolute horizontal displacement scaled by AVI width/height per source-frame interval",
+    "previous_pose_frame": 16,
+    "trigger_sources": [
+      "wrist"
+    ],
+    "signals": {
+      "wrist": {
+        "landmark": "right_wrist",
+        "value": 0.012135198307626006,
+        "threshold": 0.01,
+        "strictly_exceeds_threshold": true,
+        "from": {
+          "frame": 16,
+          "x_normalized": 0.6941625934094191,
+          "confidence": 0.9008594751358032,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 17,
+          "x_normalized": 0.6873365443613795,
+          "confidence": 0.8869537115097046,
+          "is_interpolated": false
+        }
+      },
+      "hip": {
+        "landmark": "right_hip",
+        "value": 0.004707053340511456,
+        "threshold": 0.008,
+        "strictly_exceeds_threshold": false,
+        "from": {
+          "frame": 16,
+          "x_normalized": 0.6618435257424911,
+          "confidence": 0.8068668246269226,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 17,
+          "x_normalized": 0.6591958082384534,
+          "confidence": 0.7874981164932251,
+          "is_interpolated": false
+        }
+      }
+    },
+    "prior_load_frame": 17,
+    "prior_load_frame_reproduced": true
+  },
+  "S2": {
+    "load_frame": 3,
+    "clip_id": "0206",
+    "cohort": "holdout",
+    "media": "media/0206.avi",
+    "media_sha256": "1c023867a331e1aca3bb0402ce235513eec0b4cc78828454d4b3b969c4312ff3",
+    "pose_sha256": "77c284d85c0e4ef323f0c07c3a268b76e18157b7ddc7b2ce69fc32cac570d529",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 95,
+    "avi_playback_fps": 30.0,
+    "source_capture_fps": null,
+    "batting_direction": "right",
+    "mirrored_for_inference": false,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 360
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 360
+    },
+    "analysis_crop_box_xywh": null,
+    "classifier_x_scale": 1.3333333333333333,
+    "keypoint_confidence_threshold": 0.5,
+    "signal_units": "normalized absolute horizontal displacement scaled by AVI width/height per source-frame interval",
+    "previous_pose_frame": 2,
+    "trigger_sources": [
+      "wrist"
+    ],
+    "signals": {
+      "wrist": {
+        "landmark": "right_wrist",
+        "value": 0.011626922375419069,
+        "threshold": 0.01,
+        "strictly_exceeds_threshold": true,
+        "from": {
+          "frame": 2,
+          "x_normalized": 0.2611591527122073,
+          "confidence": 0.849116861820221,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 3,
+          "x_normalized": 0.252438960930643,
+          "confidence": 0.8435026407241821,
+          "is_interpolated": false
+        }
+      },
+      "hip": {
+        "landmark": "right_hip",
+        "value": 0.003040317890958673,
+        "threshold": 0.008,
+        "strictly_exceeds_threshold": false,
+        "from": {
+          "frame": 2,
+          "x_normalized": 0.2837948716362007,
+          "confidence": 0.8207688331604004,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 3,
+          "x_normalized": 0.2815146332179817,
+          "confidence": 0.815568208694458,
+          "is_interpolated": false
+        }
+      }
+    }
+  },
+  "S3": {
+    "load_frame": 3,
+    "clip_id": "0191",
+    "cohort": "holdout",
+    "media": "media/0191.avi",
+    "media_sha256": "2e9a9dbcc3811aeb6bc467e02ceb7bde64c80531bac5cc63742c9a07172f0eff",
+    "pose_sha256": "09cab23c83535fcc2422eca28bcae7a966c5cb24dfa4464e4e3b85f72497eadc",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 38,
+    "avi_playback_fps": 30.0,
+    "source_capture_fps": null,
+    "batting_direction": "right",
+    "mirrored_for_inference": false,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 360
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 271
+    },
+    "analysis_crop_box_xywh": [
+      0,
+      45,
+      480,
+      271
+    ],
+    "classifier_x_scale": 1.3333333333333333,
+    "keypoint_confidence_threshold": 0.5,
+    "signal_units": "normalized absolute horizontal displacement scaled by AVI width/height per source-frame interval",
+    "previous_pose_frame": 2,
+    "trigger_sources": [
+      "wrist"
+    ],
+    "signals": {
+      "wrist": {
+        "landmark": "right_wrist",
+        "value": 0.017855118825617744,
+        "threshold": 0.01,
+        "strictly_exceeds_threshold": true,
+        "from": {
+          "frame": 2,
+          "x_normalized": 0.5266657563935344,
+          "confidence": 0.8507726192474365,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 3,
+          "x_normalized": 0.5132744172743211,
+          "confidence": 0.8316278457641602,
+          "is_interpolated": false
+        }
+      },
+      "hip": {
+        "landmark": "right_hip",
+        "value": 0.00042815256035992155,
+        "threshold": 0.008,
+        "strictly_exceeds_threshold": false,
+        "from": {
+          "frame": 2,
+          "x_normalized": 0.5727990140750383,
+          "confidence": 0.7948175668716431,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 3,
+          "x_normalized": 0.5731201284953082,
+          "confidence": 0.8036491870880127,
+          "is_interpolated": false
+        }
+      }
+    }
+  },
+  "S4": {
+    "load_frame": 1,
+    "clip_id": "0221",
+    "cohort": "holdout",
+    "media": "media/0221.avi",
+    "media_sha256": "21ec495f01a53c6eb6940cf683f7622c1bf45a51eda354570a10569d8b75b939",
+    "pose_sha256": "3184ad5cc98898799820c8c5628b37c04f5baa752f23986697c570028c5a9cea",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 77,
+    "avi_playback_fps": 30.0,
+    "source_capture_fps": null,
+    "batting_direction": "left",
+    "mirrored_for_inference": true,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 360
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 360
+    },
+    "analysis_crop_box_xywh": null,
+    "classifier_x_scale": 1.3333333333333333,
+    "keypoint_confidence_threshold": 0.5,
+    "signal_units": "normalized absolute horizontal displacement scaled by AVI width/height per source-frame interval",
+    "previous_pose_frame": 0,
+    "trigger_sources": [
+      "wrist"
+    ],
+    "signals": {
+      "wrist": {
+        "landmark": "left_wrist",
+        "value": 0.017287282335261518,
+        "threshold": 0.01,
+        "strictly_exceeds_threshold": true,
+        "from": {
+          "frame": 0,
+          "x_normalized": 0.35714603232530256,
+          "confidence": 0.6555057764053345,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 1,
+          "x_normalized": 0.3441805705738564,
+          "confidence": 0.7339748740196228,
+          "is_interpolated": false
+        }
+      },
+      "hip": {
+        "landmark": "left_hip",
+        "value": 0.0025094686076045183,
+        "threshold": 0.008,
+        "strictly_exceeds_threshold": false,
+        "from": {
+          "frame": 0,
+          "x_normalized": 0.40886479943680265,
+          "confidence": 0.7598509788513184,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 1,
+          "x_normalized": 0.40698269798109926,
+          "confidence": 0.7625937461853027,
+          "is_interpolated": false
+        }
+      }
+    }
+  },
+  "S5": {
+    "load_frame": 2,
+    "clip_id": "0201",
+    "cohort": "holdout",
+    "media": "media/0201.avi",
+    "media_sha256": "0c24a9cac43cd1ba4c63cf73384f363e6a1b59cf301212468100de4dae67ff3a",
+    "pose_sha256": "127db53ff1ae51993e762c5b618d07df87f450cfe3db57dfb79fcc179a7d3786",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 46,
+    "avi_playback_fps": 30.0,
+    "source_capture_fps": null,
+    "batting_direction": "left",
+    "mirrored_for_inference": true,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 320
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 320
+    },
+    "analysis_crop_box_xywh": null,
+    "classifier_x_scale": 1.5,
+    "keypoint_confidence_threshold": 0.5,
+    "signal_units": "normalized absolute horizontal displacement scaled by AVI width/height per source-frame interval",
+    "previous_pose_frame": 1,
+    "trigger_sources": [
+      "wrist"
+    ],
+    "signals": {
+      "wrist": {
+        "landmark": "left_wrist",
+        "value": 0.011377454525791114,
+        "threshold": 0.01,
+        "strictly_exceeds_threshold": true,
+        "from": {
+          "frame": 1,
+          "x_normalized": 0.2791229910062005,
+          "confidence": 0.715552568435669,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 2,
+          "x_normalized": 0.2715380213223398,
+          "confidence": 0.7893769145011902,
+          "is_interpolated": false
+        }
+      },
+      "hip": {
+        "landmark": "left_hip",
+        "value": 0.004015440028160816,
+        "threshold": 0.008,
+        "strictly_exceeds_threshold": false,
+        "from": {
+          "frame": 1,
+          "x_normalized": 0.35469027304401,
+          "confidence": 0.7305158376693726,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 2,
+          "x_normalized": 0.35201331302523614,
+          "confidence": 0.7352609038352966,
+          "is_interpolated": false
+        }
+      }
+    }
+  },
+  "S6": {
+    "load_frame": 5,
+    "clip_id": "0226",
+    "cohort": "holdout",
+    "media": "media/0226.avi",
+    "media_sha256": "a8acb08dc1759f4cc99b038566b60c920711674ea2deecb7ca70dd917dc31466",
+    "pose_sha256": "73a7f2ebb66dd137edc359291e9d8a96995ac2f8fbfd39b4ff335ec4bb53764b",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 31,
+    "avi_playback_fps": 30.0,
+    "source_capture_fps": null,
+    "batting_direction": "left",
+    "mirrored_for_inference": true,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 320
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 320
+    },
+    "analysis_crop_box_xywh": null,
+    "classifier_x_scale": 1.5,
+    "keypoint_confidence_threshold": 0.5,
+    "signal_units": "normalized absolute horizontal displacement scaled by AVI width/height per source-frame interval",
+    "previous_pose_frame": 4,
+    "trigger_sources": [
+      "wrist"
+    ],
+    "signals": {
+      "wrist": {
+        "landmark": "left_wrist",
+        "value": 0.010122345853596892,
+        "threshold": 0.01,
+        "strictly_exceeds_threshold": true,
+        "from": {
+          "frame": 4,
+          "x_normalized": 0.46537515364276866,
+          "confidence": 0.7433620691299438,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 5,
+          "x_normalized": 0.45862692307370406,
+          "confidence": 0.7637131810188293,
+          "is_interpolated": false
+        }
+      },
+      "hip": {
+        "landmark": "left_hip",
+        "value": 0.0006621884764170805,
+        "threshold": 0.008,
+        "strictly_exceeds_threshold": false,
+        "from": {
+          "frame": 4,
+          "x_normalized": 0.5012646591678883,
+          "confidence": 0.8107005953788757,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 5,
+          "x_normalized": 0.5017061181521664,
+          "confidence": 0.8041527271270752,
+          "is_interpolated": false
+        }
+      }
+    }
+  },
+  "S7": {
+    "load_frame": 9,
+    "clip_id": "0190",
+    "cohort": "holdout",
+    "media": "media/0190.avi",
+    "media_sha256": "b50c61e58bea532a951e1d7d3cf0b99b727715956f42fbbea38dcfe91825b26e",
+    "pose_sha256": "0967b5f5e32ae51742c82592ad8995e2973ca393fbc1f1e34f836679346b4dea",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 44,
+    "avi_playback_fps": 30.0,
+    "source_capture_fps": null,
+    "batting_direction": "right",
+    "mirrored_for_inference": false,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 270
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 270
+    },
+    "analysis_crop_box_xywh": null,
+    "classifier_x_scale": 1.7777777777777777,
+    "keypoint_confidence_threshold": 0.5,
+    "signal_units": "normalized absolute horizontal displacement scaled by AVI width/height per source-frame interval",
+    "previous_pose_frame": 8,
+    "trigger_sources": [
+      "wrist"
+    ],
+    "signals": {
+      "wrist": {
+        "landmark": "right_wrist",
+        "value": 0.010134371225204811,
+        "threshold": 0.01,
+        "strictly_exceeds_threshold": true,
+        "from": {
+          "frame": 8,
+          "x_normalized": 0.34025843496977665,
+          "confidence": 0.8887932300567627,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 9,
+          "x_normalized": 0.33455785115559894,
+          "confidence": 0.9194314479827881,
+          "is_interpolated": false
+        }
+      },
+      "hip": {
+        "landmark": "right_hip",
+        "value": 0.004539202919436904,
+        "threshold": 0.008,
+        "strictly_exceeds_threshold": false,
+        "from": {
+          "frame": 8,
+          "x_normalized": 0.4059183970986245,
+          "confidence": 0.8021522760391235,
+          "is_interpolated": false
+        },
+        "to": {
+          "frame": 9,
+          "x_normalized": 0.4033650954564412,
+          "confidence": 0.8198459148406982,
+          "is_interpolated": false
+        }
+      }
+    }
+  }
+}

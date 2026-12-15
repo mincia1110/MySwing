@@ -1,0 +1,145 @@
+{
+  "provenance": "Independent automated visual readings by two sessions of GPT-6.2-Sol. Human adjudication pending for all clips.",
+  "clips": [
+    {
+      "clip_id": "0170",
+      "reader_a": [
+        "observed",
+        32
+      ],
+      "reader_b": [
+        "observed",
+        32
+      ],
+      "frame_difference": 0,
+      "status_agrees": true,
+      "exact_agreement": true
+    },
+    {
+      "clip_id": "0196",
+      "reader_a": [
+        "observed",
+        16
+      ],
+      "reader_b": [
+        "observed",
+        16
+      ],
+      "frame_difference": 0,
+      "status_agrees": true,
+      "exact_agreement": true
+    },
+    {
+      "clip_id": "0209",
+      "reader_a": [
+        "unclear",
+        null
+      ],
+      "reader_b": [
+        "unclear",
+        null
+      ],
+      "frame_difference": null,
+      "status_agrees": true,
+      "exact_agreement": true
+    },
+    {
+      "clip_id": "0228",
+      "reader_a": [
+        "unclear",
+        null
+      ],
+      "reader_b": [
+        "unclear",
+        null
+      ],
+      "frame_difference": null,
+      "status_agrees": true,
+      "exact_agreement": true
+    },
+    {
+      "clip_id": "0239",
+      "reader_a": [
+        "observed",
+        22
+      ],
+      "reader_b": [
+        "observed",
+        22
+      ],
+      "frame_difference": 0,
+      "status_agrees": true,
+      "exact_agreement": true
+    },
+    {
+      "clip_id": "0260",
+      "reader_a": [
+        "unclear",
+        null
+      ],
+      "reader_b": [
+        "observed",
+        24
+      ],
+      "frame_difference": null,
+      "status_agrees": false,
+      "exact_agreement": false
+    },
+    {
+      "clip_id": "0279",
+      "reader_a": [
+        "unclear",
+        null
+      ],
+      "reader_b": [
+        "observed",
+        16
+      ],
+      "frame_difference": null,
+      "status_agrees": false,
+      "exact_agreement": false
+    },
+    {
+      "clip_id": "0293",
+      "reader_a": [
+        "observed",
+        17
+      ],
+      "reader_b": [
+        "observed",
+        17
+      ],
+      "frame_difference": 0,
+      "status_agrees": true,
+      "exact_agreement": true
+    },
+    {
+      "clip_id": "0301",
+      "reader_a": [
+        "unclear",
+        null
+      ],
+      "reader_b": [
+        "unclear",
+        null
+      ],
+      "frame_difference": null,
+      "status_agrees": true,
+      "exact_agreement": true
+    },
+    {
+      "clip_id": "0331",
+      "reader_a": [
+        "absent",
+        null
+      ],
+      "reader_b": [
+        "absent",
+        null
+      ],
+      "frame_difference": null,
+      "status_agrees": true,
+      "exact_agreement": true
+    }
+  ]
+}

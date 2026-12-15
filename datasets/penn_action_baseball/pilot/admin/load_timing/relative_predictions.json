@@ -1,0 +1,610 @@
+{
+  "S1": {
+    "clip_id": "0196",
+    "cohort": "pilot_discovery",
+    "media": "media/0196.avi",
+    "media_sha256": "54d39a674c113276dd431b4e2c7bfcc097cd2a6e9196e25c1d067997688b96f8",
+    "pose_sha256": "adaa503a13f4e621b9af61690a6e18d07f055e2a417656fda6654f4078116c98",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 41,
+    "batting_direction": "right",
+    "mirrored_for_inference": false,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 270
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 270
+    },
+    "analysis_crop_box_xywh": null,
+    "experiment_sha256": "1a8550f7f98de3c29d150ae2063aa03e39f978a3122c8839114ef557f96753ec",
+    "baseline_frame": 17,
+    "candidate_frame": 21,
+    "baseline_reproduced": true,
+    "candidate_delta_frames": 4,
+    "candidate_diagnostics": {
+      "at_baseline_frame": {
+        "frame": 17,
+        "hip": {
+          "value": 0.004707053340511456,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": null,
+          "threshold": 0.01,
+          "three_source_frames": [
+            16,
+            17,
+            18
+          ],
+          "rear_minus_front_ankle_x": [
+            0.29786462364373373,
+            0.2910718564633973,
+            0.28956797518939875
+          ],
+          "ankle_separation_range": 0.008296648454334976,
+          "ankle_threshold": 0.005,
+          "reason": "ankle_separation_unstable"
+        }
+      },
+      "at_candidate_frame": {
+        "frame": 21,
+        "hip": {
+          "value": 0.00802477060092816,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": 0.00293105316382864,
+          "threshold": 0.01,
+          "three_source_frames": [
+            20,
+            21,
+            22
+          ],
+          "rear_minus_front_ankle_x": [
+            0.2862251591351297,
+            0.2876139676405324,
+            0.2902694436962958
+          ],
+          "ankle_separation_range": 0.004044284561166123,
+          "ankle_threshold": 0.005,
+          "rearward_wrist_steps": [
+            0.0022202537705500918,
+            0.003641852557107188
+          ],
+          "reason": "relative_wrist_below_or_at_threshold"
+        }
+      },
+      "first_crossing_sources": [
+        "hip"
+      ],
+      "qualifying_interval_count": 6,
+      "reason": "first_candidate_threshold_crossing"
+    }
+  },
+  "S2": {
+    "clip_id": "0206",
+    "cohort": "holdout",
+    "media": "media/0206.avi",
+    "media_sha256": "1c023867a331e1aca3bb0402ce235513eec0b4cc78828454d4b3b969c4312ff3",
+    "pose_sha256": "77c284d85c0e4ef323f0c07c3a268b76e18157b7ddc7b2ce69fc32cac570d529",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 95,
+    "batting_direction": "right",
+    "mirrored_for_inference": false,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 360
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 360
+    },
+    "analysis_crop_box_xywh": null,
+    "experiment_sha256": "1a8550f7f98de3c29d150ae2063aa03e39f978a3122c8839114ef557f96753ec",
+    "baseline_frame": 3,
+    "candidate_frame": 35,
+    "baseline_reproduced": true,
+    "candidate_delta_frames": 32,
+    "candidate_diagnostics": {
+      "at_baseline_frame": {
+        "frame": 3,
+        "hip": {
+          "value": 0.003040317890958673,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": null,
+          "threshold": 0.01,
+          "three_source_frames": [
+            2,
+            3,
+            4
+          ],
+          "rear_minus_front_ankle_x": [
+            -0.2749820669285125,
+            -0.2747440337876065,
+            -0.2747440337876065
+          ],
+          "ankle_separation_range": 0.00023803314090603545,
+          "ankle_threshold": 0.005,
+          "rearward_wrist_steps": [
+            0.005484714172780514,
+            -0.0
+          ],
+          "reason": "rearward_wrist_motion_not_sustained"
+        }
+      },
+      "at_candidate_frame": {
+        "frame": 35,
+        "hip": {
+          "value": 0.008158468072199183,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": null,
+          "threshold": 0.01,
+          "three_source_frames": [
+            34,
+            35,
+            36
+          ],
+          "rear_minus_front_ankle_x": [
+            -0.31335514400982195,
+            -0.3274861293223997,
+            -0.3274861293223997
+          ],
+          "ankle_separation_range": 0.014130985312577726,
+          "ankle_threshold": 0.005,
+          "reason": "ankle_separation_unstable"
+        }
+      },
+      "first_crossing_sources": [
+        "hip"
+      ],
+      "qualifying_interval_count": 15,
+      "reason": "first_candidate_threshold_crossing"
+    }
+  },
+  "S3": {
+    "clip_id": "0191",
+    "cohort": "holdout",
+    "media": "media/0191.avi",
+    "media_sha256": "2e9a9dbcc3811aeb6bc467e02ceb7bde64c80531bac5cc63742c9a07172f0eff",
+    "pose_sha256": "09cab23c83535fcc2422eca28bcae7a966c5cb24dfa4464e4e3b85f72497eadc",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 38,
+    "batting_direction": "right",
+    "mirrored_for_inference": false,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 360
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 271
+    },
+    "analysis_crop_box_xywh": [
+      0,
+      45,
+      480,
+      271
+    ],
+    "experiment_sha256": "1a8550f7f98de3c29d150ae2063aa03e39f978a3122c8839114ef557f96753ec",
+    "baseline_frame": 3,
+    "candidate_frame": 2,
+    "baseline_reproduced": true,
+    "candidate_delta_frames": -1,
+    "candidate_diagnostics": {
+      "at_baseline_frame": {
+        "frame": 3,
+        "hip": {
+          "value": 0.00042815256035992155,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": 0.009294730139016641,
+          "threshold": 0.01,
+          "three_source_frames": [
+            2,
+            3,
+            4
+          ],
+          "rear_minus_front_ankle_x": [
+            -0.26281977103402215,
+            -0.26458103908225894,
+            -0.26769139866034186
+          ],
+          "ankle_separation_range": 0.004871627626319708,
+          "ankle_threshold": 0.005,
+          "rearward_wrist_steps": [
+            0.01621802096876005,
+            0.00237143930927323
+          ],
+          "reason": "relative_wrist_below_or_at_threshold"
+        }
+      },
+      "at_candidate_frame": {
+        "frame": 2,
+        "hip": {
+          "value": 0.002419180143624633,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": 0.010097439116280988,
+          "threshold": 0.01,
+          "three_source_frames": [
+            1,
+            2,
+            3
+          ],
+          "rear_minus_front_ankle_x": [
+            -0.26351146844940054,
+            -0.26281977103402215,
+            -0.26458103908225894
+          ],
+          "ankle_separation_range": 0.001761268048236786,
+          "ankle_threshold": 0.005,
+          "rearward_wrist_steps": [
+            0.003976857263801925,
+            0.01621802096876005
+          ],
+          "reason": "wrist_crossed_threshold"
+        }
+      },
+      "first_crossing_sources": [
+        "relative_wrist"
+      ],
+      "qualifying_interval_count": 5,
+      "reason": "first_candidate_threshold_crossing"
+    }
+  },
+  "S4": {
+    "clip_id": "0221",
+    "cohort": "holdout",
+    "media": "media/0221.avi",
+    "media_sha256": "21ec495f01a53c6eb6940cf683f7622c1bf45a51eda354570a10569d8b75b939",
+    "pose_sha256": "3184ad5cc98898799820c8c5628b37c04f5baa752f23986697c570028c5a9cea",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 77,
+    "batting_direction": "left",
+    "mirrored_for_inference": true,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 360
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 360
+    },
+    "analysis_crop_box_xywh": null,
+    "experiment_sha256": "1a8550f7f98de3c29d150ae2063aa03e39f978a3122c8839114ef557f96753ec",
+    "baseline_frame": 1,
+    "candidate_frame": 31,
+    "baseline_reproduced": true,
+    "candidate_delta_frames": 30,
+    "candidate_diagnostics": {
+      "at_baseline_frame": {
+        "frame": 1,
+        "hip": {
+          "value": 0.0025094686076045183,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": null,
+          "threshold": 0.01,
+          "three_source_frames": [
+            0,
+            1,
+            2
+          ],
+          "rear_minus_front_ankle_x": [
+            0.2913490547281171,
+            0.2930765945671333,
+            0.2930765945671333
+          ],
+          "ankle_separation_range": 0.00172753983901619,
+          "ankle_threshold": 0.005,
+          "rearward_wrist_steps": [
+            -0.015269810696029024,
+            0.0
+          ],
+          "reason": "rearward_wrist_motion_not_sustained"
+        }
+      },
+      "at_candidate_frame": {
+        "frame": 31,
+        "hip": {
+          "value": 0.012616854464566174,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": null,
+          "threshold": 0.01,
+          "three_source_frames": [
+            30,
+            31,
+            32
+          ],
+          "rear_minus_front_ankle_x": [
+            0.3954040697879261,
+            0.3914025094774034,
+            0.3914025094774034
+          ],
+          "ankle_separation_range": 0.004001560310522678,
+          "ankle_threshold": 0.005,
+          "rearward_wrist_steps": [
+            -0.00016233352599326345,
+            0.0
+          ],
+          "reason": "rearward_wrist_motion_not_sustained"
+        }
+      },
+      "first_crossing_sources": [
+        "hip"
+      ],
+      "qualifying_interval_count": 11,
+      "reason": "first_candidate_threshold_crossing"
+    }
+  },
+  "S5": {
+    "clip_id": "0201",
+    "cohort": "holdout",
+    "media": "media/0201.avi",
+    "media_sha256": "0c24a9cac43cd1ba4c63cf73384f363e6a1b59cf301212468100de4dae67ff3a",
+    "pose_sha256": "127db53ff1ae51993e762c5b618d07df87f450cfe3db57dfb79fcc179a7d3786",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 46,
+    "batting_direction": "left",
+    "mirrored_for_inference": true,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 320
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 320
+    },
+    "analysis_crop_box_xywh": null,
+    "experiment_sha256": "1a8550f7f98de3c29d150ae2063aa03e39f978a3122c8839114ef557f96753ec",
+    "baseline_frame": 2,
+    "candidate_frame": 24,
+    "baseline_reproduced": true,
+    "candidate_delta_frames": 22,
+    "candidate_diagnostics": {
+      "at_baseline_frame": {
+        "frame": 2,
+        "hip": {
+          "value": 0.004015440028160816,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": null,
+          "threshold": 0.01,
+          "three_source_frames": [
+            1,
+            2,
+            3
+          ],
+          "rear_minus_front_ankle_x": [
+            0.3017585384077393,
+            0.3010183379519731,
+            0.30303914099931717
+          ],
+          "ankle_separation_range": 0.0020208030473440886,
+          "ankle_threshold": 0.005,
+          "rearward_wrist_steps": [
+            -0.005914785928325728,
+            0.0037545046070590338
+          ],
+          "reason": "rearward_wrist_motion_not_sustained"
+        }
+      },
+      "at_candidate_frame": {
+        "frame": 24,
+        "hip": {
+          "value": 0.0089902170623343,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": null,
+          "threshold": 0.01,
+          "three_source_frames": [
+            23,
+            24,
+            25
+          ],
+          "rear_minus_front_ankle_x": [
+            0.3791939265405137,
+            0.38657953046883153,
+            0.39255107628802477
+          ],
+          "ankle_separation_range": 0.013357149747511066,
+          "ankle_threshold": 0.005,
+          "reason": "ankle_separation_unstable"
+        }
+      },
+      "first_crossing_sources": [
+        "hip"
+      ],
+      "qualifying_interval_count": 12,
+      "reason": "first_candidate_threshold_crossing"
+    }
+  },
+  "S6": {
+    "clip_id": "0226",
+    "cohort": "holdout",
+    "media": "media/0226.avi",
+    "media_sha256": "a8acb08dc1759f4cc99b038566b60c920711674ea2deecb7ca70dd917dc31466",
+    "pose_sha256": "73a7f2ebb66dd137edc359291e9d8a96995ac2f8fbfd39b4ff335ec4bb53764b",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 31,
+    "batting_direction": "left",
+    "mirrored_for_inference": true,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 320
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 320
+    },
+    "analysis_crop_box_xywh": null,
+    "experiment_sha256": "1a8550f7f98de3c29d150ae2063aa03e39f978a3122c8839114ef557f96753ec",
+    "baseline_frame": 5,
+    "candidate_frame": 17,
+    "baseline_reproduced": true,
+    "candidate_delta_frames": 12,
+    "candidate_diagnostics": {
+      "at_baseline_frame": {
+        "frame": 5,
+        "hip": {
+          "value": 0.0006621884764170805,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": null,
+          "threshold": 0.01,
+          "three_source_frames": [
+            4,
+            5,
+            6
+          ],
+          "rear_minus_front_ankle_x": [
+            0.20149393816245728,
+            0.20770326198544345,
+            0.21773695014417163
+          ],
+          "ankle_separation_range": 0.01624301198171435,
+          "ankle_threshold": 0.005,
+          "reason": "ankle_separation_unstable"
+        }
+      },
+      "at_candidate_frame": {
+        "frame": 17,
+        "hip": {
+          "value": 0.00037700304528692774,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": 0.051598771344288225,
+          "threshold": 0.01,
+          "three_source_frames": [
+            16,
+            17,
+            18
+          ],
+          "rear_minus_front_ankle_x": [
+            0.24904807680286467,
+            0.24973397771827868,
+            0.24784220359288153
+          ],
+          "ankle_separation_range": 0.0018917741253971498,
+          "ankle_threshold": 0.005,
+          "rearward_wrist_steps": [
+            0.03354283500812025,
+            0.0696547076804562
+          ],
+          "reason": "wrist_crossed_threshold"
+        }
+      },
+      "first_crossing_sources": [
+        "relative_wrist"
+      ],
+      "qualifying_interval_count": 2,
+      "reason": "first_candidate_threshold_crossing"
+    }
+  },
+  "S7": {
+    "clip_id": "0190",
+    "cohort": "holdout",
+    "media": "media/0190.avi",
+    "media_sha256": "b50c61e58bea532a951e1d7d3cf0b99b727715956f42fbbea38dcfe91825b26e",
+    "pose_sha256": "0967b5f5e32ae51742c82592ad8995e2973ca393fbc1f1e34f836679346b4dea",
+    "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+    "frame_count": 44,
+    "batting_direction": "right",
+    "mirrored_for_inference": false,
+    "coordinate_space": "normalized_xy_in_analysis_image",
+    "classifier_frame_size": {
+      "width": 480,
+      "height": 270
+    },
+    "analysis_frame_size": {
+      "width": 480,
+      "height": 270
+    },
+    "analysis_crop_box_xywh": null,
+    "experiment_sha256": "1a8550f7f98de3c29d150ae2063aa03e39f978a3122c8839114ef557f96753ec",
+    "baseline_frame": 9,
+    "candidate_frame": 21,
+    "baseline_reproduced": true,
+    "candidate_delta_frames": 12,
+    "candidate_diagnostics": {
+      "at_baseline_frame": {
+        "frame": 9,
+        "hip": {
+          "value": 0.004539202919436904,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": 0.0026160993406342133,
+          "threshold": 0.01,
+          "three_source_frames": [
+            8,
+            9,
+            10
+          ],
+          "rear_minus_front_ankle_x": [
+            -0.31058204308566106,
+            -0.3068466186523438,
+            -0.30872657325946623
+          ],
+          "ankle_separation_range": 0.003735424433317258,
+          "ankle_threshold": 0.005,
+          "rearward_wrist_steps": [
+            0.0032653089405761822,
+            0.0019668897406922444
+          ],
+          "reason": "relative_wrist_below_or_at_threshold"
+        }
+      },
+      "at_candidate_frame": {
+        "frame": 21,
+        "hip": {
+          "value": 0.00871046609762644,
+          "threshold": 0.008
+        },
+        "relative_wrist": {
+          "value": null,
+          "threshold": 0.01,
+          "three_source_frames": [
+            20,
+            21,
+            22
+          ],
+          "rear_minus_front_ankle_x": [
+            -0.35786680377054,
+            -0.353357236659913,
+            -0.34600105378086926
+          ],
+          "ankle_separation_range": 0.011865749989670715,
+          "ankle_threshold": 0.005,
+          "reason": "ankle_separation_unstable"
+        }
+      },
+      "first_crossing_sources": [
+        "hip"
+      ],
+      "qualifying_interval_count": 15,
+      "reason": "first_candidate_threshold_crossing"
+    }
+  }
+}

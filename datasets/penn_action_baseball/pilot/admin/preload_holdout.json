@@ -1,0 +1,1006 @@
+{
+  "schema_version": 1,
+  "selection": {
+    "rules": {
+      "action": "baseball_swing",
+      "phase_split": "val",
+      "eligible_by_view": {
+        "left": 20,
+        "right": 25
+      },
+      "per_view": 6,
+      "rank": "ascending hex SHA-256 of UTF-8(prefix + clip_id), ties by clip_id",
+      "rank_prefix": "penn-preload-holdout-v1:",
+      "excluded_pilot_ids": [
+        "0170",
+        "0196",
+        "0209",
+        "0228",
+        "0239",
+        "0260",
+        "0279",
+        "0293",
+        "0301",
+        "0331"
+      ],
+      "excluded_known_pilot_scene_ids": [
+        "0207",
+        "0208",
+        "0227"
+      ],
+      "exclude_pilot_media_sha256": true
+    },
+    "manifest_sha256": "d05e37adfda74bad575c8b9a29dd67825f774e912bb1cb3ea7ff8d9a68c48d2d",
+    "pilot_list_sha256": "00041ef43002fcb7c295af520835499582e0440f0d93d67419d4c15a0b941895",
+    "clips": [
+      {
+        "clip_id": "0190",
+        "media": "media/0190.avi",
+        "media_sha256": "b50c61e58bea532a951e1d7d3cf0b99b727715956f42fbbea38dcfe91825b26e",
+        "view": "right",
+        "frames": 44
+      },
+      {
+        "clip_id": "0191",
+        "media": "media/0191.avi",
+        "media_sha256": "2e9a9dbcc3811aeb6bc467e02ceb7bde64c80531bac5cc63742c9a07172f0eff",
+        "view": "right",
+        "frames": 38
+      },
+      {
+        "clip_id": "0201",
+        "media": "media/0201.avi",
+        "media_sha256": "0c24a9cac43cd1ba4c63cf73384f363e6a1b59cf301212468100de4dae67ff3a",
+        "view": "left",
+        "frames": 46
+      },
+      {
+        "clip_id": "0206",
+        "media": "media/0206.avi",
+        "media_sha256": "1c023867a331e1aca3bb0402ce235513eec0b4cc78828454d4b3b969c4312ff3",
+        "view": "right",
+        "frames": 95
+      },
+      {
+        "clip_id": "0214",
+        "media": "media/0214.avi",
+        "media_sha256": "ebfeba783986755192385c04ba1c3b859036d21027f02ea53d04a603183da562",
+        "view": "right",
+        "frames": 39
+      },
+      {
+        "clip_id": "0221",
+        "media": "media/0221.avi",
+        "media_sha256": "21ec495f01a53c6eb6940cf683f7622c1bf45a51eda354570a10569d8b75b939",
+        "view": "left",
+        "frames": 77
+      },
+      {
+        "clip_id": "0226",
+        "media": "media/0226.avi",
+        "media_sha256": "a8acb08dc1759f4cc99b038566b60c920711674ea2deecb7ca70dd917dc31466",
+        "view": "left",
+        "frames": 31
+      },
+      {
+        "clip_id": "0229",
+        "media": "media/0229.avi",
+        "media_sha256": "fafe76395b7926ff3e1c62c66aeedc2c7d3c13e2c301ed8c9ffffc6c30f968f0",
+        "view": "left",
+        "frames": 83
+      },
+      {
+        "clip_id": "0249",
+        "media": "media/0249.avi",
+        "media_sha256": "9d3a50b737b7ba67ff02da62c3d22d718ca4132ca2b63661b7177b5d3ce73606",
+        "view": "left",
+        "frames": 44
+      },
+      {
+        "clip_id": "0255",
+        "media": "media/0255.avi",
+        "media_sha256": "e2f00f275d5f774004068da18b7395792a38419162aee22c2ce2cf13d4262eed",
+        "view": "left",
+        "frames": 35
+      },
+      {
+        "clip_id": "0300",
+        "media": "media/0300.avi",
+        "media_sha256": "bc32a49bce261c3a55c1782f94d3b217d3ed3ea4d678c3e2a4dd3380f944650d",
+        "view": "right",
+        "frames": 50
+      },
+      {
+        "clip_id": "0310",
+        "media": "media/0310.avi",
+        "media_sha256": "75fded3aea64a4fb1d2fbcbeb270c0d6361f3894a5176637afbac247ef3e2327",
+        "view": "right",
+        "frames": 38
+      }
+    ]
+  },
+  "inference": {
+    "backend": "rtmpose",
+    "mode": "balanced",
+    "runtime": "onnxruntime",
+    "device": "cpu",
+    "python": "3.11.15",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "opencv": "4.11.0",
+    "rtmlib": "0.0.15",
+    "onnxruntime": "1.27.0",
+    "numpy": "1.26.4",
+    "fps_basis": "30 FPS AVI playback used by both methods; source capture FPS unknown",
+    "pipeline": "normalize_frames_for_analysis and _run_pose_estimation"
+  },
+  "compare_source": {
+    "path": "scripts/preload_stride_experiment.py",
+    "sha256": "15bf18147db2cc5ddaf2e8f0d361ce2992927bc9312e74458d76650b8b3a0c6c",
+    "git_head": "d1fbbfe79d9b3fcab6cd658aa7d502c7a8a3dde5",
+    "dependency_sha256": {
+      "app/models/pose.py": "ea6c0e4a2f195c0feedbd67715eb647cc1fd53b120995bfc0301bf8963247bd9",
+      "app/pipeline/pose_tracker.py": "fb74ff2d5b64947370c362991054c11b1e77ac8ce70fd3821b4e8f578808ee33",
+      "app/pipeline/rtmpose_estimator.py": "7c96672043c1b70aaa9bed994626bc486ec0db84bc55acdea3283661ba48be22",
+      "app/pipeline/swing_classifier.py": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+      "app/pipeline/swing_evaluator.py": "3c5131dcaf2d3ffc78dd9d27b3b6f5862424e9776bdf37596f79fa0b935c98f0",
+      "app/services/video_normalizer.py": "3157398a2f30570865df7cbf0036c5eb75ce6beda27d0e4c73150b6b567f610d",
+      "app/tasks/pipeline.py": "ed6a2eaa6a02fd072c5e6299781fe0e55a56431f9d50f08b09f362e8c8bee306"
+    }
+  },
+  "protocol": {
+    "direct": "compare(poses, fps, batting_direction); classifier uses width=height=1",
+    "aspect_matched": "same pose cache and compare call; inject raw AVI width and height into only the comparator's SwingPhaseClassifier factory inside this process",
+    "pilot_metadata": {
+      "path": "datasets/penn_action_baseball/pilot/admin/preload_pilot.json",
+      "sha256": "58e0cb5d59997207ed9eb34d2e8f72f5c08a8128b2dfb9a262c57619e257629b",
+      "direct_run": "스크립트 원형 그대로 호출. 분류기 기본 width/height=1/1.",
+      "aspect_matched_control": "오프라인 진단 프로세스에서 분류기 생성 인자만 실제 영상 폭·높이로 고정한 대조 실행. 포즈, FPS, 타석 방향, 검출과 후보 로직 동일."
+    },
+    "frame_indices": "zero-based source AVI; windows include both endpoints",
+    "independence": "pilot clip IDs and known repeats excluded; athlete identity unknown",
+    "reference_scope": "No foot-plant ground truth. Counts are outputs of each method.",
+    "pose_inputs": "선정과 무결성 확인에 매니페스트를 사용했다. RTMPose 추론은 AVI 픽셀만 사용했다.",
+    "handedness": "원영상에서 자세, 앞발, 팔로스루를 보고 추정했다. 왼손 타석으로 추정한 영상은 앱과 같이 좌우 반전하고 실제 타석 방향 인자는 left로 유지했다.",
+    "aspect_dimensions": "파일럿 대조와 같은 원본 AVI 폭·높이. 0191에는 정규화 시 레터박스 크롭이 적용돼 원본 480×360과 추론 480×271을 함께 기록했다.",
+    "candidate_search_at_playback_fps_frames_each_side": 6,
+    "pose_hash_encoding": "UTF-8 JSON with sorted keys, compact separators, and default ASCII escaping"
+  },
+  "summary": {
+    "selected_clips": 12,
+    "source_frames": 620,
+    "direct": {
+      "baseline_windows": 5,
+      "candidate_windows": 5,
+      "baseline_detected": 1,
+      "candidate_detected": 1,
+      "candidate_only": 0,
+      "baseline_only": 0,
+      "changed_windows": 0,
+      "changed_frames": 0
+    },
+    "aspect_matched": {
+      "baseline_windows": 5,
+      "candidate_windows": 5,
+      "baseline_detected": 2,
+      "candidate_detected": 2,
+      "candidate_only": 0,
+      "baseline_only": 0,
+      "changed_windows": 0,
+      "changed_frames": 0
+    },
+    "aspect_changed_baseline_windows": 1,
+    "aspect_changed_baseline_frames": 1
+  },
+  "new_detection_review_targets": [
+    {
+      "clip_id": "0226",
+      "frame": 25,
+      "reasons": [
+        "aspect_only_baseline",
+        "aspect_only_candidate"
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "clip_id": "0190",
+      "media": "media/0190.avi",
+      "media_sha256": "b50c61e58bea532a951e1d7d3cf0b99b727715956f42fbbea38dcfe91825b26e",
+      "view": "right",
+      "frames": 44,
+      "batting_direction": "right",
+      "handedness_basis": "visual assumption from stance, lead foot and follow-through",
+      "handedness_review_frames": [
+        6,
+        17,
+        25,
+        34
+      ],
+      "mirrored_for_inference": false,
+      "fps": 30.0,
+      "pose_quality": {
+        "input_frame_count": 44,
+        "frames_with_pose": 44,
+        "frame_coverage": 1.0,
+        "critical_joint_coverage": 1.0,
+        "mean_keypoint_count": 20.0,
+        "quality_score": 1.0,
+        "recovered_frame_count": 0,
+        "retained_keypoint_confidence": 0.3
+      },
+      "pose_backend_attempts": [
+        {
+          "backend": "rtmpose",
+          "available": true,
+          "inference_failure_count": 0
+        }
+      ],
+      "pose_sha256": "0967b5f5e32ae51742c82592ad8995e2973ca393fbc1f1e34f836679346b4dea",
+      "frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "analysis_frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "analysis_crop_box": null,
+      "direct": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      }
+    },
+    {
+      "clip_id": "0191",
+      "media": "media/0191.avi",
+      "media_sha256": "2e9a9dbcc3811aeb6bc467e02ceb7bde64c80531bac5cc63742c9a07172f0eff",
+      "view": "right",
+      "frames": 38,
+      "batting_direction": "right",
+      "handedness_basis": "visual assumption from stance, lead foot and follow-through",
+      "handedness_review_frames": [
+        5,
+        14,
+        22,
+        29
+      ],
+      "mirrored_for_inference": false,
+      "fps": 30.0,
+      "pose_quality": {
+        "input_frame_count": 38,
+        "frames_with_pose": 38,
+        "frame_coverage": 1.0,
+        "critical_joint_coverage": 1.0,
+        "mean_keypoint_count": 20.0,
+        "quality_score": 1.0,
+        "recovered_frame_count": 0,
+        "retained_keypoint_confidence": 0.3
+      },
+      "pose_backend_attempts": [
+        {
+          "backend": "rtmpose",
+          "available": true,
+          "inference_failure_count": 0
+        }
+      ],
+      "pose_sha256": "09cab23c83535fcc2422eca28bcae7a966c5cb24dfa4464e4e3b85f72497eadc",
+      "frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "analysis_frame_size": {
+        "width": 480,
+        "height": 271
+      },
+      "analysis_crop_box": [
+        0,
+        45,
+        480,
+        271
+      ],
+      "direct": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      }
+    },
+    {
+      "clip_id": "0201",
+      "media": "media/0201.avi",
+      "media_sha256": "0c24a9cac43cd1ba4c63cf73384f363e6a1b59cf301212468100de4dae67ff3a",
+      "view": "left",
+      "frames": 46,
+      "batting_direction": "left",
+      "handedness_basis": "visual assumption from stance, lead foot and follow-through",
+      "handedness_review_frames": [
+        6,
+        18,
+        27,
+        36
+      ],
+      "mirrored_for_inference": true,
+      "fps": 30.0,
+      "pose_quality": {
+        "input_frame_count": 46,
+        "frames_with_pose": 46,
+        "frame_coverage": 1.0,
+        "critical_joint_coverage": 1.0,
+        "mean_keypoint_count": 20.0,
+        "quality_score": 1.0,
+        "recovered_frame_count": 0,
+        "retained_keypoint_confidence": 0.3
+      },
+      "pose_backend_attempts": [
+        {
+          "backend": "rtmpose",
+          "available": true,
+          "inference_failure_count": 0
+        }
+      ],
+      "pose_sha256": "127db53ff1ae51993e762c5b618d07df87f450cfe3db57dfb79fcc179a7d3786",
+      "frame_size": {
+        "width": 480,
+        "height": 320
+      },
+      "analysis_frame_size": {
+        "width": 480,
+        "height": 320
+      },
+      "analysis_crop_box": null,
+      "direct": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      }
+    },
+    {
+      "clip_id": "0206",
+      "media": "media/0206.avi",
+      "media_sha256": "1c023867a331e1aca3bb0402ce235513eec0b4cc78828454d4b3b969c4312ff3",
+      "view": "right",
+      "frames": 95,
+      "batting_direction": "right",
+      "handedness_basis": "visual assumption from stance, lead foot and follow-through",
+      "handedness_review_frames": [
+        14,
+        37,
+        56,
+        75
+      ],
+      "mirrored_for_inference": false,
+      "fps": 30.0,
+      "pose_quality": {
+        "input_frame_count": 95,
+        "frames_with_pose": 95,
+        "frame_coverage": 1.0,
+        "critical_joint_coverage": 1.0,
+        "mean_keypoint_count": 20.0,
+        "quality_score": 1.0,
+        "recovered_frame_count": 0,
+        "retained_keypoint_confidence": 0.3
+      },
+      "pose_backend_attempts": [
+        {
+          "backend": "rtmpose",
+          "available": true,
+          "inference_failure_count": 0
+        }
+      ],
+      "pose_sha256": "77c284d85c0e4ef323f0c07c3a268b76e18157b7ddc7b2ce69fc32cac570d529",
+      "frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "analysis_frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "analysis_crop_box": null,
+      "direct": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      }
+    },
+    {
+      "clip_id": "0214",
+      "media": "media/0214.avi",
+      "media_sha256": "ebfeba783986755192385c04ba1c3b859036d21027f02ea53d04a603183da562",
+      "view": "right",
+      "frames": 39,
+      "batting_direction": "right",
+      "handedness_basis": "visual assumption from stance, lead foot and follow-through",
+      "handedness_review_frames": [
+        5,
+        15,
+        22,
+        30
+      ],
+      "mirrored_for_inference": false,
+      "fps": 30.0,
+      "pose_quality": {
+        "input_frame_count": 39,
+        "frames_with_pose": 39,
+        "frame_coverage": 1.0,
+        "critical_joint_coverage": 1.0,
+        "mean_keypoint_count": 20.0,
+        "quality_score": 1.0,
+        "recovered_frame_count": 0,
+        "retained_keypoint_confidence": 0.3
+      },
+      "pose_backend_attempts": [
+        {
+          "backend": "rtmpose",
+          "available": true,
+          "inference_failure_count": 0
+        }
+      ],
+      "pose_sha256": "78b8b2fba82be590b29367313e264198c026d7428084c714bf7c9601a7e2945e",
+      "frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "analysis_frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "analysis_crop_box": null,
+      "direct": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      }
+    },
+    {
+      "clip_id": "0221",
+      "media": "media/0221.avi",
+      "media_sha256": "21ec495f01a53c6eb6940cf683f7622c1bf45a51eda354570a10569d8b75b939",
+      "view": "left",
+      "frames": 77,
+      "batting_direction": "left",
+      "handedness_basis": "visual assumption from stance, lead foot and follow-through",
+      "handedness_review_frames": [
+        11,
+        30,
+        45,
+        60
+      ],
+      "mirrored_for_inference": true,
+      "fps": 30.0,
+      "pose_quality": {
+        "input_frame_count": 77,
+        "frames_with_pose": 77,
+        "frame_coverage": 1.0,
+        "critical_joint_coverage": 1.0,
+        "mean_keypoint_count": 20.0,
+        "quality_score": 1.0,
+        "recovered_frame_count": 0,
+        "retained_keypoint_confidence": 0.3
+      },
+      "pose_backend_attempts": [
+        {
+          "backend": "rtmpose",
+          "available": true,
+          "inference_failure_count": 0
+        }
+      ],
+      "pose_sha256": "3184ad5cc98898799820c8c5628b37c04f5baa752f23986697c570028c5a9cea",
+      "frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "analysis_frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "analysis_crop_box": null,
+      "direct": {
+        "baseline_window": [
+          43,
+          48
+        ],
+        "candidate_window": [
+          43,
+          48
+        ],
+        "baseline_frame": null,
+        "candidate_frame": null
+      },
+      "aspect_matched": {
+        "baseline_window": [
+          43,
+          48
+        ],
+        "candidate_window": [
+          43,
+          48
+        ],
+        "baseline_frame": null,
+        "candidate_frame": null
+      }
+    },
+    {
+      "clip_id": "0226",
+      "media": "media/0226.avi",
+      "media_sha256": "a8acb08dc1759f4cc99b038566b60c920711674ea2deecb7ca70dd917dc31466",
+      "view": "left",
+      "frames": 31,
+      "batting_direction": "left",
+      "handedness_basis": "visual assumption from stance, lead foot and follow-through",
+      "handedness_review_frames": [
+        4,
+        12,
+        18,
+        24
+      ],
+      "mirrored_for_inference": true,
+      "fps": 30.0,
+      "pose_quality": {
+        "input_frame_count": 31,
+        "frames_with_pose": 31,
+        "frame_coverage": 1.0,
+        "critical_joint_coverage": 1.0,
+        "mean_keypoint_count": 20.0,
+        "quality_score": 1.0,
+        "recovered_frame_count": 0,
+        "retained_keypoint_confidence": 0.3
+      },
+      "pose_backend_attempts": [
+        {
+          "backend": "rtmpose",
+          "available": true,
+          "inference_failure_count": 0
+        }
+      ],
+      "pose_sha256": "73a7f2ebb66dd137edc359291e9d8a96995ac2f8fbfd39b4ff335ec4bb53764b",
+      "frame_size": {
+        "width": 480,
+        "height": 320
+      },
+      "analysis_frame_size": {
+        "width": 480,
+        "height": 320
+      },
+      "analysis_crop_box": null,
+      "direct": {
+        "baseline_window": [
+          18,
+          22
+        ],
+        "candidate_window": [
+          18,
+          22
+        ],
+        "baseline_frame": null,
+        "candidate_frame": null
+      },
+      "aspect_matched": {
+        "baseline_window": [
+          18,
+          27
+        ],
+        "candidate_window": [
+          18,
+          27
+        ],
+        "baseline_frame": 25,
+        "candidate_frame": 25
+      }
+    },
+    {
+      "clip_id": "0229",
+      "media": "media/0229.avi",
+      "media_sha256": "fafe76395b7926ff3e1c62c66aeedc2c7d3c13e2c301ed8c9ffffc6c30f968f0",
+      "view": "left",
+      "frames": 83,
+      "batting_direction": "left",
+      "handedness_basis": "visual assumption from stance, lead foot and follow-through",
+      "handedness_review_frames": [
+        12,
+        32,
+        49,
+        65
+      ],
+      "mirrored_for_inference": true,
+      "fps": 30.0,
+      "pose_quality": {
+        "input_frame_count": 83,
+        "frames_with_pose": 83,
+        "frame_coverage": 1.0,
+        "critical_joint_coverage": 1.0,
+        "mean_keypoint_count": 20.0,
+        "quality_score": 1.0,
+        "recovered_frame_count": 0,
+        "retained_keypoint_confidence": 0.3
+      },
+      "pose_backend_attempts": [
+        {
+          "backend": "rtmpose",
+          "available": true,
+          "inference_failure_count": 0
+        }
+      ],
+      "pose_sha256": "3a1243fcc2699094341b98fb48251b844d0aac979be6b6d0a292618c0b893cb7",
+      "frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "analysis_frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "analysis_crop_box": null,
+      "direct": {
+        "baseline_window": [
+          45,
+          49
+        ],
+        "candidate_window": [
+          45,
+          49
+        ],
+        "baseline_frame": null,
+        "candidate_frame": null
+      },
+      "aspect_matched": {
+        "baseline_window": [
+          45,
+          49
+        ],
+        "candidate_window": [
+          45,
+          49
+        ],
+        "baseline_frame": null,
+        "candidate_frame": null
+      }
+    },
+    {
+      "clip_id": "0249",
+      "media": "media/0249.avi",
+      "media_sha256": "9d3a50b737b7ba67ff02da62c3d22d718ca4132ca2b63661b7177b5d3ce73606",
+      "view": "left",
+      "frames": 44,
+      "batting_direction": "left",
+      "handedness_basis": "visual assumption from stance, lead foot and follow-through",
+      "handedness_review_frames": [
+        6,
+        17,
+        25,
+        34
+      ],
+      "mirrored_for_inference": true,
+      "fps": 30.0,
+      "pose_quality": {
+        "input_frame_count": 44,
+        "frames_with_pose": 44,
+        "frame_coverage": 1.0,
+        "critical_joint_coverage": 1.0,
+        "mean_keypoint_count": 20.0,
+        "quality_score": 1.0,
+        "recovered_frame_count": 0,
+        "retained_keypoint_confidence": 0.3
+      },
+      "pose_backend_attempts": [
+        {
+          "backend": "rtmpose",
+          "available": true,
+          "inference_failure_count": 0
+        }
+      ],
+      "pose_sha256": "45006a2a5e0df7e121227f969d0e0aeda6665e740fd2d6dcbd5dc7d6e2a40f40",
+      "frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "analysis_frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "analysis_crop_box": null,
+      "direct": {
+        "baseline_window": [
+          29,
+          42
+        ],
+        "candidate_window": [
+          29,
+          42
+        ],
+        "baseline_frame": 32,
+        "candidate_frame": 32
+      },
+      "aspect_matched": {
+        "baseline_window": [
+          29,
+          42
+        ],
+        "candidate_window": [
+          29,
+          42
+        ],
+        "baseline_frame": 32,
+        "candidate_frame": 32
+      }
+    },
+    {
+      "clip_id": "0255",
+      "media": "media/0255.avi",
+      "media_sha256": "e2f00f275d5f774004068da18b7395792a38419162aee22c2ce2cf13d4262eed",
+      "view": "left",
+      "frames": 35,
+      "batting_direction": "left",
+      "handedness_basis": "visual assumption from stance, lead foot and follow-through",
+      "handedness_review_frames": [
+        5,
+        13,
+        20,
+        27
+      ],
+      "mirrored_for_inference": true,
+      "fps": 30.0,
+      "pose_quality": {
+        "input_frame_count": 35,
+        "frames_with_pose": 35,
+        "frame_coverage": 1.0,
+        "critical_joint_coverage": 1.0,
+        "mean_keypoint_count": 20.0,
+        "quality_score": 1.0,
+        "recovered_frame_count": 0,
+        "retained_keypoint_confidence": 0.3
+      },
+      "pose_backend_attempts": [
+        {
+          "backend": "rtmpose",
+          "available": true,
+          "inference_failure_count": 0
+        }
+      ],
+      "pose_sha256": "16264c22aa9604bd2482a9b153e0f6f6e047fad3389249b2396183dd9de2bec4",
+      "frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "analysis_frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "analysis_crop_box": null,
+      "direct": {
+        "baseline_window": [
+          31,
+          34
+        ],
+        "candidate_window": [
+          31,
+          34
+        ],
+        "baseline_frame": null,
+        "candidate_frame": null
+      },
+      "aspect_matched": {
+        "baseline_window": [
+          31,
+          34
+        ],
+        "candidate_window": [
+          31,
+          34
+        ],
+        "baseline_frame": null,
+        "candidate_frame": null
+      }
+    },
+    {
+      "clip_id": "0300",
+      "media": "media/0300.avi",
+      "media_sha256": "bc32a49bce261c3a55c1782f94d3b217d3ed3ea4d678c3e2a4dd3380f944650d",
+      "view": "right",
+      "frames": 50,
+      "batting_direction": "right",
+      "handedness_basis": "visual assumption from stance, lead foot and follow-through",
+      "handedness_review_frames": [
+        7,
+        19,
+        29,
+        39
+      ],
+      "mirrored_for_inference": false,
+      "fps": 30.0,
+      "pose_quality": {
+        "input_frame_count": 50,
+        "frames_with_pose": 50,
+        "frame_coverage": 1.0,
+        "critical_joint_coverage": 1.0,
+        "mean_keypoint_count": 20.0,
+        "quality_score": 1.0,
+        "recovered_frame_count": 0,
+        "retained_keypoint_confidence": 0.3
+      },
+      "pose_backend_attempts": [
+        {
+          "backend": "rtmpose",
+          "available": true,
+          "inference_failure_count": 0
+        }
+      ],
+      "pose_sha256": "7cda1e16baaf50f74121d915d490ac7455f8d4324982a861b4fb21df4fa9ba02",
+      "frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "analysis_frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "analysis_crop_box": null,
+      "direct": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      }
+    },
+    {
+      "clip_id": "0310",
+      "media": "media/0310.avi",
+      "media_sha256": "75fded3aea64a4fb1d2fbcbeb270c0d6361f3894a5176637afbac247ef3e2327",
+      "view": "right",
+      "frames": 38,
+      "batting_direction": "right",
+      "handedness_basis": "visual assumption from stance, lead foot and follow-through",
+      "handedness_review_frames": [
+        5,
+        14,
+        22,
+        29
+      ],
+      "mirrored_for_inference": false,
+      "fps": 30.0,
+      "pose_quality": {
+        "input_frame_count": 38,
+        "frames_with_pose": 38,
+        "frame_coverage": 1.0,
+        "critical_joint_coverage": 1.0,
+        "mean_keypoint_count": 20.0,
+        "quality_score": 1.0,
+        "recovered_frame_count": 0,
+        "retained_keypoint_confidence": 0.3
+      },
+      "pose_backend_attempts": [
+        {
+          "backend": "rtmpose",
+          "available": true,
+          "inference_failure_count": 0
+        }
+      ],
+      "pose_sha256": "e8e34d75c76d494cafe4f267baab5c96e07a0ddeaeafb9f351523122399bf2d8",
+      "frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "analysis_frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "analysis_crop_box": null,
+      "direct": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null
+      }
+    }
+  ],
+  "title": "Penn Action 측면 홀드아웃 preload stride 대조",
+  "reproduction": {
+    "workdir": "MySwing repository root",
+    "script": "scripts/penn_preload_holdout.py",
+    "script_sha256": "83106d76d476915d9369677947524afd04f755370087d2d5f86a9a31a20d474d",
+    "manifest": "datasets/penn_action_baseball/manifest.jsonl",
+    "pilot_clip_list": "datasets/penn_action_baseball/pilot/blind/clips.jsonl",
+    "shell_commands": [
+      "penn_work=$(mktemp -d /tmp/myswing-preload-holdout.XXXXXX)",
+      "MYSWING_POSE_BACKEND=rtmpose MYSWING_RTMPOSE_MODE=balanced MYSWING_RTMPOSE_INFERENCE_BACKEND=onnxruntime MYSWING_RTMPOSE_DEVICE=cpu MPLCONFIGDIR=\"$penn_work\" .venv/bin/python -m scripts.penn_preload_holdout infer \"$penn_work/poses.json\"",
+      "MPLCONFIGDIR=\"$penn_work\" .venv/bin/python -m scripts.penn_preload_holdout compare \"$penn_work/poses.json\" \"$penn_work/comparison.json\"",
+      ".venv/bin/python -m scripts.penn_preload_holdout review \"$penn_work/comparison.json\" \"$penn_work/review\""
+    ],
+    "reuse": "동일 poses.json에 compare를 다시 실행하면 AVI에서 신규 포즈 추론 없이 두 조건을 재현한다.",
+    "visual_review": "review 명령은 새 반환 프레임 ±8을 표로 만든다. 개별 판독 메모는 아래 visual_reviews에 보관한다."
+  },
+  "visual_reviews": [
+    {
+      "clip_id": "0226",
+      "media": "media/0226.avi",
+      "returned_frame": 25,
+      "reasons": [
+        "aspect_only_baseline",
+        "aspect_only_candidate"
+      ],
+      "frame_size": {
+        "width": 480,
+        "height": 320
+      },
+      "reviewed_source_frame_ranges_inclusive": [
+        [
+          3,
+          18
+        ],
+        [
+          17,
+          30
+        ]
+      ],
+      "review_method": "원본 AVI 전체 프레임과 3–18번의 양발 영역을 연속으로 확대해 확인했다. 포즈 오버레이 없이 육안으로 검토했다.",
+      "front_foot": "영상에서 화면 왼쪽 발. 좌타 가정에서 오른발이다.",
+      "observation": "7–10번 무렵에 앞발이 낮게 들려 화면 왼쪽으로 이동한다. 11–16번에는 발끝이 매트 가장자리 쪽 지면에 먼저 닿고 발이 낮아지는 것처럼 보인다. 17–24번에도 앞발은 이미 지면 가까이 고정되어 있고, 25번은 상체가 회전한 뒤 팔로스루 중이다.",
+      "possible_false_detection": "25번은 첫 앞발 착지보다 이미 지지하던 발의 늦은 안정화를 검출했을 가능성이 있다.",
+      "uncertainty": "매트 경계, 그림자, 신발 모션 블러 때문에 발끝 최초 접촉과 하중 지지 시점을 한 프레임으로 확정할 수 없다. 단일 사후 육안 검토다.",
+      "classifier_diagnostic": {
+        "direct": {
+          "load_start": 17,
+          "stride_start": 18,
+          "rotation_start": 22
+        },
+        "aspect_matched": {
+          "load_start": 5,
+          "stride_start": 18,
+          "rotation_start": 27
+        }
+      }
+    }
+  ],
+  "findings": {
+    "candidate_effect": "두 스케일 모두 12개 전부에서 베이스라인과 후보의 구간 및 반환 프레임이 같다. 후보에서만 생긴 검출은 0개다.",
+    "aspect_effect": "0226에서 기본 구간 [18, 22]가 실제 영상비에서 [18, 27]로 늘어나고 두 방법 모두 25를 반환했다. 0249의 32프레임은 두 조건에서 같다.",
+    "scope": "파일럿과 클립 및 알려진 유사 촬영이 겹치지 않는 측면 홀드아웃 12개다. 선수 독립성은 미확인이다. 관측된 반환 수와 사후 시각 검토를 보고하며, 정답 및 오검출률은 산정하지 않았다."
+  }
+}

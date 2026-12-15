@@ -1,0 +1,183 @@
+[
+  {
+    "clip_id": "0196",
+    "alias": "S1",
+    "set": "discovery",
+    "classifier_load": 17,
+    "load_ranges": [
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "relative_to_load": "later_than_both",
+    "plant_ranges": [
+      [
+        15,
+        16
+      ],
+      [
+        15,
+        16
+      ]
+    ],
+    "relative_to_plant": "later_than_both"
+  },
+  {
+    "clip_id": "0206",
+    "alias": "S2",
+    "set": "holdout",
+    "classifier_load": 3,
+    "load_ranges": [
+      [
+        8,
+        11
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "relative_to_load": "on_or_before_both",
+    "plant_ranges": [
+      [
+        45,
+        49
+      ],
+      [
+        46,
+        49
+      ]
+    ],
+    "relative_to_plant": "on_or_before_both"
+  },
+  {
+    "clip_id": "0191",
+    "alias": "S3",
+    "set": "holdout",
+    "classifier_load": 3,
+    "load_ranges": [
+      null,
+      null
+    ],
+    "relative_to_load": "indeterminate",
+    "plant_ranges": [
+      null,
+      null
+    ],
+    "relative_to_plant": "indeterminate"
+  },
+  {
+    "clip_id": "0221",
+    "alias": "S4",
+    "set": "holdout",
+    "classifier_load": 1,
+    "load_ranges": [
+      [
+        6,
+        8
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "relative_to_load": "on_or_before_both",
+    "plant_ranges": [
+      [
+        32,
+        34
+      ],
+      [
+        32,
+        33
+      ]
+    ],
+    "relative_to_plant": "on_or_before_both"
+  },
+  {
+    "clip_id": "0201",
+    "alias": "S5",
+    "set": "holdout",
+    "classifier_load": 2,
+    "load_ranges": [
+      [
+        5,
+        8
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "relative_to_load": "on_or_before_both",
+    "plant_ranges": [
+      [
+        25,
+        27
+      ],
+      [
+        25,
+        26
+      ]
+    ],
+    "relative_to_plant": "on_or_before_both"
+  },
+  {
+    "clip_id": "0226",
+    "alias": "S6",
+    "set": "holdout",
+    "classifier_load": 5,
+    "load_ranges": [
+      [
+        3,
+        5
+      ],
+      null
+    ],
+    "relative_to_load": "indeterminate",
+    "plant_ranges": [
+      [
+        10,
+        10
+      ],
+      [
+        10,
+        10
+      ]
+    ],
+    "relative_to_plant": "on_or_before_both"
+  },
+  {
+    "clip_id": "0190",
+    "alias": "S7",
+    "set": "holdout",
+    "classifier_load": 9,
+    "load_ranges": [
+      [
+        9,
+        10
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "relative_to_load": "indeterminate",
+    "plant_ranges": [
+      [
+        19,
+        21
+      ],
+      [
+        19,
+        21
+      ]
+    ],
+    "relative_to_plant": "on_or_before_both"
+  }
+]

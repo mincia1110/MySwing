@@ -1,0 +1,1773 @@
+{
+  "schema_version": 1,
+  "run": {
+    "dataset": "Penn Action baseball_swing",
+    "phase_split": "val",
+    "reference": "phase_2_start (zero-based phase boundary; contact proxy)",
+    "signed_error": "predicted frame - reference frame",
+    "error_metric_denominator": "clips with an impact prediction in each group",
+    "coverage_denominator": "all clips in phase_split=val",
+    "manifest": "manifest.jsonl",
+    "manifest_sha256": "d05e37adfda74bad575c8b9a29dd67825f774e912bb1cb3ea7ff8d9a68c48d2d",
+    "myswing_git_head": "d1fbbfe79d9b3fcab6cd658aa7d502c7a8a3dde5",
+    "batting_direction": "right",
+    "batting_direction_source": "MySwing default; dataset has no batter handedness",
+    "timing": "source AVI frame indices; container FPS used for inference",
+    "primary_pose_backend": "rtmpose",
+    "rtmpose_mode": "balanced",
+    "rtmpose_inference_backend": "onnxruntime",
+    "rtmpose_device": "cpu",
+    "runtime": {
+      "python": "3.11.15",
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "opencv": "4.11.0",
+      "packages": {
+        "rtmlib": "0.0.15",
+        "onnxruntime": "1.27.0",
+        "mediapipe": "0.10.14",
+        "numpy": "1.26.4"
+      }
+    }
+  },
+  "summary": {
+    "total_clips": 57,
+    "total_reference_frames": 2555,
+    "detected_clips": 55,
+    "not_detected_clips": 2,
+    "error_clips": 0,
+    "overall": {
+      "scored_clips": 55,
+      "fraction_of_all_clips": 0.9649122807017544,
+      "mean_signed_error_frames": -3.672727272727273,
+      "mae_frames": 8.909090909090908
+    },
+    "by_impact_source": {
+      "observed_bat": {
+        "scored_clips": 43,
+        "fraction_of_all_clips": 0.7543859649122807,
+        "mean_signed_error_frames": -4.744186046511628,
+        "mae_frames": 9.395348837209303
+      },
+      "pose_wrist": {
+        "scored_clips": 12,
+        "fraction_of_all_clips": 0.21052631578947367,
+        "mean_signed_error_frames": 0.16666666666666666,
+        "mae_frames": 7.166666666666667
+      }
+    }
+  },
+  "clips": [
+    {
+      "clip_id": "0168",
+      "media": "media/0168.avi",
+      "media_sha256": "46984eb349adb5631a519f90cfff36923c464661b7ea937e700aca4d1647cbc1",
+      "frames": 38,
+      "phase_2_start": 31,
+      "status": "detected",
+      "impact_frame": 11,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.537802136577331,
+      "signed_error_frames": -20,
+      "absolute_error_frames": 20,
+      "decoded_frames": 38,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 38,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 8
+      }
+    },
+    {
+      "clip_id": "0169",
+      "media": "media/0169.avi",
+      "media_sha256": "680d7ee79b039af2bf58c010f59eee11ca1dd40fd4eab4c2aa00c714ed9758f3",
+      "frames": 80,
+      "phase_2_start": 46,
+      "status": "detected",
+      "impact_frame": 39,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.2,
+      "signed_error_frames": -7,
+      "absolute_error_frames": 7,
+      "decoded_frames": 80,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 80,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 5
+      }
+    },
+    {
+      "clip_id": "0170",
+      "media": "media/0170.avi",
+      "media_sha256": "45131305edcb08eb1230bbb312012773eb4b104839b0d38ced8921a5c3a2cc6c",
+      "frames": 49,
+      "phase_2_start": 39,
+      "status": "detected",
+      "impact_frame": 11,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.6064775213103015,
+      "signed_error_frames": -28,
+      "absolute_error_frames": 28,
+      "decoded_frames": 49,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 49,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 20
+      }
+    },
+    {
+      "clip_id": "0171",
+      "media": "media/0171.avi",
+      "media_sha256": "cdc568dab8d2bb532240d066b259e147a58d0990e0feb11b392dbcd3d78dc1d1",
+      "frames": 40,
+      "phase_2_start": 32,
+      "status": "detected",
+      "impact_frame": 37,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.47803336085943143,
+      "signed_error_frames": 5,
+      "absolute_error_frames": 5,
+      "decoded_frames": 40,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 40,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 7
+      }
+    },
+    {
+      "clip_id": "0172",
+      "media": "media/0172.avi",
+      "media_sha256": "30f2e031706ca507b73e6abdc25eea124462d09eab91c0fd7f4f8b20ec0c0814",
+      "frames": 42,
+      "phase_2_start": 19,
+      "status": "detected",
+      "impact_frame": 22,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4,
+      "signed_error_frames": 3,
+      "absolute_error_frames": 3,
+      "decoded_frames": 42,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 42,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 10
+      }
+    },
+    {
+      "clip_id": "0173",
+      "media": "media/0173.avi",
+      "media_sha256": "a59382a5d56a078ad42096606ad3334d6e2e6e6b8cc2f822f5b14e9a731f67c0",
+      "frames": 65,
+      "phase_2_start": 39,
+      "status": "detected",
+      "impact_frame": 20,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.5441488049675854,
+      "signed_error_frames": -19,
+      "absolute_error_frames": 19,
+      "decoded_frames": 65,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 65,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 28
+      }
+    },
+    {
+      "clip_id": "0181",
+      "media": "media/0181.avi",
+      "media_sha256": "851a87432890fcdc41302dfb2a9de161e7cb8733da1979489ba3006efe76359c",
+      "frames": 31,
+      "phase_2_start": 23,
+      "status": "detected",
+      "impact_frame": 19,
+      "impact_source": "pose_wrist",
+      "impact_method": "pose_hand_speed_peak",
+      "impact_confidence": 0.9306584087140223,
+      "signed_error_frames": -4,
+      "absolute_error_frames": 4,
+      "decoded_frames": 31,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 31,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "mixed_pose_classifier_and_pose_motion_contact",
+        "observed_bat_lines": 0
+      }
+    },
+    {
+      "clip_id": "0182",
+      "media": "media/0182.avi",
+      "media_sha256": "08ec6b3732127bc4a0abd950a6927439d89652f08b3a0f8565437085bdfd3ea8",
+      "frames": 33,
+      "phase_2_start": 22,
+      "status": "detected",
+      "impact_frame": 9,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4,
+      "signed_error_frames": -13,
+      "absolute_error_frames": 13,
+      "decoded_frames": 33,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 33,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 19
+      }
+    },
+    {
+      "clip_id": "0183",
+      "media": "media/0183.avi",
+      "media_sha256": "942cf1cc9690eba076308c165585af7c5d435444039524faa63b4a5b991d61fb",
+      "frames": 40,
+      "phase_2_start": 25,
+      "status": "detected",
+      "impact_frame": 8,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.3341086138527779,
+      "signed_error_frames": -17,
+      "absolute_error_frames": 17,
+      "decoded_frames": 40,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 40,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 5
+      }
+    },
+    {
+      "clip_id": "0184",
+      "media": "media/0184.avi",
+      "media_sha256": "7f64045b2097b437eb3e77526e3ce7822cbc8883cbea9ebd08344f6b4071f6f9",
+      "frames": 43,
+      "phase_2_start": 32,
+      "status": "detected",
+      "impact_frame": 29,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4,
+      "signed_error_frames": -3,
+      "absolute_error_frames": 3,
+      "decoded_frames": 43,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 43,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 18
+      }
+    },
+    {
+      "clip_id": "0187",
+      "media": "media/0187.avi",
+      "media_sha256": "c02863b0927eecd34a947931c78c284644badf5c5d4f70b8d7b65889e282d6cc",
+      "frames": 35,
+      "phase_2_start": 23,
+      "status": "detected",
+      "impact_frame": 4,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4,
+      "signed_error_frames": -19,
+      "absolute_error_frames": 19,
+      "decoded_frames": 35,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 35,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 9
+      }
+    },
+    {
+      "clip_id": "0189",
+      "media": "media/0189.avi",
+      "media_sha256": "7c26b8bd284da49a9806610e6472e967b08955e338ddb9ab64ee950a39c6a31b",
+      "frames": 31,
+      "phase_2_start": 19,
+      "status": "detected",
+      "impact_frame": 2,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.35790134607755586,
+      "signed_error_frames": -17,
+      "absolute_error_frames": 17,
+      "decoded_frames": 31,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 31,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 6
+      }
+    },
+    {
+      "clip_id": "0190",
+      "media": "media/0190.avi",
+      "media_sha256": "b50c61e58bea532a951e1d7d3cf0b99b727715956f42fbbea38dcfe91825b26e",
+      "frames": 44,
+      "phase_2_start": 32,
+      "status": "detected",
+      "impact_frame": 16,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4,
+      "signed_error_frames": -16,
+      "absolute_error_frames": 16,
+      "decoded_frames": 44,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 44,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 27
+      }
+    },
+    {
+      "clip_id": "0191",
+      "media": "media/0191.avi",
+      "media_sha256": "2e9a9dbcc3811aeb6bc467e02ceb7bde64c80531bac5cc63742c9a07172f0eff",
+      "frames": 38,
+      "phase_2_start": 25,
+      "status": "detected",
+      "impact_frame": 37,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.6068660235992913,
+      "signed_error_frames": 12,
+      "absolute_error_frames": 12,
+      "decoded_frames": 38,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 38,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 19
+      }
+    },
+    {
+      "clip_id": "0192",
+      "media": "media/0192.avi",
+      "media_sha256": "e94cd7f795f868b3b792e85d37f4a3c93e30569e215ed4fbbb059a056c818d1e",
+      "frames": 31,
+      "phase_2_start": 20,
+      "status": "detected",
+      "impact_frame": 29,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4412875164269906,
+      "signed_error_frames": 9,
+      "absolute_error_frames": 9,
+      "decoded_frames": 31,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 31,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 22
+      }
+    },
+    {
+      "clip_id": "0193",
+      "media": "media/0193.avi",
+      "media_sha256": "0d816ecb86ac92f6d0eaedae5e51435fe8d2c16fbfbd3b5e599a74fa885ba816",
+      "frames": 55,
+      "phase_2_start": 37,
+      "status": "detected",
+      "impact_frame": 38,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.43652915923099067,
+      "signed_error_frames": 1,
+      "absolute_error_frames": 1,
+      "decoded_frames": 55,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 55,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 16
+      }
+    },
+    {
+      "clip_id": "0200",
+      "media": "media/0200.avi",
+      "media_sha256": "8e8c1c58b6d9e86bf5836dba950af4ced36d6599c47ee14d698e4798c257b58b",
+      "frames": 35,
+      "phase_2_start": 23,
+      "status": "detected",
+      "impact_frame": 30,
+      "impact_source": "pose_wrist",
+      "impact_method": "pose_hand_speed_peak",
+      "impact_confidence": 0.8929209009679875,
+      "signed_error_frames": 7,
+      "absolute_error_frames": 7,
+      "decoded_frames": 35,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 35,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "mixed_pose_classifier_and_pose_motion_contact",
+        "observed_bat_lines": 0
+      }
+    },
+    {
+      "clip_id": "0201",
+      "media": "media/0201.avi",
+      "media_sha256": "0c24a9cac43cd1ba4c63cf73384f363e6a1b59cf301212468100de4dae67ff3a",
+      "frames": 46,
+      "phase_2_start": 35,
+      "status": "detected",
+      "impact_frame": 7,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.5398061668646997,
+      "signed_error_frames": -28,
+      "absolute_error_frames": 28,
+      "decoded_frames": 46,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 46,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 24
+      }
+    },
+    {
+      "clip_id": "0206",
+      "media": "media/0206.avi",
+      "media_sha256": "1c023867a331e1aca3bb0402ce235513eec0b4cc78828454d4b3b969c4312ff3",
+      "frames": 95,
+      "phase_2_start": 66,
+      "status": "detected",
+      "impact_frame": 59,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.99,
+      "signed_error_frames": -7,
+      "absolute_error_frames": 7,
+      "decoded_frames": 95,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 95,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 51
+      }
+    },
+    {
+      "clip_id": "0211",
+      "media": "media/0211.avi",
+      "media_sha256": "aba63d3d142860fd2168120078c80e5da4ff1a218e1cfd0b31b1eefc793d573b",
+      "frames": 33,
+      "phase_2_start": 21,
+      "status": "detected",
+      "impact_frame": 18,
+      "impact_source": "pose_wrist",
+      "impact_method": "pose_hand_speed_peak",
+      "impact_confidence": 0.95,
+      "signed_error_frames": -3,
+      "absolute_error_frames": 3,
+      "decoded_frames": 33,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 33,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "mixed_pose_classifier_and_pose_motion_contact",
+        "observed_bat_lines": 0
+      }
+    },
+    {
+      "clip_id": "0214",
+      "media": "media/0214.avi",
+      "media_sha256": "ebfeba783986755192385c04ba1c3b859036d21027f02ea53d04a603183da562",
+      "frames": 39,
+      "phase_2_start": 27,
+      "status": "detected",
+      "impact_frame": 23,
+      "impact_source": "pose_wrist",
+      "impact_method": "pose_hand_speed_peak",
+      "impact_confidence": 0.9488561489562674,
+      "signed_error_frames": -4,
+      "absolute_error_frames": 4,
+      "decoded_frames": 39,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 39,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "mixed_pose_classifier_and_pose_motion_contact",
+        "observed_bat_lines": 0
+      }
+    },
+    {
+      "clip_id": "0218",
+      "media": "media/0218.avi",
+      "media_sha256": "0fd078765d66d994c2e301839e1f1b43fd7ea7b719843996304ba5738dfe737b",
+      "frames": 46,
+      "phase_2_start": 28,
+      "status": "detected",
+      "impact_frame": 1,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.6435351169816319,
+      "signed_error_frames": -27,
+      "absolute_error_frames": 27,
+      "decoded_frames": 46,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 46,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 24
+      }
+    },
+    {
+      "clip_id": "0221",
+      "media": "media/0221.avi",
+      "media_sha256": "21ec495f01a53c6eb6940cf683f7622c1bf45a51eda354570a10569d8b75b939",
+      "frames": 77,
+      "phase_2_start": 48,
+      "status": "detected",
+      "impact_frame": 50,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.6451333918944998,
+      "signed_error_frames": 2,
+      "absolute_error_frames": 2,
+      "decoded_frames": 77,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 77,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 11
+      }
+    },
+    {
+      "clip_id": "0226",
+      "media": "media/0226.avi",
+      "media_sha256": "a8acb08dc1759f4cc99b038566b60c920711674ea2deecb7ca70dd917dc31466",
+      "frames": 31,
+      "phase_2_start": 22,
+      "status": "detected",
+      "impact_frame": 30,
+      "impact_source": "observed_bat",
+      "impact_method": "rotation_to_impact_transition",
+      "impact_confidence": 0.85,
+      "signed_error_frames": 8,
+      "absolute_error_frames": 8,
+      "decoded_frames": 31,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 31,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "partial_pose_classifier",
+        "observed_bat_lines": 20
+      }
+    },
+    {
+      "clip_id": "0229",
+      "media": "media/0229.avi",
+      "media_sha256": "fafe76395b7926ff3e1c62c66aeedc2c7d3c13e2c301ed8c9ffffc6c30f968f0",
+      "frames": 83,
+      "phase_2_start": 52,
+      "status": "detected",
+      "impact_frame": 60,
+      "impact_source": "pose_wrist",
+      "impact_method": "pose_hand_speed_peak",
+      "impact_confidence": 0.9408922735254602,
+      "signed_error_frames": 8,
+      "absolute_error_frames": 8,
+      "decoded_frames": 83,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 83,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "mixed_pose_classifier_and_pose_motion_contact",
+        "observed_bat_lines": 0
+      }
+    },
+    {
+      "clip_id": "0249",
+      "media": "media/0249.avi",
+      "media_sha256": "9d3a50b737b7ba67ff02da62c3d22d718ca4132ca2b63661b7177b5d3ce73606",
+      "frames": 44,
+      "phase_2_start": 32,
+      "status": "detected",
+      "impact_frame": 33,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.46094981139639785,
+      "signed_error_frames": 1,
+      "absolute_error_frames": 1,
+      "decoded_frames": 44,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 44,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 15
+      }
+    },
+    {
+      "clip_id": "0250",
+      "media": "media/0250.avi",
+      "media_sha256": "fdc82c7649105cb1360d59a862fda465f6865294003a185f54e9342ee3d8d940",
+      "frames": 36,
+      "phase_2_start": 24,
+      "status": "detected",
+      "impact_frame": 18,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4,
+      "signed_error_frames": -6,
+      "absolute_error_frames": 6,
+      "decoded_frames": 36,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 36,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 21
+      }
+    },
+    {
+      "clip_id": "0251",
+      "media": "media/0251.avi",
+      "media_sha256": "f711acf4b52a103e0c429647ed025934a55e9efa1e065313c0d2de1b4c19dbab",
+      "frames": 53,
+      "phase_2_start": 38,
+      "status": "detected",
+      "impact_frame": 52,
+      "impact_source": "observed_bat",
+      "impact_method": "rotation_to_impact_transition",
+      "impact_confidence": 0.85,
+      "signed_error_frames": 14,
+      "absolute_error_frames": 14,
+      "decoded_frames": 53,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 53,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "partial_pose_classifier",
+        "observed_bat_lines": 28
+      }
+    },
+    {
+      "clip_id": "0255",
+      "media": "media/0255.avi",
+      "media_sha256": "e2f00f275d5f774004068da18b7395792a38419162aee22c2ce2cf13d4262eed",
+      "frames": 35,
+      "phase_2_start": 16,
+      "status": "detected",
+      "impact_frame": 21,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.5006841073410379,
+      "signed_error_frames": 5,
+      "absolute_error_frames": 5,
+      "decoded_frames": 35,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 35,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 9
+      }
+    },
+    {
+      "clip_id": "0256",
+      "media": "media/0256.avi",
+      "media_sha256": "2b3d07f86d1038fb0d8454421c72ab3abfbde9f7e677d7e496b253211f948fd3",
+      "frames": 46,
+      "phase_2_start": 31,
+      "status": "detected",
+      "impact_frame": 39,
+      "impact_source": "pose_wrist",
+      "impact_method": "pose_hand_speed_peak",
+      "impact_confidence": 0.7855238494602531,
+      "signed_error_frames": 8,
+      "absolute_error_frames": 8,
+      "decoded_frames": 46,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 46,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "mixed_pose_classifier_and_pose_motion_contact",
+        "observed_bat_lines": 0
+      }
+    },
+    {
+      "clip_id": "0257",
+      "media": "media/0257.avi",
+      "media_sha256": "01937d88c303ac0de6ee6625c145f7b67f9b061b077253bd413bce4c24cb92d8",
+      "frames": 47,
+      "phase_2_start": 35,
+      "status": "detected",
+      "impact_frame": 38,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4042763740299126,
+      "signed_error_frames": 3,
+      "absolute_error_frames": 3,
+      "decoded_frames": 47,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 47,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 27
+      }
+    },
+    {
+      "clip_id": "0258",
+      "media": "media/0258.avi",
+      "media_sha256": "283fcd1ccfdbc2716b3ed51a07c985aef5b520ff3362f37817638dbc05ca38f7",
+      "frames": 40,
+      "phase_2_start": 27,
+      "status": "detected",
+      "impact_frame": 32,
+      "impact_source": "observed_bat",
+      "impact_method": "rotation_to_impact_transition",
+      "impact_confidence": 0.85,
+      "signed_error_frames": 5,
+      "absolute_error_frames": 5,
+      "decoded_frames": 40,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 40,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "pose_classifier",
+        "observed_bat_lines": 30
+      }
+    },
+    {
+      "clip_id": "0259",
+      "media": "media/0259.avi",
+      "media_sha256": "ac38678569284b78262d7088863dc8ce657689d3cb30630b8bcc60679382f0f0",
+      "frames": 48,
+      "phase_2_start": 39,
+      "status": "detected",
+      "impact_frame": 18,
+      "impact_source": "pose_wrist",
+      "impact_method": "pose_hand_speed_peak",
+      "impact_confidence": 0.8088242350171782,
+      "signed_error_frames": -21,
+      "absolute_error_frames": 21,
+      "decoded_frames": 48,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 48,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "mixed_pose_classifier_and_pose_motion_contact",
+        "observed_bat_lines": 0
+      }
+    },
+    {
+      "clip_id": "0265",
+      "media": "media/0265.avi",
+      "media_sha256": "6b33ecb00cbad7f6321cbf7b04467478c54c72c8b25bd3ec1247520001997d9a",
+      "frames": 42,
+      "phase_2_start": 23,
+      "status": "detected",
+      "impact_frame": 31,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.1,
+      "signed_error_frames": 8,
+      "absolute_error_frames": 8,
+      "decoded_frames": 42,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 42,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 3
+      }
+    },
+    {
+      "clip_id": "0266",
+      "media": "media/0266.avi",
+      "media_sha256": "0cd53f01b9ab7ca3baadf1ba91104973dae88f456ced5462dc0c762c37bdbb6e",
+      "frames": 47,
+      "phase_2_start": 34,
+      "status": "detected",
+      "impact_frame": 29,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.8337374460148974,
+      "signed_error_frames": -5,
+      "absolute_error_frames": 5,
+      "decoded_frames": 47,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 47,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 14
+      }
+    },
+    {
+      "clip_id": "0267",
+      "media": "media/0267.avi",
+      "media_sha256": "34860084ea9ee0b79f7bb9bc1b5c089d1d025ff280e8fc906c704b0014fcf271",
+      "frames": 36,
+      "phase_2_start": 22,
+      "status": "detected",
+      "impact_frame": 23,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.539022007937057,
+      "signed_error_frames": 1,
+      "absolute_error_frames": 1,
+      "decoded_frames": 36,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 36,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 8
+      }
+    },
+    {
+      "clip_id": "0268",
+      "media": "media/0268.avi",
+      "media_sha256": "b45df2092bcf131c2878b4b9f426d1e317b54d225876e6ffa1c5129842479479",
+      "frames": 45,
+      "phase_2_start": 32,
+      "status": "detected",
+      "impact_frame": 16,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4,
+      "signed_error_frames": -16,
+      "absolute_error_frames": 16,
+      "decoded_frames": 45,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 45,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 20
+      }
+    },
+    {
+      "clip_id": "0280",
+      "media": "media/0280.avi",
+      "media_sha256": "19dc05ee87a60fbaf411578d155a918b7c28f013f58fff39c6c8d557a902c724",
+      "frames": 40,
+      "phase_2_start": 25,
+      "status": "detected",
+      "impact_frame": 27,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4460400913985682,
+      "signed_error_frames": 2,
+      "absolute_error_frames": 2,
+      "decoded_frames": 40,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 40,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 11
+      }
+    },
+    {
+      "clip_id": "0281",
+      "media": "media/0281.avi",
+      "media_sha256": "8ce3d86babbd1218e0f8451df6ed9bde2ac569b8aaac3fadcff0e3d808512b30",
+      "frames": 51,
+      "phase_2_start": 35,
+      "status": "detected",
+      "impact_frame": 32,
+      "impact_source": "pose_wrist",
+      "impact_method": "pose_hand_speed_peak",
+      "impact_confidence": 0.95,
+      "signed_error_frames": -3,
+      "absolute_error_frames": 3,
+      "decoded_frames": 51,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 51,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "mixed_pose_classifier_and_pose_motion_contact",
+        "observed_bat_lines": 0
+      }
+    },
+    {
+      "clip_id": "0282",
+      "media": "media/0282.avi",
+      "media_sha256": "478df4e13987f7d5b13c04fb8358d2e3181498b558f2dc355cdc2b92b4976b65",
+      "frames": 36,
+      "phase_2_start": 28,
+      "status": "detected",
+      "impact_frame": 16,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4,
+      "signed_error_frames": -12,
+      "absolute_error_frames": 12,
+      "decoded_frames": 36,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 36,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 14
+      }
+    },
+    {
+      "clip_id": "0289",
+      "media": "media/0289.avi",
+      "media_sha256": "3491ae5f55cd0f7853e0c85e0318deaca1ef3d776eb042bd28b896c9936e9630",
+      "frames": 37,
+      "phase_2_start": 27,
+      "status": "detected",
+      "impact_frame": 9,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.5173471467643715,
+      "signed_error_frames": -18,
+      "absolute_error_frames": 18,
+      "decoded_frames": 37,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 37,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 17
+      }
+    },
+    {
+      "clip_id": "0290",
+      "media": "media/0290.avi",
+      "media_sha256": "e062a389879da9baedcf4e3c47aede29dec27d60ddd7e5e9e6cb0033dba760b1",
+      "frames": 40,
+      "phase_2_start": 25,
+      "status": "detected",
+      "impact_frame": 27,
+      "impact_source": "pose_wrist",
+      "impact_method": "pose_hand_speed_peak",
+      "impact_confidence": 0.8551095898746226,
+      "signed_error_frames": 2,
+      "absolute_error_frames": 2,
+      "decoded_frames": 40,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 40,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "mixed_pose_classifier_and_pose_motion_contact",
+        "observed_bat_lines": 0
+      }
+    },
+    {
+      "clip_id": "0291",
+      "media": "media/0291.avi",
+      "media_sha256": "83c37e5e52a75c7d85294b580e151db97287a9b8d1dfdb0ef3e1391dd45bf6da",
+      "frames": 45,
+      "phase_2_start": 31,
+      "status": "detected",
+      "impact_frame": 34,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.35000000000000003,
+      "signed_error_frames": 3,
+      "absolute_error_frames": 3,
+      "decoded_frames": 45,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 45,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 8
+      }
+    },
+    {
+      "clip_id": "0292",
+      "media": "media/0292.avi",
+      "media_sha256": "6dbfe4521b3f1329da3e1d23548d189695fcd653b467b376cba4f63d3c9b42d8",
+      "frames": 36,
+      "phase_2_start": 29,
+      "status": "not_detected",
+      "impact_frame": null,
+      "impact_source": null,
+      "impact_method": null,
+      "impact_confidence": null,
+      "signed_error_frames": null,
+      "absolute_error_frames": null,
+      "decoded_frames": 36,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 36,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "partial_pose_classifier",
+        "observed_bat_lines": 0
+      },
+      "reason": "No impact anchor: insufficient_detections"
+    },
+    {
+      "clip_id": "0293",
+      "media": "media/0293.avi",
+      "media_sha256": "7f45a03f8a01a5811efd931b6653865673900e45028707b4fc743c116aa59fcd",
+      "frames": 46,
+      "phase_2_start": 34,
+      "status": "detected",
+      "impact_frame": 34,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.5205441218883247,
+      "signed_error_frames": 0,
+      "absolute_error_frames": 0,
+      "decoded_frames": 46,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 46,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 7
+      }
+    },
+    {
+      "clip_id": "0294",
+      "media": "media/0294.avi",
+      "media_sha256": "aa4ce082bca5e86c5620a0969fafd1aa6ca940c4ab4e74f604e5b30e6e997c0f",
+      "frames": 49,
+      "phase_2_start": 35,
+      "status": "detected",
+      "impact_frame": 32,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.7744169324094898,
+      "signed_error_frames": -3,
+      "absolute_error_frames": 3,
+      "decoded_frames": 49,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 49,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 14
+      }
+    },
+    {
+      "clip_id": "0295",
+      "media": "media/0295.avi",
+      "media_sha256": "96ae0be333293c93c4f4668c8039aeb9de8c6e7a4a39bcfe2dc8f33d594216e7",
+      "frames": 45,
+      "phase_2_start": 25,
+      "status": "detected",
+      "impact_frame": 14,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.47506015004636903,
+      "signed_error_frames": -11,
+      "absolute_error_frames": 11,
+      "decoded_frames": 45,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 45,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 11
+      }
+    },
+    {
+      "clip_id": "0300",
+      "media": "media/0300.avi",
+      "media_sha256": "bc32a49bce261c3a55c1782f94d3b217d3ed3ea4d678c3e2a4dd3380f944650d",
+      "frames": 50,
+      "phase_2_start": 35,
+      "status": "detected",
+      "impact_frame": 28,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4,
+      "signed_error_frames": -7,
+      "absolute_error_frames": 7,
+      "decoded_frames": 50,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 50,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 25
+      }
+    },
+    {
+      "clip_id": "0301",
+      "media": "media/0301.avi",
+      "media_sha256": "2f2e0bccd572bbb1176c98f35131551315578e6a45e50d040d7262e3b0f74a88",
+      "frames": 53,
+      "phase_2_start": 31,
+      "status": "detected",
+      "impact_frame": 50,
+      "impact_source": "pose_wrist",
+      "impact_method": "pose_hand_speed_peak",
+      "impact_confidence": 0.7137225038104132,
+      "signed_error_frames": 19,
+      "absolute_error_frames": 19,
+      "decoded_frames": 53,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 53,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "mixed_pose_classifier_and_pose_motion_contact",
+        "observed_bat_lines": 0
+      }
+    },
+    {
+      "clip_id": "0305",
+      "media": "media/0305.avi",
+      "media_sha256": "a14c9f5ef90a2a30cf00e6548ba43c7e72a55f5c1282e395922f0c88009805a8",
+      "frames": 38,
+      "phase_2_start": 24,
+      "status": "detected",
+      "impact_frame": 33,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.75,
+      "signed_error_frames": 9,
+      "absolute_error_frames": 9,
+      "decoded_frames": 38,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 38,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 7
+      }
+    },
+    {
+      "clip_id": "0310",
+      "media": "media/0310.avi",
+      "media_sha256": "75fded3aea64a4fb1d2fbcbeb270c0d6361f3894a5176637afbac247ef3e2327",
+      "frames": 38,
+      "phase_2_start": 26,
+      "status": "detected",
+      "impact_frame": 23,
+      "impact_source": "pose_wrist",
+      "impact_method": "pose_hand_speed_peak",
+      "impact_confidence": 0.943464612497385,
+      "signed_error_frames": -3,
+      "absolute_error_frames": 3,
+      "decoded_frames": 38,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 38,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "mixed_pose_classifier_and_pose_motion_contact",
+        "observed_bat_lines": 0
+      }
+    },
+    {
+      "clip_id": "0311",
+      "media": "media/0311.avi",
+      "media_sha256": "73270ec2806eb5df30ce0790562aa87bfc4c9443ecbd2033fb882648f6053f99",
+      "frames": 48,
+      "phase_2_start": 33,
+      "status": "detected",
+      "impact_frame": 36,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.5744452276281763,
+      "signed_error_frames": 3,
+      "absolute_error_frames": 3,
+      "decoded_frames": 48,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 48,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 27
+      }
+    },
+    {
+      "clip_id": "0318",
+      "media": "media/0318.avi",
+      "media_sha256": "08ac3748d4737ea8399f1307d4a1929f5921b2b3ee06356c23d15587c67508ca",
+      "frames": 34,
+      "phase_2_start": 23,
+      "status": "not_detected",
+      "impact_frame": null,
+      "impact_source": null,
+      "impact_method": null,
+      "impact_confidence": null,
+      "signed_error_frames": null,
+      "absolute_error_frames": null,
+      "decoded_frames": 34,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 34,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "partial_pose_classifier",
+        "observed_bat_lines": 0
+      },
+      "reason": "No impact anchor: insufficient_detections"
+    },
+    {
+      "clip_id": "0321",
+      "media": "media/0321.avi",
+      "media_sha256": "d3b4f6ca40708a448f08503674b333e62beafc9c4ec1e410db94a261bc1182dd",
+      "frames": 43,
+      "phase_2_start": 30,
+      "status": "detected",
+      "impact_frame": 27,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.48248379867363816,
+      "signed_error_frames": -3,
+      "absolute_error_frames": 3,
+      "decoded_frames": 43,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 43,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 11
+      }
+    },
+    {
+      "clip_id": "0331",
+      "media": "media/0331.avi",
+      "media_sha256": "523b7ef10625f95349bef572cc16d4245cb519b7eb7d3de454557d26dbbd7d63",
+      "frames": 52,
+      "phase_2_start": 34,
+      "status": "detected",
+      "impact_frame": 30,
+      "impact_source": "pose_wrist",
+      "impact_method": "pose_hand_speed_peak",
+      "impact_confidence": 0.95,
+      "signed_error_frames": -4,
+      "absolute_error_frames": 4,
+      "decoded_frames": 52,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 52,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "wrist_estimation",
+        "phase_source": "mixed_pose_classifier_and_pose_motion_contact",
+        "observed_bat_lines": 0
+      }
+    },
+    {
+      "clip_id": "0332",
+      "media": "media/0332.avi",
+      "media_sha256": "6a716e6a60dbdd486b7bf229e9b8f07c4a4a4e132a389ed96de969e38bcb5a37",
+      "frames": 37,
+      "phase_2_start": 25,
+      "status": "detected",
+      "impact_frame": 23,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.4,
+      "signed_error_frames": -2,
+      "absolute_error_frames": 2,
+      "decoded_frames": 37,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 37,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 32
+      }
+    },
+    {
+      "clip_id": "0336",
+      "media": "media/0336.avi",
+      "media_sha256": "03d4bd183a30292fa79ca7ad31cc448be5ec9ab1131e57606a4fd590f476887b",
+      "frames": 38,
+      "phase_2_start": 30,
+      "status": "detected",
+      "impact_frame": 36,
+      "impact_source": "observed_bat",
+      "impact_method": "smoothed_peak_speed",
+      "impact_confidence": 0.808472025564935,
+      "signed_error_frames": 6,
+      "absolute_error_frames": 6,
+      "decoded_frames": 38,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 38,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 10
+      }
+    }
+  ]
+}

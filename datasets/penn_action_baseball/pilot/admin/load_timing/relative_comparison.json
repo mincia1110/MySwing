@@ -1,0 +1,826 @@
+{
+  "schema_version": 1,
+  "input_sha256": {
+    "protocol.json": "2121c513e737b577167d81128332d7ff07f9531389d11b3f1c8d474be6747804",
+    "classifier.json": "52c45a99c661ed417fb0d93178454745143e6dccb6e7703a6b535e6637e6a037",
+    "relative_predictions.json": "38d48a8096fa91db353dac119dd53a85154bba49927d4afc63800b1f426f4e5c",
+    "reader_a.json": "3a07f870782bb9d943ff95994dac83ec3f5e0a999a880522f8d6ede9f29ee4cd",
+    "reader_b.json": "8dcd5f80e173ee7742dd5a479cc566918763685d60b2a08c709498faf601cd3e"
+  },
+  "method": {
+    "frame_axis": "Original zero-based frames, with distances measured in frames.",
+    "load_distance": "f−earliest for f < earliest, 0 inside the inclusive range, f−latest for f > latest.",
+    "plant_relation": "late if f > latest, on_or_before if f <= earliest, otherwise uncertain.",
+    "plant_both_readers": "With both plant readings observed, late after both latest frames, on_or_before at or before both earliest frames, otherwise uncertain. Null if either reading is unobserved or the prediction is missing.",
+    "paired_denominators": "Same clip, both predictions present and the relevant reader reference observed. Definite plant subset requires both arms to be definite. Coverage and reader status counts have the full cohort as denominator.",
+    "reference": "Two independent Sol visual readings prior to human adjudication."
+  },
+  "cohorts": {
+    "discovery_0196": {
+      "clip_denominator": 1,
+      "aliases": [
+        "S1"
+      ],
+      "prediction_returned": {
+        "baseline": 1,
+        "candidate": 1
+      },
+      "prediction_missing": {
+        "baseline": 0,
+        "candidate": 0
+      },
+      "prediction_pair_counts": {
+        "both": 1,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0
+      },
+      "load_by_reader": {
+        "reader_a": {
+          "reference_status_counts": {
+            "observed": 1
+          },
+          "arm_scorable_counts": {
+            "baseline": 1,
+            "candidate": 1
+          },
+          "paired_denominator": 1,
+          "paired_aliases": [
+            "S1"
+          ],
+          "paired_mean_absolute_distance_frames": {
+            "baseline": 12,
+            "candidate": 16
+          },
+          "paired_mean_signed_distance_frames": {
+            "baseline": 12,
+            "candidate": 16
+          },
+          "paired_candidate_minus_baseline_absolute_distance_frames": 4,
+          "paired_candidate_closer_same_farther": [
+            0,
+            0,
+            1
+          ]
+        },
+        "reader_b": {
+          "reference_status_counts": {
+            "observed": 1
+          },
+          "arm_scorable_counts": {
+            "baseline": 1,
+            "candidate": 1
+          },
+          "paired_denominator": 1,
+          "paired_aliases": [
+            "S1"
+          ],
+          "paired_mean_absolute_distance_frames": {
+            "baseline": 13,
+            "candidate": 17
+          },
+          "paired_mean_signed_distance_frames": {
+            "baseline": 13,
+            "candidate": 17
+          },
+          "paired_candidate_minus_baseline_absolute_distance_frames": 4,
+          "paired_candidate_closer_same_farther": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "plant_by_reader": {
+        "reader_a": {
+          "reference_status_counts": {
+            "observed": 1
+          },
+          "arm_scorable_counts": {
+            "baseline": 1,
+            "candidate": 1
+          },
+          "paired_denominator": 1,
+          "paired_aliases": [
+            "S1"
+          ],
+          "paired_counts": {
+            "baseline": {
+              "late": 1,
+              "on_or_before": 0,
+              "uncertain": 0
+            },
+            "candidate": {
+              "late": 1,
+              "on_or_before": 0,
+              "uncertain": 0
+            }
+          },
+          "both_definite_paired_denominator": 1,
+          "both_definite_paired_aliases": [
+            "S1"
+          ],
+          "late_counts_on_both_definite_pairs": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        },
+        "reader_b": {
+          "reference_status_counts": {
+            "observed": 1
+          },
+          "arm_scorable_counts": {
+            "baseline": 1,
+            "candidate": 1
+          },
+          "paired_denominator": 1,
+          "paired_aliases": [
+            "S1"
+          ],
+          "paired_counts": {
+            "baseline": {
+              "late": 1,
+              "on_or_before": 0,
+              "uncertain": 0
+            },
+            "candidate": {
+              "late": 1,
+              "on_or_before": 0,
+              "uncertain": 0
+            }
+          },
+          "both_definite_paired_denominator": 1,
+          "both_definite_paired_aliases": [
+            "S1"
+          ],
+          "late_counts_on_both_definite_pairs": {
+            "baseline": 1,
+            "candidate": 1
+          }
+        }
+      },
+      "plant_both_readers": {
+        "reference_status_counts": {
+          "observed": 1
+        },
+        "arm_scorable_counts": {
+          "baseline": 1,
+          "candidate": 1
+        },
+        "paired_denominator": 1,
+        "paired_aliases": [
+          "S1"
+        ],
+        "paired_counts": {
+          "baseline": {
+            "late": 1,
+            "on_or_before": 0,
+            "uncertain": 0
+          },
+          "candidate": {
+            "late": 1,
+            "on_or_before": 0,
+            "uncertain": 0
+          }
+        },
+        "both_definite_paired_denominator": 1,
+        "both_definite_paired_aliases": [
+          "S1"
+        ],
+        "late_counts_on_both_definite_pairs": {
+          "baseline": 1,
+          "candidate": 1
+        }
+      }
+    },
+    "holdout_6": {
+      "clip_denominator": 6,
+      "aliases": [
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "prediction_returned": {
+        "baseline": 6,
+        "candidate": 6
+      },
+      "prediction_missing": {
+        "baseline": 0,
+        "candidate": 0
+      },
+      "prediction_pair_counts": {
+        "both": 6,
+        "baseline_only": 0,
+        "candidate_only": 0,
+        "neither": 0
+      },
+      "load_by_reader": {
+        "reader_a": {
+          "reference_status_counts": {
+            "observed": 5,
+            "unclear": 1
+          },
+          "arm_scorable_counts": {
+            "baseline": 5,
+            "candidate": 5
+          },
+          "paired_denominator": 5,
+          "paired_aliases": [
+            "S2",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ],
+          "paired_mean_absolute_distance_frames": {
+            "baseline": 2.6,
+            "candidate": 17.2
+          },
+          "paired_mean_signed_distance_frames": {
+            "baseline": -2.6,
+            "candidate": 17.2
+          },
+          "paired_candidate_minus_baseline_absolute_distance_frames": 14.6,
+          "paired_candidate_closer_same_farther": [
+            0,
+            0,
+            5
+          ]
+        },
+        "reader_b": {
+          "reference_status_counts": {
+            "observed": 4,
+            "unclear": 2
+          },
+          "arm_scorable_counts": {
+            "baseline": 4,
+            "candidate": 4
+          },
+          "paired_denominator": 4,
+          "paired_aliases": [
+            "S2",
+            "S4",
+            "S5",
+            "S7"
+          ],
+          "paired_mean_absolute_distance_frames": {
+            "baseline": 1.75,
+            "candidate": 22.25
+          },
+          "paired_mean_signed_distance_frames": {
+            "baseline": -0.25,
+            "candidate": 22.25
+          },
+          "paired_candidate_minus_baseline_absolute_distance_frames": 20.5,
+          "paired_candidate_closer_same_farther": [
+            0,
+            0,
+            4
+          ]
+        }
+      },
+      "plant_by_reader": {
+        "reader_a": {
+          "reference_status_counts": {
+            "observed": 5,
+            "unclear": 1
+          },
+          "arm_scorable_counts": {
+            "baseline": 5,
+            "candidate": 5
+          },
+          "paired_denominator": 5,
+          "paired_aliases": [
+            "S2",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ],
+          "paired_counts": {
+            "baseline": {
+              "late": 0,
+              "on_or_before": 5,
+              "uncertain": 0
+            },
+            "candidate": {
+              "late": 1,
+              "on_or_before": 3,
+              "uncertain": 1
+            }
+          },
+          "both_definite_paired_denominator": 4,
+          "both_definite_paired_aliases": [
+            "S2",
+            "S4",
+            "S5",
+            "S6"
+          ],
+          "late_counts_on_both_definite_pairs": {
+            "baseline": 0,
+            "candidate": 1
+          }
+        },
+        "reader_b": {
+          "reference_status_counts": {
+            "observed": 5,
+            "unclear": 1
+          },
+          "arm_scorable_counts": {
+            "baseline": 5,
+            "candidate": 5
+          },
+          "paired_denominator": 5,
+          "paired_aliases": [
+            "S2",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ],
+          "paired_counts": {
+            "baseline": {
+              "late": 0,
+              "on_or_before": 5,
+              "uncertain": 0
+            },
+            "candidate": {
+              "late": 1,
+              "on_or_before": 3,
+              "uncertain": 1
+            }
+          },
+          "both_definite_paired_denominator": 4,
+          "both_definite_paired_aliases": [
+            "S2",
+            "S4",
+            "S5",
+            "S6"
+          ],
+          "late_counts_on_both_definite_pairs": {
+            "baseline": 0,
+            "candidate": 1
+          }
+        }
+      },
+      "plant_both_readers": {
+        "reference_status_counts": {
+          "observed": 5,
+          "not_observed_by_both": 1
+        },
+        "arm_scorable_counts": {
+          "baseline": 5,
+          "candidate": 5
+        },
+        "paired_denominator": 5,
+        "paired_aliases": [
+          "S2",
+          "S4",
+          "S5",
+          "S6",
+          "S7"
+        ],
+        "paired_counts": {
+          "baseline": {
+            "late": 0,
+            "on_or_before": 5,
+            "uncertain": 0
+          },
+          "candidate": {
+            "late": 1,
+            "on_or_before": 3,
+            "uncertain": 1
+          }
+        },
+        "both_definite_paired_denominator": 4,
+        "both_definite_paired_aliases": [
+          "S2",
+          "S4",
+          "S5",
+          "S6"
+        ],
+        "late_counts_on_both_definite_pairs": {
+          "baseline": 0,
+          "candidate": 1
+        }
+      }
+    }
+  },
+  "clips": {
+    "S1": {
+      "clip_id": "0196",
+      "cohort": "pilot_discovery",
+      "frame_count": 41,
+      "baseline_frame": 17,
+      "candidate_frame": 21,
+      "readers": {
+        "reader_a": {
+          "load": {
+            "status": "observed",
+            "range": [
+              4,
+              5
+            ]
+          },
+          "plant": {
+            "status": "observed",
+            "range": [
+              15,
+              16
+            ]
+          },
+          "load_signed_distance_frames": {
+            "baseline": 12,
+            "candidate": 16
+          },
+          "plant_relation": {
+            "baseline": "late",
+            "candidate": "late"
+          }
+        },
+        "reader_b": {
+          "load": {
+            "status": "observed",
+            "range": [
+              4,
+              4
+            ]
+          },
+          "plant": {
+            "status": "observed",
+            "range": [
+              15,
+              16
+            ]
+          },
+          "load_signed_distance_frames": {
+            "baseline": 13,
+            "candidate": 17
+          },
+          "plant_relation": {
+            "baseline": "late",
+            "candidate": "late"
+          }
+        }
+      },
+      "both_reader_plant_relation": {
+        "baseline": "late",
+        "candidate": "late"
+      }
+    },
+    "S2": {
+      "clip_id": "0206",
+      "cohort": "holdout",
+      "frame_count": 95,
+      "baseline_frame": 3,
+      "candidate_frame": 35,
+      "readers": {
+        "reader_a": {
+          "load": {
+            "status": "observed",
+            "range": [
+              8,
+              11
+            ]
+          },
+          "plant": {
+            "status": "observed",
+            "range": [
+              45,
+              49
+            ]
+          },
+          "load_signed_distance_frames": {
+            "baseline": -5,
+            "candidate": 24
+          },
+          "plant_relation": {
+            "baseline": "on_or_before",
+            "candidate": "on_or_before"
+          }
+        },
+        "reader_b": {
+          "load": {
+            "status": "observed",
+            "range": [
+              3,
+              5
+            ]
+          },
+          "plant": {
+            "status": "observed",
+            "range": [
+              46,
+              49
+            ]
+          },
+          "load_signed_distance_frames": {
+            "baseline": 0,
+            "candidate": 30
+          },
+          "plant_relation": {
+            "baseline": "on_or_before",
+            "candidate": "on_or_before"
+          }
+        }
+      },
+      "both_reader_plant_relation": {
+        "baseline": "on_or_before",
+        "candidate": "on_or_before"
+      }
+    },
+    "S3": {
+      "clip_id": "0191",
+      "cohort": "holdout",
+      "frame_count": 38,
+      "baseline_frame": 3,
+      "candidate_frame": 2,
+      "readers": {
+        "reader_a": {
+          "load": {
+            "status": "unclear",
+            "range": null
+          },
+          "plant": {
+            "status": "unclear",
+            "range": null
+          },
+          "load_signed_distance_frames": {
+            "baseline": null,
+            "candidate": null
+          },
+          "plant_relation": {
+            "baseline": null,
+            "candidate": null
+          }
+        },
+        "reader_b": {
+          "load": {
+            "status": "unclear",
+            "range": null
+          },
+          "plant": {
+            "status": "unclear",
+            "range": null
+          },
+          "load_signed_distance_frames": {
+            "baseline": null,
+            "candidate": null
+          },
+          "plant_relation": {
+            "baseline": null,
+            "candidate": null
+          }
+        }
+      },
+      "both_reader_plant_relation": {
+        "baseline": null,
+        "candidate": null
+      }
+    },
+    "S4": {
+      "clip_id": "0221",
+      "cohort": "holdout",
+      "frame_count": 77,
+      "baseline_frame": 1,
+      "candidate_frame": 31,
+      "readers": {
+        "reader_a": {
+          "load": {
+            "status": "observed",
+            "range": [
+              6,
+              8
+            ]
+          },
+          "plant": {
+            "status": "observed",
+            "range": [
+              32,
+              34
+            ]
+          },
+          "load_signed_distance_frames": {
+            "baseline": -5,
+            "candidate": 23
+          },
+          "plant_relation": {
+            "baseline": "on_or_before",
+            "candidate": "on_or_before"
+          }
+        },
+        "reader_b": {
+          "load": {
+            "status": "observed",
+            "range": [
+              3,
+              5
+            ]
+          },
+          "plant": {
+            "status": "observed",
+            "range": [
+              32,
+              33
+            ]
+          },
+          "load_signed_distance_frames": {
+            "baseline": -2,
+            "candidate": 26
+          },
+          "plant_relation": {
+            "baseline": "on_or_before",
+            "candidate": "on_or_before"
+          }
+        }
+      },
+      "both_reader_plant_relation": {
+        "baseline": "on_or_before",
+        "candidate": "on_or_before"
+      }
+    },
+    "S5": {
+      "clip_id": "0201",
+      "cohort": "holdout",
+      "frame_count": 46,
+      "baseline_frame": 2,
+      "candidate_frame": 24,
+      "readers": {
+        "reader_a": {
+          "load": {
+            "status": "observed",
+            "range": [
+              5,
+              8
+            ]
+          },
+          "plant": {
+            "status": "observed",
+            "range": [
+              25,
+              27
+            ]
+          },
+          "load_signed_distance_frames": {
+            "baseline": -3,
+            "candidate": 16
+          },
+          "plant_relation": {
+            "baseline": "on_or_before",
+            "candidate": "on_or_before"
+          }
+        },
+        "reader_b": {
+          "load": {
+            "status": "observed",
+            "range": [
+              4,
+              6
+            ]
+          },
+          "plant": {
+            "status": "observed",
+            "range": [
+              25,
+              26
+            ]
+          },
+          "load_signed_distance_frames": {
+            "baseline": -2,
+            "candidate": 18
+          },
+          "plant_relation": {
+            "baseline": "on_or_before",
+            "candidate": "on_or_before"
+          }
+        }
+      },
+      "both_reader_plant_relation": {
+        "baseline": "on_or_before",
+        "candidate": "on_or_before"
+      }
+    },
+    "S6": {
+      "clip_id": "0226",
+      "cohort": "holdout",
+      "frame_count": 31,
+      "baseline_frame": 5,
+      "candidate_frame": 17,
+      "readers": {
+        "reader_a": {
+          "load": {
+            "status": "observed",
+            "range": [
+              3,
+              5
+            ]
+          },
+          "plant": {
+            "status": "observed",
+            "range": [
+              10,
+              10
+            ]
+          },
+          "load_signed_distance_frames": {
+            "baseline": 0,
+            "candidate": 12
+          },
+          "plant_relation": {
+            "baseline": "on_or_before",
+            "candidate": "late"
+          }
+        },
+        "reader_b": {
+          "load": {
+            "status": "unclear",
+            "range": null
+          },
+          "plant": {
+            "status": "observed",
+            "range": [
+              10,
+              10
+            ]
+          },
+          "load_signed_distance_frames": {
+            "baseline": null,
+            "candidate": null
+          },
+          "plant_relation": {
+            "baseline": "on_or_before",
+            "candidate": "late"
+          }
+        }
+      },
+      "both_reader_plant_relation": {
+        "baseline": "on_or_before",
+        "candidate": "late"
+      }
+    },
+    "S7": {
+      "clip_id": "0190",
+      "cohort": "holdout",
+      "frame_count": 44,
+      "baseline_frame": 9,
+      "candidate_frame": 21,
+      "readers": {
+        "reader_a": {
+          "load": {
+            "status": "observed",
+            "range": [
+              9,
+              10
+            ]
+          },
+          "plant": {
+            "status": "observed",
+            "range": [
+              19,
+              21
+            ]
+          },
+          "load_signed_distance_frames": {
+            "baseline": 0,
+            "candidate": 11
+          },
+          "plant_relation": {
+            "baseline": "on_or_before",
+            "candidate": "uncertain"
+          }
+        },
+        "reader_b": {
+          "load": {
+            "status": "observed",
+            "range": [
+              5,
+              6
+            ]
+          },
+          "plant": {
+            "status": "observed",
+            "range": [
+              19,
+              21
+            ]
+          },
+          "load_signed_distance_frames": {
+            "baseline": 3,
+            "candidate": 15
+          },
+          "plant_relation": {
+            "baseline": "on_or_before",
+            "candidate": "uncertain"
+          }
+        }
+      },
+      "both_reader_plant_relation": {
+        "baseline": "on_or_before",
+        "candidate": "uncertain"
+      }
+    }
+  }
+}

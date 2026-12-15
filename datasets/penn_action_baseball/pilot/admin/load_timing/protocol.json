@@ -1,0 +1,16 @@
+{
+  "selection": "0196 discovery; first three by ascending clip ID from each left/right view of the previously selected 12 holdout clips. Not selected on timing.",
+  "aliases": {
+    "S1": "0196",
+    "S2": "0206",
+    "S3": "0191",
+    "S4": "0221",
+    "S5": "0201",
+    "S6": "0226",
+    "S7": "0190"
+  },
+  "visual_load": "First frame of a sustained visible rearward gathering of hands or rear hip relative to torso/stance preceding forward swing. If already loading at frame zero or ambiguous mark unclear.",
+  "plant": "First maintained ground contact after front foot displacement. Absent only if full interval visible and no stride; unclear if occluded or ambiguous.",
+  "intervals": "Each observed event has inclusive plausible earliest/latest original frame. Primary late if algorithm load strictly after latest plant frame for BOTH readers; early/on-time only if on/before earliest for both, else uncertain. Discovery reported separately.",
+  "timing": "Frame units only. Classifier actual aspect ratio."
+}

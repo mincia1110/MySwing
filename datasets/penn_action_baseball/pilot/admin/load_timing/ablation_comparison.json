@@ -1,0 +1,6042 @@
+{
+  "schema_version": 1,
+  "input_sha256": {
+    "protocol.json": "2121c513e737b577167d81128332d7ff07f9531389d11b3f1c8d474be6747804",
+    "classifier.json": "52c45a99c661ed417fb0d93178454745143e6dccb6e7703a6b535e6637e6a037",
+    "relative_predictions.json": "38d48a8096fa91db353dac119dd53a85154bba49927d4afc63800b1f426f4e5c",
+    "ablation_predictions.json": "f7666b68654babc3244e5313905ecb1c05708f3cfa9d131ba68a51440405ea78",
+    "reader_a.json": "3a07f870782bb9d943ff95994dac83ec3f5e0a999a880522f8d6ede9f29ee4cd",
+    "reader_b.json": "8dcd5f80e173ee7742dd5a479cc566918763685d60b2a08c709498faf601cd3e"
+  },
+  "prior_reproduction": {
+    "000": {
+      "clip_denominator": 7,
+      "matching_frames": 7,
+      "matching_sources": 7
+    },
+    "111": {
+      "clip_denominator": 7,
+      "matching_frames": 7,
+      "matching_sources": 7
+    }
+  },
+  "method": {
+    "bit_order": [
+      "torso",
+      "direction",
+      "persistence"
+    ],
+    "distance": "Signed distance to the nearest point of each inclusive Sol load range.",
+    "frame_axis": "Original zero-based frames.",
+    "wrist_frame": "First wrist crossing, even when hip wins the selected load frame.",
+    "hip_takeover": "Wrist was a selected source before and hip alone is selected after.",
+    "differences": "All differences are within clip. Positive deltas mean later frames or greater absolute distance, as appropriate.",
+    "interactions": "Per clip, 11−10−01+00 at a fixed third factor. The three-way contrast subtracts the two-way contrast with the third factor off from that with it on. All metric values must be present in a clip. Wrist presence is coded 0/1 before applying the contrast.",
+    "reference": "Two separate Sol readings before human adjudication."
+  },
+  "cohorts": {
+    "discovery_0196": {
+      "aliases": [
+        "S1"
+      ],
+      "clip_denominator": 1,
+      "arm_summaries": {
+        "000": {
+          "first_wrist_returned": 1,
+          "selected_source_counts": {
+            "wrist": 1
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 12,
+              "mean_absolute": 12
+            },
+            "reader_b": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 13,
+              "mean_absolute": 13
+            }
+          }
+        },
+        "001": {
+          "first_wrist_returned": 1,
+          "selected_source_counts": {
+            "hip": 1
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 16,
+              "mean_absolute": 16
+            },
+            "reader_b": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 17,
+              "mean_absolute": 17
+            }
+          }
+        },
+        "010": {
+          "first_wrist_returned": 1,
+          "selected_source_counts": {
+            "hip": 1
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 16,
+              "mean_absolute": 16
+            },
+            "reader_b": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 17,
+              "mean_absolute": 17
+            }
+          }
+        },
+        "011": {
+          "first_wrist_returned": 0,
+          "selected_source_counts": {
+            "hip": 1
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 16,
+              "mean_absolute": 16
+            },
+            "reader_b": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 17,
+              "mean_absolute": 17
+            }
+          }
+        },
+        "100": {
+          "first_wrist_returned": 1,
+          "selected_source_counts": {
+            "hip": 1
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 16,
+              "mean_absolute": 16
+            },
+            "reader_b": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 17,
+              "mean_absolute": 17
+            }
+          }
+        },
+        "101": {
+          "first_wrist_returned": 1,
+          "selected_source_counts": {
+            "hip": 1
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 16,
+              "mean_absolute": 16
+            },
+            "reader_b": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 17,
+              "mean_absolute": 17
+            }
+          }
+        },
+        "110": {
+          "first_wrist_returned": 1,
+          "selected_source_counts": {
+            "hip": 1
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 16,
+              "mean_absolute": 16
+            },
+            "reader_b": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 17,
+              "mean_absolute": 17
+            }
+          }
+        },
+        "111": {
+          "first_wrist_returned": 1,
+          "selected_source_counts": {
+            "hip": 1
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 16,
+              "mean_absolute": 16
+            },
+            "reader_b": {
+              "cohort_denominator": 1,
+              "readable_reference": 1,
+              "unclear_reference": 0,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 1,
+              "scored_aliases": [
+                "S1"
+              ],
+              "mean_signed": 17,
+              "mean_absolute": 17
+            }
+          }
+        }
+      },
+      "one_condition_additions": [
+        {
+          "added_factor": "torso",
+          "before": "000",
+          "after": "100",
+          "clip_denominator": 1,
+          "wrist_change_counts": {
+            "delayed": 1
+          },
+          "hip_takeover_count": 1,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 8
+            },
+            "mean": 8
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 4
+            },
+            "mean": 4
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 4
+              },
+              "mean": 4
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 4
+              },
+              "mean": 4
+            }
+          },
+          "clips": {
+            "S1": {
+              "first_wrist_frame_before_after": [
+                17,
+                25
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 8,
+              "selected_frame_before_after": [
+                17,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            }
+          }
+        },
+        {
+          "added_factor": "torso",
+          "before": "001",
+          "after": "101",
+          "clip_denominator": 1,
+          "wrist_change_counts": {
+            "delayed": 1
+          },
+          "hip_takeover_count": 0,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 7
+            },
+            "mean": 7
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            }
+          },
+          "clips": {
+            "S1": {
+              "first_wrist_frame_before_after": [
+                27,
+                34
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 7,
+              "selected_frame_before_after": [
+                21,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "torso",
+          "before": "010",
+          "after": "110",
+          "clip_denominator": 1,
+          "wrist_change_counts": {
+            "earlier": 1
+          },
+          "hip_takeover_count": 0,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": -11
+            },
+            "mean": -11
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            }
+          },
+          "clips": {
+            "S1": {
+              "first_wrist_frame_before_after": [
+                36,
+                25
+              ],
+              "wrist_change": "earlier",
+              "wrist_delta_frames": -11,
+              "selected_frame_before_after": [
+                21,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "torso",
+          "before": "011",
+          "after": "111",
+          "clip_denominator": 1,
+          "wrist_change_counts": {
+            "appeared": 1
+          },
+          "hip_takeover_count": 0,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 0,
+            "excluded_clips": 1,
+            "by_alias": {},
+            "mean": null
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            }
+          },
+          "clips": {
+            "S1": {
+              "first_wrist_frame_before_after": [
+                null,
+                36
+              ],
+              "wrist_change": "appeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                21,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "direction",
+          "before": "000",
+          "after": "010",
+          "clip_denominator": 1,
+          "wrist_change_counts": {
+            "delayed": 1
+          },
+          "hip_takeover_count": 1,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 19
+            },
+            "mean": 19
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 4
+            },
+            "mean": 4
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 4
+              },
+              "mean": 4
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 4
+              },
+              "mean": 4
+            }
+          },
+          "clips": {
+            "S1": {
+              "first_wrist_frame_before_after": [
+                17,
+                36
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 19,
+              "selected_frame_before_after": [
+                17,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            }
+          }
+        },
+        {
+          "added_factor": "direction",
+          "before": "001",
+          "after": "011",
+          "clip_denominator": 1,
+          "wrist_change_counts": {
+            "disappeared": 1
+          },
+          "hip_takeover_count": 0,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 0,
+            "excluded_clips": 1,
+            "by_alias": {},
+            "mean": null
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            }
+          },
+          "clips": {
+            "S1": {
+              "first_wrist_frame_before_after": [
+                27,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                21,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "direction",
+          "before": "100",
+          "after": "110",
+          "clip_denominator": 1,
+          "wrist_change_counts": {
+            "unchanged": 1
+          },
+          "hip_takeover_count": 0,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            }
+          },
+          "clips": {
+            "S1": {
+              "first_wrist_frame_before_after": [
+                25,
+                25
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                21,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "direction",
+          "before": "101",
+          "after": "111",
+          "clip_denominator": 1,
+          "wrist_change_counts": {
+            "delayed": 1
+          },
+          "hip_takeover_count": 0,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 2
+            },
+            "mean": 2
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            }
+          },
+          "clips": {
+            "S1": {
+              "first_wrist_frame_before_after": [
+                34,
+                36
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 2,
+              "selected_frame_before_after": [
+                21,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "persistence",
+          "before": "000",
+          "after": "001",
+          "clip_denominator": 1,
+          "wrist_change_counts": {
+            "delayed": 1
+          },
+          "hip_takeover_count": 1,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 10
+            },
+            "mean": 10
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 4
+            },
+            "mean": 4
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 4
+              },
+              "mean": 4
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 4
+              },
+              "mean": 4
+            }
+          },
+          "clips": {
+            "S1": {
+              "first_wrist_frame_before_after": [
+                17,
+                27
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 10,
+              "selected_frame_before_after": [
+                17,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            }
+          }
+        },
+        {
+          "added_factor": "persistence",
+          "before": "010",
+          "after": "011",
+          "clip_denominator": 1,
+          "wrist_change_counts": {
+            "disappeared": 1
+          },
+          "hip_takeover_count": 0,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 0,
+            "excluded_clips": 1,
+            "by_alias": {},
+            "mean": null
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            }
+          },
+          "clips": {
+            "S1": {
+              "first_wrist_frame_before_after": [
+                36,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                21,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "persistence",
+          "before": "100",
+          "after": "101",
+          "clip_denominator": 1,
+          "wrist_change_counts": {
+            "delayed": 1
+          },
+          "hip_takeover_count": 0,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 9
+            },
+            "mean": 9
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            }
+          },
+          "clips": {
+            "S1": {
+              "first_wrist_frame_before_after": [
+                25,
+                34
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 9,
+              "selected_frame_before_after": [
+                21,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "persistence",
+          "before": "110",
+          "after": "111",
+          "clip_denominator": 1,
+          "wrist_change_counts": {
+            "delayed": 1
+          },
+          "hip_takeover_count": 0,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 11
+            },
+            "mean": 11
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            }
+          },
+          "clips": {
+            "S1": {
+              "first_wrist_frame_before_after": [
+                25,
+                36
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 11,
+              "selected_frame_before_after": [
+                21,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        }
+      ],
+      "factorial_interactions": [
+        {
+          "factors": [
+            "torso",
+            "direction"
+          ],
+          "context": {
+            "persistence": 0
+          },
+          "arm_weights": {
+            "000": 1,
+            "010": -1,
+            "100": -1,
+            "110": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": -19
+            },
+            "mean": -19
+          },
+          "wrist_detected": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "selected_frame": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": -4
+            },
+            "mean": -4
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": -4
+              },
+              "mean": -4
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": -4
+              },
+              "mean": -4
+            }
+          }
+        },
+        {
+          "factors": [
+            "torso",
+            "direction"
+          ],
+          "context": {
+            "persistence": 1
+          },
+          "arm_weights": {
+            "001": 1,
+            "011": -1,
+            "101": -1,
+            "111": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 0,
+            "excluded_clips": 1,
+            "by_alias": {},
+            "mean": null
+          },
+          "wrist_detected": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 1
+            },
+            "mean": 1
+          },
+          "selected_frame": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            }
+          }
+        },
+        {
+          "factors": [
+            "torso",
+            "persistence"
+          ],
+          "context": {
+            "direction": 0
+          },
+          "arm_weights": {
+            "000": 1,
+            "001": -1,
+            "100": -1,
+            "101": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": -1
+            },
+            "mean": -1
+          },
+          "wrist_detected": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "selected_frame": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": -4
+            },
+            "mean": -4
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": -4
+              },
+              "mean": -4
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": -4
+              },
+              "mean": -4
+            }
+          }
+        },
+        {
+          "factors": [
+            "torso",
+            "persistence"
+          ],
+          "context": {
+            "direction": 1
+          },
+          "arm_weights": {
+            "010": 1,
+            "011": -1,
+            "110": -1,
+            "111": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 0,
+            "excluded_clips": 1,
+            "by_alias": {},
+            "mean": null
+          },
+          "wrist_detected": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 1
+            },
+            "mean": 1
+          },
+          "selected_frame": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            }
+          }
+        },
+        {
+          "factors": [
+            "direction",
+            "persistence"
+          ],
+          "context": {
+            "torso": 0
+          },
+          "arm_weights": {
+            "000": 1,
+            "001": -1,
+            "010": -1,
+            "011": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 0,
+            "excluded_clips": 1,
+            "by_alias": {},
+            "mean": null
+          },
+          "wrist_detected": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": -1
+            },
+            "mean": -1
+          },
+          "selected_frame": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": -4
+            },
+            "mean": -4
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": -4
+              },
+              "mean": -4
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": -4
+              },
+              "mean": -4
+            }
+          }
+        },
+        {
+          "factors": [
+            "direction",
+            "persistence"
+          ],
+          "context": {
+            "torso": 1
+          },
+          "arm_weights": {
+            "100": 1,
+            "101": -1,
+            "110": -1,
+            "111": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 2
+            },
+            "mean": 2
+          },
+          "wrist_detected": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "selected_frame": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 0
+            },
+            "mean": 0
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 0
+              },
+              "mean": 0
+            }
+          }
+        },
+        {
+          "factors": [
+            "torso",
+            "direction",
+            "persistence"
+          ],
+          "context": {},
+          "arm_weights": {
+            "000": -1,
+            "001": 1,
+            "010": 1,
+            "011": -1,
+            "100": 1,
+            "101": -1,
+            "110": -1,
+            "111": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 0,
+            "excluded_clips": 1,
+            "by_alias": {},
+            "mean": null
+          },
+          "wrist_detected": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 1
+            },
+            "mean": 1
+          },
+          "selected_frame": {
+            "denominator": 1,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S1": 4
+            },
+            "mean": 4
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 4
+              },
+              "mean": 4
+            },
+            "reader_b": {
+              "denominator": 1,
+              "excluded_clips": 0,
+              "by_alias": {
+                "S1": 4
+              },
+              "mean": 4
+            }
+          }
+        }
+      ]
+    },
+    "holdout_6": {
+      "aliases": [
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "clip_denominator": 6,
+      "arm_summaries": {
+        "000": {
+          "first_wrist_returned": 6,
+          "selected_source_counts": {
+            "wrist": 6
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 6,
+              "readable_reference": 5,
+              "unclear_reference": 1,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 5,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S6",
+                "S7"
+              ],
+              "mean_signed": -2.6,
+              "mean_absolute": 2.6
+            },
+            "reader_b": {
+              "cohort_denominator": 6,
+              "readable_reference": 4,
+              "unclear_reference": 2,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 4,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S7"
+              ],
+              "mean_signed": -0.25,
+              "mean_absolute": 1.75
+            }
+          }
+        },
+        "001": {
+          "first_wrist_returned": 6,
+          "selected_source_counts": {
+            "hip": 1,
+            "wrist": 5
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 6,
+              "readable_reference": 5,
+              "unclear_reference": 1,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 5,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S6",
+                "S7"
+              ],
+              "mean_signed": 8.6,
+              "mean_absolute": 9.4
+            },
+            "reader_b": {
+              "cohort_denominator": 6,
+              "readable_reference": 4,
+              "unclear_reference": 2,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 4,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S7"
+              ],
+              "mean_signed": 10.75,
+              "mean_absolute": 10.75
+            }
+          }
+        },
+        "010": {
+          "first_wrist_returned": 6,
+          "selected_source_counts": {
+            "wrist": 4,
+            "hip": 2
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 6,
+              "readable_reference": 5,
+              "unclear_reference": 1,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 5,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S6",
+                "S7"
+              ],
+              "mean_signed": 8.8,
+              "mean_absolute": 10.8
+            },
+            "reader_b": {
+              "cohort_denominator": 6,
+              "readable_reference": 4,
+              "unclear_reference": 2,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 4,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S7"
+              ],
+              "mean_signed": 11.75,
+              "mean_absolute": 11.75
+            }
+          }
+        },
+        "011": {
+          "first_wrist_returned": 3,
+          "selected_source_counts": {
+            "hip": 4,
+            "wrist": 2
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 6,
+              "readable_reference": 5,
+              "unclear_reference": 1,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 5,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S6",
+                "S7"
+              ],
+              "mean_signed": 17.2,
+              "mean_absolute": 17.2
+            },
+            "reader_b": {
+              "cohort_denominator": 6,
+              "readable_reference": 4,
+              "unclear_reference": 2,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 4,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S7"
+              ],
+              "mean_signed": 22.25,
+              "mean_absolute": 22.25
+            }
+          }
+        },
+        "100": {
+          "first_wrist_returned": 6,
+          "selected_source_counts": {
+            "wrist": 6
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 6,
+              "readable_reference": 5,
+              "unclear_reference": 1,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 5,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S6",
+                "S7"
+              ],
+              "mean_signed": 2.4,
+              "mean_absolute": 4.4
+            },
+            "reader_b": {
+              "cohort_denominator": 6,
+              "readable_reference": 4,
+              "unclear_reference": 2,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 4,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S7"
+              ],
+              "mean_signed": 5.5,
+              "mean_absolute": 6.5
+            }
+          }
+        },
+        "101": {
+          "first_wrist_returned": 6,
+          "selected_source_counts": {
+            "hip": 4,
+            "wrist": 2
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 6,
+              "readable_reference": 5,
+              "unclear_reference": 1,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 5,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S6",
+                "S7"
+              ],
+              "mean_signed": 15.2,
+              "mean_absolute": 15.2
+            },
+            "reader_b": {
+              "cohort_denominator": 6,
+              "readable_reference": 4,
+              "unclear_reference": 2,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 4,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S7"
+              ],
+              "mean_signed": 22.25,
+              "mean_absolute": 22.25
+            }
+          }
+        },
+        "110": {
+          "first_wrist_returned": 5,
+          "selected_source_counts": {
+            "wrist": 3,
+            "hip": 3
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 6,
+              "readable_reference": 5,
+              "unclear_reference": 1,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 5,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S6",
+                "S7"
+              ],
+              "mean_signed": 14.8,
+              "mean_absolute": 14.8
+            },
+            "reader_b": {
+              "cohort_denominator": 6,
+              "readable_reference": 4,
+              "unclear_reference": 2,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 4,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S7"
+              ],
+              "mean_signed": 19.25,
+              "mean_absolute": 19.25
+            }
+          }
+        },
+        "111": {
+          "first_wrist_returned": 3,
+          "selected_source_counts": {
+            "hip": 4,
+            "wrist": 2
+          },
+          "reader_distances": {
+            "reader_a": {
+              "cohort_denominator": 6,
+              "readable_reference": 5,
+              "unclear_reference": 1,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 5,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S6",
+                "S7"
+              ],
+              "mean_signed": 17.2,
+              "mean_absolute": 17.2
+            },
+            "reader_b": {
+              "cohort_denominator": 6,
+              "readable_reference": 4,
+              "unclear_reference": 2,
+              "missing_model_frame": 0,
+              "missing_model_frame_with_readable_reference": 0,
+              "distance_denominator": 4,
+              "scored_aliases": [
+                "S2",
+                "S4",
+                "S5",
+                "S7"
+              ],
+              "mean_signed": 22.25,
+              "mean_absolute": 22.25
+            }
+          }
+        }
+      },
+      "one_condition_additions": [
+        {
+          "added_factor": "torso",
+          "before": "000",
+          "after": "100",
+          "clip_denominator": 6,
+          "wrist_change_counts": {
+            "delayed": 4,
+            "unchanged": 2
+          },
+          "hip_takeover_count": 0,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 20,
+              "S3": 0,
+              "S4": 0,
+              "S5": 4,
+              "S6": 3,
+              "S7": 3
+            },
+            "mean": 5
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 20,
+              "S3": 0,
+              "S4": 0,
+              "S5": 4,
+              "S6": 3,
+              "S7": 3
+            },
+            "mean": 5
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 7,
+                "S4": 0,
+                "S5": -3,
+                "S6": 3,
+                "S7": 2
+              },
+              "mean": 1.8
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 18,
+                "S4": 0,
+                "S5": -2,
+                "S7": 3
+              },
+              "mean": 4.75
+            }
+          },
+          "clips": {
+            "S2": {
+              "first_wrist_frame_before_after": [
+                3,
+                23
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 20,
+              "selected_frame_before_after": [
+                3,
+                23
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S3": {
+              "first_wrist_frame_before_after": [
+                3,
+                3
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                3,
+                3
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S4": {
+              "first_wrist_frame_before_after": [
+                1,
+                1
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                1,
+                1
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S5": {
+              "first_wrist_frame_before_after": [
+                2,
+                6
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 4,
+              "selected_frame_before_after": [
+                2,
+                6
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S6": {
+              "first_wrist_frame_before_after": [
+                5,
+                8
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 3,
+              "selected_frame_before_after": [
+                5,
+                8
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S7": {
+              "first_wrist_frame_before_after": [
+                9,
+                12
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 3,
+              "selected_frame_before_after": [
+                9,
+                12
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "torso",
+          "before": "001",
+          "after": "101",
+          "clip_denominator": 6,
+          "wrist_change_counts": {
+            "unchanged": 2,
+            "delayed": 3,
+            "earlier": 1
+          },
+          "hip_takeover_count": 3,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 38,
+              "S5": 21,
+              "S6": -10,
+              "S7": 11
+            },
+            "mean": 10
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 27,
+              "S5": 18,
+              "S6": -10,
+              "S7": 2
+            },
+            "mean": 6.166666666666667
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 0,
+                "S4": 21,
+                "S5": 16,
+                "S6": -10,
+                "S7": 2
+              },
+              "mean": 5.8
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 0,
+                "S4": 26,
+                "S5": 18,
+                "S7": 2
+              },
+              "mean": 11.5
+            }
+          },
+          "clips": {
+            "S2": {
+              "first_wrist_frame_before_after": [
+                57,
+                57
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                35,
+                35
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S3": {
+              "first_wrist_frame_before_after": [
+                2,
+                2
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                2,
+                2
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S4": {
+              "first_wrist_frame_before_after": [
+                4,
+                42
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 38,
+              "selected_frame_before_after": [
+                4,
+                31
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            },
+            "S5": {
+              "first_wrist_frame_before_after": [
+                6,
+                27
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 21,
+              "selected_frame_before_after": [
+                6,
+                24
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            },
+            "S6": {
+              "first_wrist_frame_before_after": [
+                17,
+                7
+              ],
+              "wrist_change": "earlier",
+              "wrist_delta_frames": -10,
+              "selected_frame_before_after": [
+                17,
+                7
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S7": {
+              "first_wrist_frame_before_after": [
+                19,
+                30
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 11,
+              "selected_frame_before_after": [
+                19,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            }
+          }
+        },
+        {
+          "added_factor": "torso",
+          "before": "010",
+          "after": "110",
+          "clip_denominator": 6,
+          "wrist_change_counts": {
+            "delayed": 3,
+            "unchanged": 2,
+            "disappeared": 1
+          },
+          "hip_takeover_count": 1,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 5,
+            "excluded_clips": 1,
+            "by_alias": {
+              "S2": 20,
+              "S3": 0,
+              "S4": 0,
+              "S6": 2,
+              "S7": 29
+            },
+            "mean": 10.2
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 20,
+              "S3": 0,
+              "S4": 0,
+              "S5": 0,
+              "S6": 2,
+              "S7": 12
+            },
+            "mean": 5.666666666666667
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 7,
+                "S4": 0,
+                "S5": 0,
+                "S6": 2,
+                "S7": 11
+              },
+              "mean": 4
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 18,
+                "S4": 0,
+                "S5": 0,
+                "S7": 12
+              },
+              "mean": 7.5
+            }
+          },
+          "clips": {
+            "S2": {
+              "first_wrist_frame_before_after": [
+                3,
+                23
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 20,
+              "selected_frame_before_after": [
+                3,
+                23
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S3": {
+              "first_wrist_frame_before_after": [
+                3,
+                3
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                3,
+                3
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S4": {
+              "first_wrist_frame_before_after": [
+                37,
+                37
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                31,
+                31
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S5": {
+              "first_wrist_frame_before_after": [
+                26,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                24,
+                24
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S6": {
+              "first_wrist_frame_before_after": [
+                15,
+                17
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 2,
+              "selected_frame_before_after": [
+                15,
+                17
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S7": {
+              "first_wrist_frame_before_after": [
+                9,
+                38
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 29,
+              "selected_frame_before_after": [
+                9,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            }
+          }
+        },
+        {
+          "added_factor": "torso",
+          "before": "011",
+          "after": "111",
+          "clip_denominator": 6,
+          "wrist_change_counts": {
+            "missing_both": 3,
+            "unchanged": 3
+          },
+          "hip_takeover_count": 0,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 3,
+            "excluded_clips": 3,
+            "by_alias": {
+              "S3": 0,
+              "S6": 0,
+              "S7": 0
+            },
+            "mean": 0
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 0,
+              "S5": 0,
+              "S6": 0,
+              "S7": 0
+            },
+            "mean": 0
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 0,
+                "S4": 0,
+                "S5": 0,
+                "S6": 0,
+                "S7": 0
+              },
+              "mean": 0
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 0,
+                "S4": 0,
+                "S5": 0,
+                "S7": 0
+              },
+              "mean": 0
+            }
+          },
+          "clips": {
+            "S2": {
+              "first_wrist_frame_before_after": [
+                null,
+                null
+              ],
+              "wrist_change": "missing_both",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                35,
+                35
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S3": {
+              "first_wrist_frame_before_after": [
+                2,
+                2
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                2,
+                2
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S4": {
+              "first_wrist_frame_before_after": [
+                null,
+                null
+              ],
+              "wrist_change": "missing_both",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                31,
+                31
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S5": {
+              "first_wrist_frame_before_after": [
+                null,
+                null
+              ],
+              "wrist_change": "missing_both",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                24,
+                24
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S6": {
+              "first_wrist_frame_before_after": [
+                17,
+                17
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                17,
+                17
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S7": {
+              "first_wrist_frame_before_after": [
+                38,
+                38
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                21,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "direction",
+          "before": "000",
+          "after": "010",
+          "clip_denominator": 6,
+          "wrist_change_counts": {
+            "unchanged": 3,
+            "delayed": 3
+          },
+          "hip_takeover_count": 2,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 36,
+              "S5": 24,
+              "S6": 10,
+              "S7": 0
+            },
+            "mean": 11.666666666666666
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 30,
+              "S5": 22,
+              "S6": 10,
+              "S7": 0
+            },
+            "mean": 10.333333333333334
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 0,
+                "S4": 18,
+                "S5": 13,
+                "S6": 10,
+                "S7": 0
+              },
+              "mean": 8.2
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 0,
+                "S4": 24,
+                "S5": 16,
+                "S7": 0
+              },
+              "mean": 10
+            }
+          },
+          "clips": {
+            "S2": {
+              "first_wrist_frame_before_after": [
+                3,
+                3
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                3,
+                3
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S3": {
+              "first_wrist_frame_before_after": [
+                3,
+                3
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                3,
+                3
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S4": {
+              "first_wrist_frame_before_after": [
+                1,
+                37
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 36,
+              "selected_frame_before_after": [
+                1,
+                31
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            },
+            "S5": {
+              "first_wrist_frame_before_after": [
+                2,
+                26
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 24,
+              "selected_frame_before_after": [
+                2,
+                24
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            },
+            "S6": {
+              "first_wrist_frame_before_after": [
+                5,
+                15
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 10,
+              "selected_frame_before_after": [
+                5,
+                15
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S7": {
+              "first_wrist_frame_before_after": [
+                9,
+                9
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                9,
+                9
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "direction",
+          "before": "001",
+          "after": "011",
+          "clip_denominator": 6,
+          "wrist_change_counts": {
+            "disappeared": 3,
+            "unchanged": 2,
+            "delayed": 1
+          },
+          "hip_takeover_count": 3,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 3,
+            "excluded_clips": 3,
+            "by_alias": {
+              "S3": 0,
+              "S6": 0,
+              "S7": 19
+            },
+            "mean": 6.333333333333333
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 27,
+              "S5": 18,
+              "S6": 0,
+              "S7": 2
+            },
+            "mean": 7.833333333333333
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 0,
+                "S4": 21,
+                "S5": 16,
+                "S6": 0,
+                "S7": 2
+              },
+              "mean": 7.8
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 0,
+                "S4": 26,
+                "S5": 18,
+                "S7": 2
+              },
+              "mean": 11.5
+            }
+          },
+          "clips": {
+            "S2": {
+              "first_wrist_frame_before_after": [
+                57,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                35,
+                35
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S3": {
+              "first_wrist_frame_before_after": [
+                2,
+                2
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                2,
+                2
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S4": {
+              "first_wrist_frame_before_after": [
+                4,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                4,
+                31
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "disappeared"
+            },
+            "S5": {
+              "first_wrist_frame_before_after": [
+                6,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                6,
+                24
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "disappeared"
+            },
+            "S6": {
+              "first_wrist_frame_before_after": [
+                17,
+                17
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                17,
+                17
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S7": {
+              "first_wrist_frame_before_after": [
+                19,
+                38
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 19,
+              "selected_frame_before_after": [
+                19,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            }
+          }
+        },
+        {
+          "added_factor": "direction",
+          "before": "100",
+          "after": "110",
+          "clip_denominator": 6,
+          "wrist_change_counts": {
+            "unchanged": 2,
+            "delayed": 3,
+            "disappeared": 1
+          },
+          "hip_takeover_count": 3,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 5,
+            "excluded_clips": 1,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 36,
+              "S6": 9,
+              "S7": 26
+            },
+            "mean": 14.2
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 30,
+              "S5": 18,
+              "S6": 9,
+              "S7": 9
+            },
+            "mean": 11
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 0,
+                "S4": 18,
+                "S5": 16,
+                "S6": 9,
+                "S7": 9
+              },
+              "mean": 10.4
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 0,
+                "S4": 24,
+                "S5": 18,
+                "S7": 9
+              },
+              "mean": 12.75
+            }
+          },
+          "clips": {
+            "S2": {
+              "first_wrist_frame_before_after": [
+                23,
+                23
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                23,
+                23
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S3": {
+              "first_wrist_frame_before_after": [
+                3,
+                3
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                3,
+                3
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S4": {
+              "first_wrist_frame_before_after": [
+                1,
+                37
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 36,
+              "selected_frame_before_after": [
+                1,
+                31
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            },
+            "S5": {
+              "first_wrist_frame_before_after": [
+                6,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                6,
+                24
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "disappeared"
+            },
+            "S6": {
+              "first_wrist_frame_before_after": [
+                8,
+                17
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 9,
+              "selected_frame_before_after": [
+                8,
+                17
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S7": {
+              "first_wrist_frame_before_after": [
+                12,
+                38
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 26,
+              "selected_frame_before_after": [
+                12,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            }
+          }
+        },
+        {
+          "added_factor": "direction",
+          "before": "101",
+          "after": "111",
+          "clip_denominator": 6,
+          "wrist_change_counts": {
+            "disappeared": 3,
+            "unchanged": 1,
+            "delayed": 2
+          },
+          "hip_takeover_count": 0,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 3,
+            "excluded_clips": 3,
+            "by_alias": {
+              "S3": 0,
+              "S6": 10,
+              "S7": 8
+            },
+            "mean": 6
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 0,
+              "S5": 0,
+              "S6": 10,
+              "S7": 0
+            },
+            "mean": 1.6666666666666667
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 0,
+                "S4": 0,
+                "S5": 0,
+                "S6": 10,
+                "S7": 0
+              },
+              "mean": 2
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 0,
+                "S4": 0,
+                "S5": 0,
+                "S7": 0
+              },
+              "mean": 0
+            }
+          },
+          "clips": {
+            "S2": {
+              "first_wrist_frame_before_after": [
+                57,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                35,
+                35
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S3": {
+              "first_wrist_frame_before_after": [
+                2,
+                2
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                2,
+                2
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S4": {
+              "first_wrist_frame_before_after": [
+                42,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                31,
+                31
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S5": {
+              "first_wrist_frame_before_after": [
+                27,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                24,
+                24
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S6": {
+              "first_wrist_frame_before_after": [
+                7,
+                17
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 10,
+              "selected_frame_before_after": [
+                7,
+                17
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S7": {
+              "first_wrist_frame_before_after": [
+                30,
+                38
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 8,
+              "selected_frame_before_after": [
+                21,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "persistence",
+          "before": "000",
+          "after": "001",
+          "clip_denominator": 6,
+          "wrist_change_counts": {
+            "delayed": 5,
+            "earlier": 1
+          },
+          "hip_takeover_count": 1,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 54,
+              "S3": -1,
+              "S4": 3,
+              "S5": 4,
+              "S6": 12,
+              "S7": 10
+            },
+            "mean": 13.666666666666666
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 32,
+              "S3": -1,
+              "S4": 3,
+              "S5": 4,
+              "S6": 12,
+              "S7": 10
+            },
+            "mean": 10
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 19,
+                "S4": -3,
+                "S5": -3,
+                "S6": 12,
+                "S7": 9
+              },
+              "mean": 6.8
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 30,
+                "S4": -2,
+                "S5": -2,
+                "S7": 10
+              },
+              "mean": 9
+            }
+          },
+          "clips": {
+            "S2": {
+              "first_wrist_frame_before_after": [
+                3,
+                57
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 54,
+              "selected_frame_before_after": [
+                3,
+                35
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            },
+            "S3": {
+              "first_wrist_frame_before_after": [
+                3,
+                2
+              ],
+              "wrist_change": "earlier",
+              "wrist_delta_frames": -1,
+              "selected_frame_before_after": [
+                3,
+                2
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S4": {
+              "first_wrist_frame_before_after": [
+                1,
+                4
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 3,
+              "selected_frame_before_after": [
+                1,
+                4
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S5": {
+              "first_wrist_frame_before_after": [
+                2,
+                6
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 4,
+              "selected_frame_before_after": [
+                2,
+                6
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S6": {
+              "first_wrist_frame_before_after": [
+                5,
+                17
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 12,
+              "selected_frame_before_after": [
+                5,
+                17
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S7": {
+              "first_wrist_frame_before_after": [
+                9,
+                19
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 10,
+              "selected_frame_before_after": [
+                9,
+                19
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        },
+        {
+          "added_factor": "persistence",
+          "before": "010",
+          "after": "011",
+          "clip_denominator": 6,
+          "wrist_change_counts": {
+            "disappeared": 3,
+            "earlier": 1,
+            "delayed": 2
+          },
+          "hip_takeover_count": 2,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 3,
+            "excluded_clips": 3,
+            "by_alias": {
+              "S3": -1,
+              "S6": 2,
+              "S7": 29
+            },
+            "mean": 10
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 32,
+              "S3": -1,
+              "S4": 0,
+              "S5": 0,
+              "S6": 2,
+              "S7": 12
+            },
+            "mean": 7.5
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 19,
+                "S4": 0,
+                "S5": 0,
+                "S6": 2,
+                "S7": 11
+              },
+              "mean": 6.4
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 30,
+                "S4": 0,
+                "S5": 0,
+                "S7": 12
+              },
+              "mean": 10.5
+            }
+          },
+          "clips": {
+            "S2": {
+              "first_wrist_frame_before_after": [
+                3,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                3,
+                35
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "disappeared"
+            },
+            "S3": {
+              "first_wrist_frame_before_after": [
+                3,
+                2
+              ],
+              "wrist_change": "earlier",
+              "wrist_delta_frames": -1,
+              "selected_frame_before_after": [
+                3,
+                2
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S4": {
+              "first_wrist_frame_before_after": [
+                37,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                31,
+                31
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S5": {
+              "first_wrist_frame_before_after": [
+                26,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                24,
+                24
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S6": {
+              "first_wrist_frame_before_after": [
+                15,
+                17
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 2,
+              "selected_frame_before_after": [
+                15,
+                17
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S7": {
+              "first_wrist_frame_before_after": [
+                9,
+                38
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 29,
+              "selected_frame_before_after": [
+                9,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            }
+          }
+        },
+        {
+          "added_factor": "persistence",
+          "before": "100",
+          "after": "101",
+          "clip_denominator": 6,
+          "wrist_change_counts": {
+            "delayed": 4,
+            "earlier": 2
+          },
+          "hip_takeover_count": 4,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 34,
+              "S3": -1,
+              "S4": 41,
+              "S5": 21,
+              "S6": -1,
+              "S7": 18
+            },
+            "mean": 18.666666666666668
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 12,
+              "S3": -1,
+              "S4": 30,
+              "S5": 18,
+              "S6": -1,
+              "S7": 9
+            },
+            "mean": 11.166666666666666
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 12,
+                "S4": 18,
+                "S5": 16,
+                "S6": -1,
+                "S7": 9
+              },
+              "mean": 10.8
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 12,
+                "S4": 24,
+                "S5": 18,
+                "S7": 9
+              },
+              "mean": 15.75
+            }
+          },
+          "clips": {
+            "S2": {
+              "first_wrist_frame_before_after": [
+                23,
+                57
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 34,
+              "selected_frame_before_after": [
+                23,
+                35
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            },
+            "S3": {
+              "first_wrist_frame_before_after": [
+                3,
+                2
+              ],
+              "wrist_change": "earlier",
+              "wrist_delta_frames": -1,
+              "selected_frame_before_after": [
+                3,
+                2
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S4": {
+              "first_wrist_frame_before_after": [
+                1,
+                42
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 41,
+              "selected_frame_before_after": [
+                1,
+                31
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            },
+            "S5": {
+              "first_wrist_frame_before_after": [
+                6,
+                27
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 21,
+              "selected_frame_before_after": [
+                6,
+                24
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            },
+            "S6": {
+              "first_wrist_frame_before_after": [
+                8,
+                7
+              ],
+              "wrist_change": "earlier",
+              "wrist_delta_frames": -1,
+              "selected_frame_before_after": [
+                8,
+                7
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S7": {
+              "first_wrist_frame_before_after": [
+                12,
+                30
+              ],
+              "wrist_change": "delayed",
+              "wrist_delta_frames": 18,
+              "selected_frame_before_after": [
+                12,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "delayed"
+            }
+          }
+        },
+        {
+          "added_factor": "persistence",
+          "before": "110",
+          "after": "111",
+          "clip_denominator": 6,
+          "wrist_change_counts": {
+            "disappeared": 2,
+            "earlier": 1,
+            "missing_both": 1,
+            "unchanged": 2
+          },
+          "hip_takeover_count": 1,
+          "paired_first_wrist_frame_delta": {
+            "denominator": 3,
+            "excluded_clips": 3,
+            "by_alias": {
+              "S3": -1,
+              "S6": 0,
+              "S7": 0
+            },
+            "mean": -0.3333333333333333
+          },
+          "paired_selected_frame_delta": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 12,
+              "S3": -1,
+              "S4": 0,
+              "S5": 0,
+              "S6": 0,
+              "S7": 0
+            },
+            "mean": 1.8333333333333333
+          },
+          "reader_paired_absolute_distance_delta": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 12,
+                "S4": 0,
+                "S5": 0,
+                "S6": 0,
+                "S7": 0
+              },
+              "mean": 2.4
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 12,
+                "S4": 0,
+                "S5": 0,
+                "S7": 0
+              },
+              "mean": 3
+            }
+          },
+          "clips": {
+            "S2": {
+              "first_wrist_frame_before_after": [
+                23,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                23,
+                35
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": true,
+              "hip_takeover_wrist_change": "disappeared"
+            },
+            "S3": {
+              "first_wrist_frame_before_after": [
+                3,
+                2
+              ],
+              "wrist_change": "earlier",
+              "wrist_delta_frames": -1,
+              "selected_frame_before_after": [
+                3,
+                2
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S4": {
+              "first_wrist_frame_before_after": [
+                37,
+                null
+              ],
+              "wrist_change": "disappeared",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                31,
+                31
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S5": {
+              "first_wrist_frame_before_after": [
+                null,
+                null
+              ],
+              "wrist_change": "missing_both",
+              "wrist_delta_frames": null,
+              "selected_frame_before_after": [
+                24,
+                24
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S6": {
+              "first_wrist_frame_before_after": [
+                17,
+                17
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                17,
+                17
+              ],
+              "selected_sources_before_after": [
+                [
+                  "wrist"
+                ],
+                [
+                  "wrist"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            },
+            "S7": {
+              "first_wrist_frame_before_after": [
+                38,
+                38
+              ],
+              "wrist_change": "unchanged",
+              "wrist_delta_frames": 0,
+              "selected_frame_before_after": [
+                21,
+                21
+              ],
+              "selected_sources_before_after": [
+                [
+                  "hip"
+                ],
+                [
+                  "hip"
+                ]
+              ],
+              "hip_takeover": false,
+              "hip_takeover_wrist_change": null
+            }
+          }
+        }
+      ],
+      "factorial_interactions": [
+        {
+          "factors": [
+            "torso",
+            "direction"
+          ],
+          "context": {
+            "persistence": 0
+          },
+          "arm_weights": {
+            "000": 1,
+            "010": -1,
+            "100": -1,
+            "110": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 5,
+            "excluded_clips": 1,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 0,
+              "S6": -1,
+              "S7": 26
+            },
+            "mean": 5
+          },
+          "wrist_detected": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 0,
+              "S5": -1,
+              "S6": 0,
+              "S7": 0
+            },
+            "mean": -0.16666666666666666
+          },
+          "selected_frame": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 0,
+              "S5": -4,
+              "S6": -1,
+              "S7": 9
+            },
+            "mean": 0.6666666666666666
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 0,
+                "S4": 0,
+                "S5": 3,
+                "S6": -1,
+                "S7": 9
+              },
+              "mean": 2.2
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 0,
+                "S4": 0,
+                "S5": 2,
+                "S7": 9
+              },
+              "mean": 2.75
+            }
+          }
+        },
+        {
+          "factors": [
+            "torso",
+            "direction"
+          ],
+          "context": {
+            "persistence": 1
+          },
+          "arm_weights": {
+            "001": 1,
+            "011": -1,
+            "101": -1,
+            "111": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 3,
+            "excluded_clips": 3,
+            "by_alias": {
+              "S3": 0,
+              "S6": 10,
+              "S7": -11
+            },
+            "mean": -0.3333333333333333
+          },
+          "wrist_detected": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 0,
+              "S5": 0,
+              "S6": 0,
+              "S7": 0
+            },
+            "mean": 0
+          },
+          "selected_frame": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": -27,
+              "S5": -18,
+              "S6": 10,
+              "S7": -2
+            },
+            "mean": -6.166666666666667
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 0,
+                "S4": -21,
+                "S5": -16,
+                "S6": 10,
+                "S7": -2
+              },
+              "mean": -5.8
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 0,
+                "S4": -26,
+                "S5": -18,
+                "S7": -2
+              },
+              "mean": -11.5
+            }
+          }
+        },
+        {
+          "factors": [
+            "torso",
+            "persistence"
+          ],
+          "context": {
+            "direction": 0
+          },
+          "arm_weights": {
+            "000": 1,
+            "001": -1,
+            "100": -1,
+            "101": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": -20,
+              "S3": 0,
+              "S4": 38,
+              "S5": 17,
+              "S6": -13,
+              "S7": 8
+            },
+            "mean": 5
+          },
+          "wrist_detected": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 0,
+              "S5": 0,
+              "S6": 0,
+              "S7": 0
+            },
+            "mean": 0
+          },
+          "selected_frame": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": -20,
+              "S3": 0,
+              "S4": 27,
+              "S5": 14,
+              "S6": -13,
+              "S7": -1
+            },
+            "mean": 1.1666666666666667
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": -7,
+                "S4": 21,
+                "S5": 19,
+                "S6": -13,
+                "S7": 0
+              },
+              "mean": 4
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": -18,
+                "S4": 26,
+                "S5": 20,
+                "S7": -1
+              },
+              "mean": 6.75
+            }
+          }
+        },
+        {
+          "factors": [
+            "torso",
+            "persistence"
+          ],
+          "context": {
+            "direction": 1
+          },
+          "arm_weights": {
+            "010": 1,
+            "011": -1,
+            "110": -1,
+            "111": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 3,
+            "excluded_clips": 3,
+            "by_alias": {
+              "S3": 0,
+              "S6": -2,
+              "S7": -29
+            },
+            "mean": -10.333333333333334
+          },
+          "wrist_detected": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 0,
+              "S5": 1,
+              "S6": 0,
+              "S7": 0
+            },
+            "mean": 0.16666666666666666
+          },
+          "selected_frame": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": -20,
+              "S3": 0,
+              "S4": 0,
+              "S5": 0,
+              "S6": -2,
+              "S7": -12
+            },
+            "mean": -5.666666666666667
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": -7,
+                "S4": 0,
+                "S5": 0,
+                "S6": -2,
+                "S7": -11
+              },
+              "mean": -4
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": -18,
+                "S4": 0,
+                "S5": 0,
+                "S7": -12
+              },
+              "mean": -7.5
+            }
+          }
+        },
+        {
+          "factors": [
+            "direction",
+            "persistence"
+          ],
+          "context": {
+            "torso": 0
+          },
+          "arm_weights": {
+            "000": 1,
+            "001": -1,
+            "010": -1,
+            "011": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 3,
+            "excluded_clips": 3,
+            "by_alias": {
+              "S3": 0,
+              "S6": -10,
+              "S7": 19
+            },
+            "mean": 3
+          },
+          "wrist_detected": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": -1,
+              "S3": 0,
+              "S4": -1,
+              "S5": -1,
+              "S6": 0,
+              "S7": 0
+            },
+            "mean": -0.5
+          },
+          "selected_frame": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": -3,
+              "S5": -4,
+              "S6": -10,
+              "S7": 2
+            },
+            "mean": -2.5
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 0,
+                "S4": 3,
+                "S5": 3,
+                "S6": -10,
+                "S7": 2
+              },
+              "mean": -0.4
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 0,
+                "S4": 2,
+                "S5": 2,
+                "S7": 2
+              },
+              "mean": 1.5
+            }
+          }
+        },
+        {
+          "factors": [
+            "direction",
+            "persistence"
+          ],
+          "context": {
+            "torso": 1
+          },
+          "arm_weights": {
+            "100": 1,
+            "101": -1,
+            "110": -1,
+            "111": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 3,
+            "excluded_clips": 3,
+            "by_alias": {
+              "S3": 0,
+              "S6": 1,
+              "S7": -18
+            },
+            "mean": -5.666666666666667
+          },
+          "wrist_detected": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": -1,
+              "S3": 0,
+              "S4": -1,
+              "S5": 0,
+              "S6": 0,
+              "S7": 0
+            },
+            "mean": -0.3333333333333333
+          },
+          "selected_frame": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": -30,
+              "S5": -18,
+              "S6": 1,
+              "S7": -9
+            },
+            "mean": -9.333333333333334
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 0,
+                "S4": -18,
+                "S5": -16,
+                "S6": 1,
+                "S7": -9
+              },
+              "mean": -8.4
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 0,
+                "S4": -24,
+                "S5": -18,
+                "S7": -9
+              },
+              "mean": -12.75
+            }
+          }
+        },
+        {
+          "factors": [
+            "torso",
+            "direction",
+            "persistence"
+          ],
+          "context": {},
+          "arm_weights": {
+            "000": -1,
+            "001": 1,
+            "010": 1,
+            "011": -1,
+            "100": 1,
+            "101": -1,
+            "110": -1,
+            "111": 1
+          },
+          "first_wrist_frame": {
+            "denominator": 3,
+            "excluded_clips": 3,
+            "by_alias": {
+              "S3": 0,
+              "S6": 11,
+              "S7": -37
+            },
+            "mean": -8.666666666666666
+          },
+          "wrist_detected": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": 0,
+              "S5": 1,
+              "S6": 0,
+              "S7": 0
+            },
+            "mean": 0.16666666666666666
+          },
+          "selected_frame": {
+            "denominator": 6,
+            "excluded_clips": 0,
+            "by_alias": {
+              "S2": 0,
+              "S3": 0,
+              "S4": -27,
+              "S5": -14,
+              "S6": 11,
+              "S7": -11
+            },
+            "mean": -6.833333333333333
+          },
+          "reader_absolute_distance": {
+            "reader_a": {
+              "denominator": 5,
+              "excluded_clips": 1,
+              "by_alias": {
+                "S2": 0,
+                "S4": -21,
+                "S5": -19,
+                "S6": 11,
+                "S7": -11
+              },
+              "mean": -8
+            },
+            "reader_b": {
+              "denominator": 4,
+              "excluded_clips": 2,
+              "by_alias": {
+                "S2": 0,
+                "S4": -26,
+                "S5": -20,
+                "S7": -11
+              },
+              "mean": -14.25
+            }
+          }
+        }
+      ]
+    }
+  },
+  "clips": {
+    "S1": {
+      "clip_id": "0196",
+      "cohort": "pilot_discovery",
+      "readers": {
+        "reader_a": {
+          "status": "observed",
+          "range": [
+            4,
+            5
+          ]
+        },
+        "reader_b": {
+          "status": "observed",
+          "range": [
+            4,
+            4
+          ]
+        }
+      },
+      "arms": {
+        "000": {
+          "frame": 17,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 17,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 12,
+              "absolute": 12
+            },
+            "reader_b": {
+              "signed": 13,
+              "absolute": 13
+            }
+          }
+        },
+        "001": {
+          "frame": 21,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 27,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 16,
+              "absolute": 16
+            },
+            "reader_b": {
+              "signed": 17,
+              "absolute": 17
+            }
+          }
+        },
+        "010": {
+          "frame": 21,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 36,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 16,
+              "absolute": 16
+            },
+            "reader_b": {
+              "signed": 17,
+              "absolute": 17
+            }
+          }
+        },
+        "011": {
+          "frame": 21,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": null,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 16,
+              "absolute": 16
+            },
+            "reader_b": {
+              "signed": 17,
+              "absolute": 17
+            }
+          }
+        },
+        "100": {
+          "frame": 21,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 25,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 16,
+              "absolute": 16
+            },
+            "reader_b": {
+              "signed": 17,
+              "absolute": 17
+            }
+          }
+        },
+        "101": {
+          "frame": 21,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 34,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 16,
+              "absolute": 16
+            },
+            "reader_b": {
+              "signed": 17,
+              "absolute": 17
+            }
+          }
+        },
+        "110": {
+          "frame": 21,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 25,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 16,
+              "absolute": 16
+            },
+            "reader_b": {
+              "signed": 17,
+              "absolute": 17
+            }
+          }
+        },
+        "111": {
+          "frame": 21,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 36,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 16,
+              "absolute": 16
+            },
+            "reader_b": {
+              "signed": 17,
+              "absolute": 17
+            }
+          }
+        }
+      },
+      "prior_reproduction": {
+        "000": {
+          "expected_frame": 17,
+          "expected_sources": [
+            "wrist"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        },
+        "111": {
+          "expected_frame": 21,
+          "expected_sources": [
+            "hip"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        }
+      }
+    },
+    "S2": {
+      "clip_id": "0206",
+      "cohort": "holdout",
+      "readers": {
+        "reader_a": {
+          "status": "observed",
+          "range": [
+            8,
+            11
+          ]
+        },
+        "reader_b": {
+          "status": "observed",
+          "range": [
+            3,
+            5
+          ]
+        }
+      },
+      "arms": {
+        "000": {
+          "frame": 3,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 3,
+          "reader_distances": {
+            "reader_a": {
+              "signed": -5,
+              "absolute": 5
+            },
+            "reader_b": {
+              "signed": 0,
+              "absolute": 0
+            }
+          }
+        },
+        "001": {
+          "frame": 35,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 57,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 24,
+              "absolute": 24
+            },
+            "reader_b": {
+              "signed": 30,
+              "absolute": 30
+            }
+          }
+        },
+        "010": {
+          "frame": 3,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 3,
+          "reader_distances": {
+            "reader_a": {
+              "signed": -5,
+              "absolute": 5
+            },
+            "reader_b": {
+              "signed": 0,
+              "absolute": 0
+            }
+          }
+        },
+        "011": {
+          "frame": 35,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": null,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 24,
+              "absolute": 24
+            },
+            "reader_b": {
+              "signed": 30,
+              "absolute": 30
+            }
+          }
+        },
+        "100": {
+          "frame": 23,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 23,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 12,
+              "absolute": 12
+            },
+            "reader_b": {
+              "signed": 18,
+              "absolute": 18
+            }
+          }
+        },
+        "101": {
+          "frame": 35,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 57,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 24,
+              "absolute": 24
+            },
+            "reader_b": {
+              "signed": 30,
+              "absolute": 30
+            }
+          }
+        },
+        "110": {
+          "frame": 23,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 23,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 12,
+              "absolute": 12
+            },
+            "reader_b": {
+              "signed": 18,
+              "absolute": 18
+            }
+          }
+        },
+        "111": {
+          "frame": 35,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": null,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 24,
+              "absolute": 24
+            },
+            "reader_b": {
+              "signed": 30,
+              "absolute": 30
+            }
+          }
+        }
+      },
+      "prior_reproduction": {
+        "000": {
+          "expected_frame": 3,
+          "expected_sources": [
+            "wrist"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        },
+        "111": {
+          "expected_frame": 35,
+          "expected_sources": [
+            "hip"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        }
+      }
+    },
+    "S3": {
+      "clip_id": "0191",
+      "cohort": "holdout",
+      "readers": {
+        "reader_a": {
+          "status": "unclear",
+          "range": null
+        },
+        "reader_b": {
+          "status": "unclear",
+          "range": null
+        }
+      },
+      "arms": {
+        "000": {
+          "frame": 3,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 3,
+          "reader_distances": {
+            "reader_a": {
+              "signed": null,
+              "absolute": null
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "001": {
+          "frame": 2,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 2,
+          "reader_distances": {
+            "reader_a": {
+              "signed": null,
+              "absolute": null
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "010": {
+          "frame": 3,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 3,
+          "reader_distances": {
+            "reader_a": {
+              "signed": null,
+              "absolute": null
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "011": {
+          "frame": 2,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 2,
+          "reader_distances": {
+            "reader_a": {
+              "signed": null,
+              "absolute": null
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "100": {
+          "frame": 3,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 3,
+          "reader_distances": {
+            "reader_a": {
+              "signed": null,
+              "absolute": null
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "101": {
+          "frame": 2,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 2,
+          "reader_distances": {
+            "reader_a": {
+              "signed": null,
+              "absolute": null
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "110": {
+          "frame": 3,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 3,
+          "reader_distances": {
+            "reader_a": {
+              "signed": null,
+              "absolute": null
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "111": {
+          "frame": 2,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 2,
+          "reader_distances": {
+            "reader_a": {
+              "signed": null,
+              "absolute": null
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        }
+      },
+      "prior_reproduction": {
+        "000": {
+          "expected_frame": 3,
+          "expected_sources": [
+            "wrist"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        },
+        "111": {
+          "expected_frame": 2,
+          "expected_sources": [
+            "wrist"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        }
+      }
+    },
+    "S4": {
+      "clip_id": "0221",
+      "cohort": "holdout",
+      "readers": {
+        "reader_a": {
+          "status": "observed",
+          "range": [
+            6,
+            8
+          ]
+        },
+        "reader_b": {
+          "status": "observed",
+          "range": [
+            3,
+            5
+          ]
+        }
+      },
+      "arms": {
+        "000": {
+          "frame": 1,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 1,
+          "reader_distances": {
+            "reader_a": {
+              "signed": -5,
+              "absolute": 5
+            },
+            "reader_b": {
+              "signed": -2,
+              "absolute": 2
+            }
+          }
+        },
+        "001": {
+          "frame": 4,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 4,
+          "reader_distances": {
+            "reader_a": {
+              "signed": -2,
+              "absolute": 2
+            },
+            "reader_b": {
+              "signed": 0,
+              "absolute": 0
+            }
+          }
+        },
+        "010": {
+          "frame": 31,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 37,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 23,
+              "absolute": 23
+            },
+            "reader_b": {
+              "signed": 26,
+              "absolute": 26
+            }
+          }
+        },
+        "011": {
+          "frame": 31,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": null,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 23,
+              "absolute": 23
+            },
+            "reader_b": {
+              "signed": 26,
+              "absolute": 26
+            }
+          }
+        },
+        "100": {
+          "frame": 1,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 1,
+          "reader_distances": {
+            "reader_a": {
+              "signed": -5,
+              "absolute": 5
+            },
+            "reader_b": {
+              "signed": -2,
+              "absolute": 2
+            }
+          }
+        },
+        "101": {
+          "frame": 31,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 42,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 23,
+              "absolute": 23
+            },
+            "reader_b": {
+              "signed": 26,
+              "absolute": 26
+            }
+          }
+        },
+        "110": {
+          "frame": 31,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 37,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 23,
+              "absolute": 23
+            },
+            "reader_b": {
+              "signed": 26,
+              "absolute": 26
+            }
+          }
+        },
+        "111": {
+          "frame": 31,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": null,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 23,
+              "absolute": 23
+            },
+            "reader_b": {
+              "signed": 26,
+              "absolute": 26
+            }
+          }
+        }
+      },
+      "prior_reproduction": {
+        "000": {
+          "expected_frame": 1,
+          "expected_sources": [
+            "wrist"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        },
+        "111": {
+          "expected_frame": 31,
+          "expected_sources": [
+            "hip"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        }
+      }
+    },
+    "S5": {
+      "clip_id": "0201",
+      "cohort": "holdout",
+      "readers": {
+        "reader_a": {
+          "status": "observed",
+          "range": [
+            5,
+            8
+          ]
+        },
+        "reader_b": {
+          "status": "observed",
+          "range": [
+            4,
+            6
+          ]
+        }
+      },
+      "arms": {
+        "000": {
+          "frame": 2,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 2,
+          "reader_distances": {
+            "reader_a": {
+              "signed": -3,
+              "absolute": 3
+            },
+            "reader_b": {
+              "signed": -2,
+              "absolute": 2
+            }
+          }
+        },
+        "001": {
+          "frame": 6,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 6,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 0,
+              "absolute": 0
+            },
+            "reader_b": {
+              "signed": 0,
+              "absolute": 0
+            }
+          }
+        },
+        "010": {
+          "frame": 24,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 26,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 16,
+              "absolute": 16
+            },
+            "reader_b": {
+              "signed": 18,
+              "absolute": 18
+            }
+          }
+        },
+        "011": {
+          "frame": 24,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": null,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 16,
+              "absolute": 16
+            },
+            "reader_b": {
+              "signed": 18,
+              "absolute": 18
+            }
+          }
+        },
+        "100": {
+          "frame": 6,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 6,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 0,
+              "absolute": 0
+            },
+            "reader_b": {
+              "signed": 0,
+              "absolute": 0
+            }
+          }
+        },
+        "101": {
+          "frame": 24,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 27,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 16,
+              "absolute": 16
+            },
+            "reader_b": {
+              "signed": 18,
+              "absolute": 18
+            }
+          }
+        },
+        "110": {
+          "frame": 24,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": null,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 16,
+              "absolute": 16
+            },
+            "reader_b": {
+              "signed": 18,
+              "absolute": 18
+            }
+          }
+        },
+        "111": {
+          "frame": 24,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": null,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 16,
+              "absolute": 16
+            },
+            "reader_b": {
+              "signed": 18,
+              "absolute": 18
+            }
+          }
+        }
+      },
+      "prior_reproduction": {
+        "000": {
+          "expected_frame": 2,
+          "expected_sources": [
+            "wrist"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        },
+        "111": {
+          "expected_frame": 24,
+          "expected_sources": [
+            "hip"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        }
+      }
+    },
+    "S6": {
+      "clip_id": "0226",
+      "cohort": "holdout",
+      "readers": {
+        "reader_a": {
+          "status": "observed",
+          "range": [
+            3,
+            5
+          ]
+        },
+        "reader_b": {
+          "status": "unclear",
+          "range": null
+        }
+      },
+      "arms": {
+        "000": {
+          "frame": 5,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 5,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 0,
+              "absolute": 0
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "001": {
+          "frame": 17,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 17,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 12,
+              "absolute": 12
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "010": {
+          "frame": 15,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 15,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 10,
+              "absolute": 10
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "011": {
+          "frame": 17,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 17,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 12,
+              "absolute": 12
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "100": {
+          "frame": 8,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 8,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 3,
+              "absolute": 3
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "101": {
+          "frame": 7,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 7,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 2,
+              "absolute": 2
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "110": {
+          "frame": 17,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 17,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 12,
+              "absolute": 12
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        },
+        "111": {
+          "frame": 17,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 17,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 12,
+              "absolute": 12
+            },
+            "reader_b": {
+              "signed": null,
+              "absolute": null
+            }
+          }
+        }
+      },
+      "prior_reproduction": {
+        "000": {
+          "expected_frame": 5,
+          "expected_sources": [
+            "wrist"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        },
+        "111": {
+          "expected_frame": 17,
+          "expected_sources": [
+            "wrist"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        }
+      }
+    },
+    "S7": {
+      "clip_id": "0190",
+      "cohort": "holdout",
+      "readers": {
+        "reader_a": {
+          "status": "observed",
+          "range": [
+            9,
+            10
+          ]
+        },
+        "reader_b": {
+          "status": "observed",
+          "range": [
+            5,
+            6
+          ]
+        }
+      },
+      "arms": {
+        "000": {
+          "frame": 9,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 9,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 0,
+              "absolute": 0
+            },
+            "reader_b": {
+              "signed": 3,
+              "absolute": 3
+            }
+          }
+        },
+        "001": {
+          "frame": 19,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 19,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 9,
+              "absolute": 9
+            },
+            "reader_b": {
+              "signed": 13,
+              "absolute": 13
+            }
+          }
+        },
+        "010": {
+          "frame": 9,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 9,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 0,
+              "absolute": 0
+            },
+            "reader_b": {
+              "signed": 3,
+              "absolute": 3
+            }
+          }
+        },
+        "011": {
+          "frame": 21,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 38,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 11,
+              "absolute": 11
+            },
+            "reader_b": {
+              "signed": 15,
+              "absolute": 15
+            }
+          }
+        },
+        "100": {
+          "frame": 12,
+          "source": "wrist",
+          "selected_sources": [
+            "wrist"
+          ],
+          "wrist_frame": 12,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 2,
+              "absolute": 2
+            },
+            "reader_b": {
+              "signed": 6,
+              "absolute": 6
+            }
+          }
+        },
+        "101": {
+          "frame": 21,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 30,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 11,
+              "absolute": 11
+            },
+            "reader_b": {
+              "signed": 15,
+              "absolute": 15
+            }
+          }
+        },
+        "110": {
+          "frame": 21,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 38,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 11,
+              "absolute": 11
+            },
+            "reader_b": {
+              "signed": 15,
+              "absolute": 15
+            }
+          }
+        },
+        "111": {
+          "frame": 21,
+          "source": "hip",
+          "selected_sources": [
+            "hip"
+          ],
+          "wrist_frame": 38,
+          "reader_distances": {
+            "reader_a": {
+              "signed": 11,
+              "absolute": 11
+            },
+            "reader_b": {
+              "signed": 15,
+              "absolute": 15
+            }
+          }
+        }
+      },
+      "prior_reproduction": {
+        "000": {
+          "expected_frame": 9,
+          "expected_sources": [
+            "wrist"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        },
+        "111": {
+          "expected_frame": 21,
+          "expected_sources": [
+            "hip"
+          ],
+          "frame_matches": true,
+          "sources_match": true
+        }
+      }
+    }
+  }
+}

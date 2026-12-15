@@ -1,0 +1,1719 @@
+{
+  "title": "Penn Action 실제 영상 preload stride 파일럿",
+  "input": {
+    "clips": 10,
+    "frames": 474,
+    "matches_existing_video_and_pose_sha256": 10,
+    "pose_cache": "기존 RTMPose balanced CPU 추론 포즈 캐시 재사용. 프레임과 좌표 원래 순서, 보간 표식 보존.",
+    "recorded_fps": null,
+    "classifier_fps_assumption": 30.0,
+    "fps_basis": "원 촬영 속도 미확인. 원본 파일럿과 같은 AVI 재생용 30 FPS만 compare의 fps 인자로 사용.",
+    "candidate_search_limits": {
+      "seconds_each_side_of_load": 0.2,
+      "max_frames_each_side_of_load": 12,
+      "effective_frames_each_side_of_load": 6
+    },
+    "coordinates": "원본 0-based, 범위 양끝 포함. 발목 상승 신호는 영상 높이 비율/프레임."
+  },
+  "execution": {
+    "source": "scripts/preload_stride_experiment.py",
+    "entrypoint": "compare(poses, fps, batting_direction)",
+    "source_hashes": {
+      "experiment_sha256": "15bf18147db2cc5ddaf2e8f0d361ce2992927bc9312e74458d76650b8b3a0c6c",
+      "classifier_sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+      "evaluator_sha256": "3c5131dcaf2d3ffc78dd9d27b3b6f5862424e9776bdf37596f79fa0b935c98f0"
+    },
+    "baseline_definition": "현 작업 트리의 분류기와 수정된 착지 검출기. 두 실험군이 동일한 착지 검출을 사용.",
+    "direct_run": "스크립트 원형 그대로 호출. 분류기 기본 width/height=1/1.",
+    "aspect_matched_control": "오프라인 진단 프로세스에서 분류기 생성 인자만 실제 영상 폭·높이로 고정한 대조 실행. 포즈, FPS, 타석 방향, 검출과 후보 로직 동일.",
+    "prior_prediction_verification": "해시 고정 포즈에서 d1fbbfe 검출과 현재 수정 검출을 별도로 실행해 기존 JSONL의 두 구간/프레임을 재현. 실험 baseline의 착지 버전은 기존 revised와 같으므로 아래 일치 집계의 기준도 revised."
+  },
+  "summary": {
+    "direct": {
+      "baseline_windows": 2,
+      "candidate_windows": 2,
+      "baseline_frames": 1,
+      "candidate_frames": 1,
+      "changed_windows": 0,
+      "changed_frames": 0
+    },
+    "aspect_matched": {
+      "baseline_windows": 3,
+      "candidate_windows": 3,
+      "baseline_frames": 2,
+      "candidate_frames": 2,
+      "changed_windows": 0,
+      "changed_frames": 0
+    },
+    "prior_baseline_reproduced_by_saved_version": 10,
+    "prior_revised_reproduced_by_saved_version": 10,
+    "direct_matches_prior_revised_window_and_frame": 8,
+    "aspect_matched_matches_prior_revised_window_and_frame": 10
+  },
+  "results": [
+    {
+      "clip_id": "0170",
+      "swing_id": "01",
+      "frame_count": 49,
+      "fps": null,
+      "batting_direction": "left",
+      "media_sha256": "45131305edcb08eb1230bbb312012773eb4b104839b0d38ced8921a5c3a2cc6c",
+      "pose_sha256": "fb633a7ff0f67db77a1e9cb32e5ba365c144590803f3401d37c7231f6633d7bb",
+      "frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "baseline_window": null,
+      "candidate_window": null,
+      "baseline_frame": null,
+      "candidate_frame": null,
+      "prior_predictions": {
+        "baseline": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        },
+        "revised": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        }
+      },
+      "cached_baseline_observations": {
+        "load_frame": 4,
+        "valid_ankle_lift_pairs_in_baseline_search": 45,
+        "total_ankle_pairs_in_baseline_search": 45,
+        "peak_ankle_lift_in_baseline_search": [
+          37,
+          0.011883203478323057
+        ],
+        "threshold_exceedances_before_load": []
+      },
+      "decision_evidence": {
+        "classifier_x_scale": 1.0,
+        "load_frame": 6,
+        "direct_consecutive_load_confirmed": true,
+        "front_ankle": "right_ankle",
+        "baseline_search_first_end_frame": 6,
+        "baseline_search_valid_pairs": 43,
+        "baseline_search_total_pairs": 43,
+        "baseline_search_peak_lift": {
+          "end_frame": 37,
+          "normalized_y_per_frame": 0.011883203478323057
+        },
+        "all_lift_threshold_exceedances": [],
+        "baseline_stride_onset": null,
+        "baseline_rotation_onset": null,
+        "baseline_rotation_qualifying_stable_pair_count": null,
+        "baseline_rotation_return_source_line": 855,
+        "preload_search": {
+          "lookback_frames": 6,
+          "load_centered_bounds": [
+            0,
+            12
+          ],
+          "continuous_observed_front_ankle_bounds": [
+            0,
+            12
+          ],
+          "direct_front_ankle_frames_in_bounds": 13,
+          "eligible_lift_end_frame_bounds": [
+            1,
+            5
+          ],
+          "direct_preload_lift_threshold_exceedances": [],
+          "window_before_landing_filter": null,
+          "landing_frame_before_filter": null
+        },
+        "candidate_decision": "no_qualifying_lift_inside_preload_search"
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null,
+        "decision_evidence": {
+          "classifier_x_scale": 1.7777777777777777,
+          "load_frame": 4,
+          "direct_consecutive_load_confirmed": true,
+          "front_ankle": "right_ankle",
+          "baseline_search_first_end_frame": 4,
+          "baseline_search_valid_pairs": 45,
+          "baseline_search_total_pairs": 45,
+          "baseline_search_peak_lift": {
+            "end_frame": 37,
+            "normalized_y_per_frame": 0.011883203478323057
+          },
+          "all_lift_threshold_exceedances": [],
+          "baseline_stride_onset": null,
+          "baseline_rotation_onset": null,
+          "baseline_rotation_qualifying_stable_pair_count": null,
+          "baseline_rotation_return_source_line": 855,
+          "preload_search": {
+            "lookback_frames": 6,
+            "load_centered_bounds": [
+              -2,
+              10
+            ],
+            "continuous_observed_front_ankle_bounds": [
+              0,
+              10
+            ],
+            "direct_front_ankle_frames_in_bounds": 11,
+            "eligible_lift_end_frame_bounds": [
+              1,
+              3
+            ],
+            "direct_preload_lift_threshold_exceedances": [],
+            "window_before_landing_filter": null,
+            "landing_frame_before_filter": null
+          },
+          "candidate_decision": "no_qualifying_lift_inside_preload_search"
+        }
+      },
+      "reproduction": {
+        "direct_matches_prior_revised_window": true,
+        "direct_matches_prior_revised_frame": true,
+        "direct_matches_prior_revised_window_and_frame": true,
+        "aspect_matched_matches_prior_revised_window_and_frame": true
+      },
+      "reader_comparisons": {
+        "sol-a": {
+          "status": "observed",
+          "frame": 32,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        },
+        "sol-b": {
+          "status": "observed",
+          "frame": 32,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        }
+      },
+      "readers_agree_on_status_and_frame": true
+    },
+    {
+      "clip_id": "0196",
+      "swing_id": "01",
+      "frame_count": 41,
+      "fps": null,
+      "batting_direction": "right",
+      "media_sha256": "54d39a674c113276dd431b4e2c7bfcc097cd2a6e9196e25c1d067997688b96f8",
+      "pose_sha256": "adaa503a13f4e621b9af61690a6e18d07f055e2a417656fda6654f4078116c98",
+      "frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "baseline_window": null,
+      "candidate_window": null,
+      "baseline_frame": null,
+      "candidate_frame": null,
+      "prior_predictions": {
+        "baseline": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        },
+        "revised": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        }
+      },
+      "cached_baseline_observations": {
+        "load_frame": 17,
+        "valid_ankle_lift_pairs_in_baseline_search": 24,
+        "total_ankle_pairs_in_baseline_search": 24,
+        "peak_ankle_lift_in_baseline_search": [
+          40,
+          0.011171853689499911
+        ],
+        "threshold_exceedances_before_load": [
+          {
+            "frame": 8,
+            "lift": 0.025748415443080486
+          },
+          {
+            "frame": 9,
+            "lift": 0.01841658969858173
+          },
+          {
+            "frame": 10,
+            "lift": 0.022902171686291717
+          }
+        ]
+      },
+      "decision_evidence": {
+        "classifier_x_scale": 1.0,
+        "load_frame": 28,
+        "direct_consecutive_load_confirmed": true,
+        "front_ankle": "left_ankle",
+        "baseline_search_first_end_frame": 28,
+        "baseline_search_valid_pairs": 13,
+        "baseline_search_total_pairs": 13,
+        "baseline_search_peak_lift": {
+          "end_frame": 40,
+          "normalized_y_per_frame": 0.011171853689499911
+        },
+        "all_lift_threshold_exceedances": [
+          {
+            "end_frame": 8,
+            "normalized_y_per_frame": 0.025748415443080486
+          },
+          {
+            "end_frame": 9,
+            "normalized_y_per_frame": 0.01841658969858173
+          },
+          {
+            "end_frame": 10,
+            "normalized_y_per_frame": 0.022902171686291717
+          }
+        ],
+        "baseline_stride_onset": null,
+        "baseline_rotation_onset": null,
+        "baseline_rotation_qualifying_stable_pair_count": null,
+        "baseline_rotation_return_source_line": 855,
+        "preload_search": {
+          "lookback_frames": 6,
+          "load_centered_bounds": [
+            22,
+            34
+          ],
+          "continuous_observed_front_ankle_bounds": [
+            22,
+            34
+          ],
+          "direct_front_ankle_frames_in_bounds": 13,
+          "eligible_lift_end_frame_bounds": [
+            23,
+            27
+          ],
+          "direct_preload_lift_threshold_exceedances": [],
+          "window_before_landing_filter": null,
+          "landing_frame_before_filter": null
+        },
+        "candidate_decision": "no_qualifying_lift_inside_preload_search"
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null,
+        "decision_evidence": {
+          "classifier_x_scale": 1.7777777777777777,
+          "load_frame": 17,
+          "direct_consecutive_load_confirmed": true,
+          "front_ankle": "left_ankle",
+          "baseline_search_first_end_frame": 17,
+          "baseline_search_valid_pairs": 24,
+          "baseline_search_total_pairs": 24,
+          "baseline_search_peak_lift": {
+            "end_frame": 40,
+            "normalized_y_per_frame": 0.011171853689499911
+          },
+          "all_lift_threshold_exceedances": [
+            {
+              "end_frame": 8,
+              "normalized_y_per_frame": 0.025748415443080486
+            },
+            {
+              "end_frame": 9,
+              "normalized_y_per_frame": 0.01841658969858173
+            },
+            {
+              "end_frame": 10,
+              "normalized_y_per_frame": 0.022902171686291717
+            }
+          ],
+          "baseline_stride_onset": null,
+          "baseline_rotation_onset": null,
+          "baseline_rotation_qualifying_stable_pair_count": null,
+          "baseline_rotation_return_source_line": 855,
+          "preload_search": {
+            "lookback_frames": 6,
+            "load_centered_bounds": [
+              11,
+              23
+            ],
+            "continuous_observed_front_ankle_bounds": [
+              11,
+              23
+            ],
+            "direct_front_ankle_frames_in_bounds": 13,
+            "eligible_lift_end_frame_bounds": [
+              12,
+              16
+            ],
+            "direct_preload_lift_threshold_exceedances": [],
+            "window_before_landing_filter": null,
+            "landing_frame_before_filter": null
+          },
+          "candidate_decision": "no_qualifying_lift_inside_preload_search"
+        }
+      },
+      "reproduction": {
+        "direct_matches_prior_revised_window": true,
+        "direct_matches_prior_revised_frame": true,
+        "direct_matches_prior_revised_window_and_frame": true,
+        "aspect_matched_matches_prior_revised_window_and_frame": true
+      },
+      "reader_comparisons": {
+        "sol-a": {
+          "status": "observed",
+          "frame": 16,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        },
+        "sol-b": {
+          "status": "observed",
+          "frame": 16,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        }
+      },
+      "readers_agree_on_status_and_frame": true
+    },
+    {
+      "clip_id": "0209",
+      "swing_id": "01",
+      "frame_count": 46,
+      "fps": null,
+      "batting_direction": "right",
+      "media_sha256": "3f606845c0654f28042c8b35b544a5159b41bb271ea995fa7eebcaae2e964e05",
+      "pose_sha256": "f4657fd09803e927b6571a4cb005ce22a09dbb7440f8522fef1f9bb266a513f2",
+      "frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "baseline_window": null,
+      "candidate_window": null,
+      "baseline_frame": null,
+      "candidate_frame": null,
+      "prior_predictions": {
+        "baseline": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        },
+        "revised": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        }
+      },
+      "cached_baseline_observations": {
+        "load_frame": 15,
+        "valid_ankle_lift_pairs_in_baseline_search": 31,
+        "total_ankle_pairs_in_baseline_search": 31,
+        "peak_ankle_lift_in_baseline_search": [
+          27,
+          0.004516141364971804
+        ],
+        "threshold_exceedances_before_load": []
+      },
+      "decision_evidence": {
+        "classifier_x_scale": 1.0,
+        "load_frame": 26,
+        "direct_consecutive_load_confirmed": true,
+        "front_ankle": "left_ankle",
+        "baseline_search_first_end_frame": 26,
+        "baseline_search_valid_pairs": 20,
+        "baseline_search_total_pairs": 20,
+        "baseline_search_peak_lift": {
+          "end_frame": 27,
+          "normalized_y_per_frame": 0.004516141364971804
+        },
+        "all_lift_threshold_exceedances": [],
+        "baseline_stride_onset": null,
+        "baseline_rotation_onset": null,
+        "baseline_rotation_qualifying_stable_pair_count": null,
+        "baseline_rotation_return_source_line": 855,
+        "preload_search": {
+          "lookback_frames": 6,
+          "load_centered_bounds": [
+            20,
+            32
+          ],
+          "continuous_observed_front_ankle_bounds": [
+            20,
+            32
+          ],
+          "direct_front_ankle_frames_in_bounds": 13,
+          "eligible_lift_end_frame_bounds": [
+            21,
+            25
+          ],
+          "direct_preload_lift_threshold_exceedances": [],
+          "window_before_landing_filter": null,
+          "landing_frame_before_filter": null
+        },
+        "candidate_decision": "no_qualifying_lift_inside_preload_search"
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null,
+        "decision_evidence": {
+          "classifier_x_scale": 1.7777777777777777,
+          "load_frame": 15,
+          "direct_consecutive_load_confirmed": true,
+          "front_ankle": "left_ankle",
+          "baseline_search_first_end_frame": 15,
+          "baseline_search_valid_pairs": 31,
+          "baseline_search_total_pairs": 31,
+          "baseline_search_peak_lift": {
+            "end_frame": 27,
+            "normalized_y_per_frame": 0.004516141364971804
+          },
+          "all_lift_threshold_exceedances": [],
+          "baseline_stride_onset": null,
+          "baseline_rotation_onset": null,
+          "baseline_rotation_qualifying_stable_pair_count": null,
+          "baseline_rotation_return_source_line": 855,
+          "preload_search": {
+            "lookback_frames": 6,
+            "load_centered_bounds": [
+              9,
+              21
+            ],
+            "continuous_observed_front_ankle_bounds": [
+              9,
+              21
+            ],
+            "direct_front_ankle_frames_in_bounds": 13,
+            "eligible_lift_end_frame_bounds": [
+              10,
+              14
+            ],
+            "direct_preload_lift_threshold_exceedances": [],
+            "window_before_landing_filter": null,
+            "landing_frame_before_filter": null
+          },
+          "candidate_decision": "no_qualifying_lift_inside_preload_search"
+        }
+      },
+      "reproduction": {
+        "direct_matches_prior_revised_window": true,
+        "direct_matches_prior_revised_frame": true,
+        "direct_matches_prior_revised_window_and_frame": true,
+        "aspect_matched_matches_prior_revised_window_and_frame": true
+      },
+      "reader_comparisons": {
+        "sol-a": {
+          "status": "unclear",
+          "frame": null,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        },
+        "sol-b": {
+          "status": "unclear",
+          "frame": null,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        }
+      },
+      "readers_agree_on_status_and_frame": true
+    },
+    {
+      "clip_id": "0228",
+      "swing_id": "01",
+      "frame_count": 37,
+      "fps": null,
+      "batting_direction": "left",
+      "media_sha256": "d8d9bbe0fdaa2130904fe35ed19ec0e85c6754ef50e2fa424f24907af9446542",
+      "pose_sha256": "b86fd101bf70194e1594c21d234fd188c233d39b4e522b5849a504f6107eb1db",
+      "frame_size": {
+        "width": 480,
+        "height": 320
+      },
+      "baseline_window": null,
+      "candidate_window": null,
+      "baseline_frame": null,
+      "candidate_frame": null,
+      "prior_predictions": {
+        "baseline": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        },
+        "revised": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        }
+      },
+      "cached_baseline_observations": {
+        "load_frame": 17,
+        "valid_ankle_lift_pairs_in_baseline_search": 20,
+        "total_ankle_pairs_in_baseline_search": 20,
+        "peak_ankle_lift_in_baseline_search": [
+          20,
+          0.0062380589079111814
+        ],
+        "threshold_exceedances_before_load": []
+      },
+      "decision_evidence": {
+        "classifier_x_scale": 1.0,
+        "load_frame": 18,
+        "direct_consecutive_load_confirmed": true,
+        "front_ankle": "right_ankle",
+        "baseline_search_first_end_frame": 18,
+        "baseline_search_valid_pairs": 19,
+        "baseline_search_total_pairs": 19,
+        "baseline_search_peak_lift": {
+          "end_frame": 20,
+          "normalized_y_per_frame": 0.0062380589079111814
+        },
+        "all_lift_threshold_exceedances": [],
+        "baseline_stride_onset": null,
+        "baseline_rotation_onset": null,
+        "baseline_rotation_qualifying_stable_pair_count": null,
+        "baseline_rotation_return_source_line": 855,
+        "preload_search": {
+          "lookback_frames": 6,
+          "load_centered_bounds": [
+            12,
+            24
+          ],
+          "continuous_observed_front_ankle_bounds": [
+            12,
+            24
+          ],
+          "direct_front_ankle_frames_in_bounds": 13,
+          "eligible_lift_end_frame_bounds": [
+            13,
+            17
+          ],
+          "direct_preload_lift_threshold_exceedances": [],
+          "window_before_landing_filter": null,
+          "landing_frame_before_filter": null
+        },
+        "candidate_decision": "no_qualifying_lift_inside_preload_search"
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null,
+        "decision_evidence": {
+          "classifier_x_scale": 1.5,
+          "load_frame": 17,
+          "direct_consecutive_load_confirmed": true,
+          "front_ankle": "right_ankle",
+          "baseline_search_first_end_frame": 17,
+          "baseline_search_valid_pairs": 20,
+          "baseline_search_total_pairs": 20,
+          "baseline_search_peak_lift": {
+            "end_frame": 20,
+            "normalized_y_per_frame": 0.0062380589079111814
+          },
+          "all_lift_threshold_exceedances": [],
+          "baseline_stride_onset": null,
+          "baseline_rotation_onset": null,
+          "baseline_rotation_qualifying_stable_pair_count": null,
+          "baseline_rotation_return_source_line": 855,
+          "preload_search": {
+            "lookback_frames": 6,
+            "load_centered_bounds": [
+              11,
+              23
+            ],
+            "continuous_observed_front_ankle_bounds": [
+              11,
+              23
+            ],
+            "direct_front_ankle_frames_in_bounds": 13,
+            "eligible_lift_end_frame_bounds": [
+              12,
+              16
+            ],
+            "direct_preload_lift_threshold_exceedances": [],
+            "window_before_landing_filter": null,
+            "landing_frame_before_filter": null
+          },
+          "candidate_decision": "no_qualifying_lift_inside_preload_search"
+        }
+      },
+      "reproduction": {
+        "direct_matches_prior_revised_window": true,
+        "direct_matches_prior_revised_frame": true,
+        "direct_matches_prior_revised_window_and_frame": true,
+        "aspect_matched_matches_prior_revised_window_and_frame": true
+      },
+      "reader_comparisons": {
+        "sol-a": {
+          "status": "unclear",
+          "frame": null,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        },
+        "sol-b": {
+          "status": "unclear",
+          "frame": null,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        }
+      },
+      "readers_agree_on_status_and_frame": true
+    },
+    {
+      "clip_id": "0239",
+      "swing_id": "01",
+      "frame_count": 60,
+      "fps": null,
+      "batting_direction": "right",
+      "media_sha256": "4cf5138613491dbbf1209ad96a2bb385e9e8b1edb6e6e568cdacf080c2f77bb1",
+      "pose_sha256": "156369faa49a441225959454bf5c1e70b7adfefd82d7faefa0541b45c932de86",
+      "frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "baseline_window": null,
+      "candidate_window": null,
+      "baseline_frame": null,
+      "candidate_frame": null,
+      "prior_predictions": {
+        "baseline": {
+          "stride_window": [
+            12,
+            37
+          ],
+          "frame": 33,
+          "reason": "legacy_low_vertical_motion_pair"
+        },
+        "revised": {
+          "stride_window": [
+            12,
+            37
+          ],
+          "frame": 29,
+          "reason": "observed_descent_with_two_stable_intervals"
+        }
+      },
+      "cached_baseline_observations": {
+        "load_frame": 5,
+        "valid_ankle_lift_pairs_in_baseline_search": 55,
+        "total_ankle_pairs_in_baseline_search": 55,
+        "peak_ankle_lift_in_baseline_search": [
+          12,
+          0.017021888377213856
+        ],
+        "threshold_exceedances_before_load": []
+      },
+      "decision_evidence": {
+        "classifier_x_scale": 1.0,
+        "load_frame": 34,
+        "direct_consecutive_load_confirmed": true,
+        "front_ankle": "left_ankle",
+        "baseline_search_first_end_frame": 34,
+        "baseline_search_valid_pairs": 26,
+        "baseline_search_total_pairs": 26,
+        "baseline_search_peak_lift": {
+          "end_frame": 34,
+          "normalized_y_per_frame": 0.006396151768664482
+        },
+        "all_lift_threshold_exceedances": [
+          {
+            "end_frame": 12,
+            "normalized_y_per_frame": 0.017021888377213856
+          }
+        ],
+        "baseline_stride_onset": null,
+        "baseline_rotation_onset": null,
+        "baseline_rotation_qualifying_stable_pair_count": null,
+        "baseline_rotation_return_source_line": 855,
+        "preload_search": {
+          "lookback_frames": 6,
+          "load_centered_bounds": [
+            28,
+            40
+          ],
+          "continuous_observed_front_ankle_bounds": [
+            28,
+            40
+          ],
+          "direct_front_ankle_frames_in_bounds": 13,
+          "eligible_lift_end_frame_bounds": [
+            29,
+            33
+          ],
+          "direct_preload_lift_threshold_exceedances": [],
+          "window_before_landing_filter": null,
+          "landing_frame_before_filter": null
+        },
+        "candidate_decision": "no_qualifying_lift_inside_preload_search"
+      },
+      "aspect_matched": {
+        "baseline_window": [
+          12,
+          37
+        ],
+        "candidate_window": [
+          12,
+          37
+        ],
+        "baseline_frame": 29,
+        "candidate_frame": 29,
+        "decision_evidence": {
+          "classifier_x_scale": 1.7777777777777777,
+          "load_frame": 5,
+          "direct_consecutive_load_confirmed": null,
+          "front_ankle": "left_ankle",
+          "baseline_search_first_end_frame": 5,
+          "baseline_search_valid_pairs": 55,
+          "baseline_search_total_pairs": 55,
+          "baseline_search_peak_lift": {
+            "end_frame": 12,
+            "normalized_y_per_frame": 0.017021888377213856
+          },
+          "all_lift_threshold_exceedances": [
+            {
+              "end_frame": 12,
+              "normalized_y_per_frame": 0.017021888377213856
+            }
+          ],
+          "baseline_stride_onset": 12,
+          "baseline_rotation_onset": 37,
+          "baseline_rotation_qualifying_stable_pair_count": 16,
+          "baseline_rotation_return_source_line": 908,
+          "candidate_decision": "keep_baseline_window"
+        }
+      },
+      "reproduction": {
+        "direct_matches_prior_revised_window": false,
+        "direct_matches_prior_revised_frame": false,
+        "direct_matches_prior_revised_window_and_frame": false,
+        "aspect_matched_matches_prior_revised_window_and_frame": true
+      },
+      "reader_comparisons": {
+        "sol-a": {
+          "status": "observed",
+          "frame": 22,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": 7,
+          "aspect_matched_candidate_signed_error_frames": 7
+        },
+        "sol-b": {
+          "status": "observed",
+          "frame": 22,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": 7,
+          "aspect_matched_candidate_signed_error_frames": 7
+        }
+      },
+      "readers_agree_on_status_and_frame": true
+    },
+    {
+      "clip_id": "0260",
+      "swing_id": "01",
+      "frame_count": 59,
+      "fps": null,
+      "batting_direction": "left",
+      "media_sha256": "97df9a711eb126cb7ebd846b94bea8c1e988cf5a342541552f68caad23778f78",
+      "pose_sha256": "69723560db1259601e266257b3888233f11bc5fd1a79fd3ba4f5ba05b86c16c3",
+      "frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "baseline_window": null,
+      "candidate_window": null,
+      "baseline_frame": null,
+      "candidate_frame": null,
+      "prior_predictions": {
+        "baseline": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        },
+        "revised": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        }
+      },
+      "cached_baseline_observations": {
+        "load_frame": 1,
+        "valid_ankle_lift_pairs_in_baseline_search": 58,
+        "total_ankle_pairs_in_baseline_search": 58,
+        "peak_ankle_lift_in_baseline_search": [
+          19,
+          0.006835307791415279
+        ],
+        "threshold_exceedances_before_load": []
+      },
+      "decision_evidence": {
+        "classifier_x_scale": 1.0,
+        "load_frame": 1,
+        "direct_consecutive_load_confirmed": true,
+        "front_ankle": "right_ankle",
+        "baseline_search_first_end_frame": 1,
+        "baseline_search_valid_pairs": 58,
+        "baseline_search_total_pairs": 58,
+        "baseline_search_peak_lift": {
+          "end_frame": 19,
+          "normalized_y_per_frame": 0.006835307791415279
+        },
+        "all_lift_threshold_exceedances": [],
+        "baseline_stride_onset": null,
+        "baseline_rotation_onset": null,
+        "baseline_rotation_qualifying_stable_pair_count": null,
+        "baseline_rotation_return_source_line": 855,
+        "preload_search": {
+          "lookback_frames": 6,
+          "load_centered_bounds": [
+            -5,
+            7
+          ],
+          "continuous_observed_front_ankle_bounds": [
+            0,
+            7
+          ],
+          "direct_front_ankle_frames_in_bounds": 8,
+          "eligible_lift_end_frame_bounds": null,
+          "direct_preload_lift_threshold_exceedances": [],
+          "window_before_landing_filter": null,
+          "landing_frame_before_filter": null
+        },
+        "candidate_decision": "no_qualifying_lift_inside_preload_search"
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null,
+        "decision_evidence": {
+          "classifier_x_scale": 1.3333333333333333,
+          "load_frame": 1,
+          "direct_consecutive_load_confirmed": true,
+          "front_ankle": "right_ankle",
+          "baseline_search_first_end_frame": 1,
+          "baseline_search_valid_pairs": 58,
+          "baseline_search_total_pairs": 58,
+          "baseline_search_peak_lift": {
+            "end_frame": 19,
+            "normalized_y_per_frame": 0.006835307791415279
+          },
+          "all_lift_threshold_exceedances": [],
+          "baseline_stride_onset": null,
+          "baseline_rotation_onset": null,
+          "baseline_rotation_qualifying_stable_pair_count": null,
+          "baseline_rotation_return_source_line": 855,
+          "preload_search": {
+            "lookback_frames": 6,
+            "load_centered_bounds": [
+              -5,
+              7
+            ],
+            "continuous_observed_front_ankle_bounds": [
+              0,
+              7
+            ],
+            "direct_front_ankle_frames_in_bounds": 8,
+            "eligible_lift_end_frame_bounds": null,
+            "direct_preload_lift_threshold_exceedances": [],
+            "window_before_landing_filter": null,
+            "landing_frame_before_filter": null
+          },
+          "candidate_decision": "no_qualifying_lift_inside_preload_search"
+        }
+      },
+      "reproduction": {
+        "direct_matches_prior_revised_window": true,
+        "direct_matches_prior_revised_frame": true,
+        "direct_matches_prior_revised_window_and_frame": true,
+        "aspect_matched_matches_prior_revised_window_and_frame": true
+      },
+      "reader_comparisons": {
+        "sol-a": {
+          "status": "unclear",
+          "frame": null,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        },
+        "sol-b": {
+          "status": "observed",
+          "frame": 24,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        }
+      },
+      "readers_agree_on_status_and_frame": false
+    },
+    {
+      "clip_id": "0279",
+      "swing_id": "01",
+      "frame_count": 31,
+      "fps": null,
+      "batting_direction": "left",
+      "media_sha256": "5e3d391d5bf97a5fe01c7c286d4a3de71b85d65b79d701c6a36bf84ecbfb4745",
+      "pose_sha256": "df2f66711b6e7c869de037fecea90c5eae16a5a3b232aa1b9ae1ecfb438e5254",
+      "frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "baseline_window": null,
+      "candidate_window": null,
+      "baseline_frame": null,
+      "candidate_frame": null,
+      "prior_predictions": {
+        "baseline": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        },
+        "revised": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        }
+      },
+      "cached_baseline_observations": {
+        "load_frame": 4,
+        "valid_ankle_lift_pairs_in_baseline_search": 27,
+        "total_ankle_pairs_in_baseline_search": 27,
+        "peak_ankle_lift_in_baseline_search": [
+          21,
+          0.006906398489243459
+        ],
+        "threshold_exceedances_before_load": []
+      },
+      "decision_evidence": {
+        "classifier_x_scale": 1.0,
+        "load_frame": 6,
+        "direct_consecutive_load_confirmed": true,
+        "front_ankle": "right_ankle",
+        "baseline_search_first_end_frame": 6,
+        "baseline_search_valid_pairs": 25,
+        "baseline_search_total_pairs": 25,
+        "baseline_search_peak_lift": {
+          "end_frame": 21,
+          "normalized_y_per_frame": 0.006906398489243459
+        },
+        "all_lift_threshold_exceedances": [],
+        "baseline_stride_onset": null,
+        "baseline_rotation_onset": null,
+        "baseline_rotation_qualifying_stable_pair_count": null,
+        "baseline_rotation_return_source_line": 855,
+        "preload_search": {
+          "lookback_frames": 6,
+          "load_centered_bounds": [
+            0,
+            12
+          ],
+          "continuous_observed_front_ankle_bounds": [
+            0,
+            12
+          ],
+          "direct_front_ankle_frames_in_bounds": 13,
+          "eligible_lift_end_frame_bounds": [
+            1,
+            5
+          ],
+          "direct_preload_lift_threshold_exceedances": [],
+          "window_before_landing_filter": null,
+          "landing_frame_before_filter": null
+        },
+        "candidate_decision": "no_qualifying_lift_inside_preload_search"
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null,
+        "decision_evidence": {
+          "classifier_x_scale": 1.7777777777777777,
+          "load_frame": 4,
+          "direct_consecutive_load_confirmed": true,
+          "front_ankle": "right_ankle",
+          "baseline_search_first_end_frame": 4,
+          "baseline_search_valid_pairs": 27,
+          "baseline_search_total_pairs": 27,
+          "baseline_search_peak_lift": {
+            "end_frame": 21,
+            "normalized_y_per_frame": 0.006906398489243459
+          },
+          "all_lift_threshold_exceedances": [],
+          "baseline_stride_onset": null,
+          "baseline_rotation_onset": null,
+          "baseline_rotation_qualifying_stable_pair_count": null,
+          "baseline_rotation_return_source_line": 855,
+          "preload_search": {
+            "lookback_frames": 6,
+            "load_centered_bounds": [
+              -2,
+              10
+            ],
+            "continuous_observed_front_ankle_bounds": [
+              0,
+              10
+            ],
+            "direct_front_ankle_frames_in_bounds": 11,
+            "eligible_lift_end_frame_bounds": [
+              1,
+              3
+            ],
+            "direct_preload_lift_threshold_exceedances": [],
+            "window_before_landing_filter": null,
+            "landing_frame_before_filter": null
+          },
+          "candidate_decision": "no_qualifying_lift_inside_preload_search"
+        }
+      },
+      "reproduction": {
+        "direct_matches_prior_revised_window": true,
+        "direct_matches_prior_revised_frame": true,
+        "direct_matches_prior_revised_window_and_frame": true,
+        "aspect_matched_matches_prior_revised_window_and_frame": true
+      },
+      "reader_comparisons": {
+        "sol-a": {
+          "status": "unclear",
+          "frame": null,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        },
+        "sol-b": {
+          "status": "observed",
+          "frame": 16,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        }
+      },
+      "readers_agree_on_status_and_frame": false
+    },
+    {
+      "clip_id": "0293",
+      "swing_id": "01",
+      "frame_count": 46,
+      "fps": null,
+      "batting_direction": "left",
+      "media_sha256": "7f45a03f8a01a5811efd931b6653865673900e45028707b4fc743c116aa59fcd",
+      "pose_sha256": "23d15e0500f36ede797ab45b2f44e66a5898f1711aed091e788eb735d55b5014",
+      "frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "baseline_window": [
+        8,
+        32
+      ],
+      "candidate_window": [
+        8,
+        32
+      ],
+      "baseline_frame": 17,
+      "candidate_frame": 17,
+      "prior_predictions": {
+        "baseline": {
+          "stride_window": [
+            8,
+            31
+          ],
+          "frame": 30,
+          "reason": "legacy_low_vertical_motion_pair"
+        },
+        "revised": {
+          "stride_window": [
+            8,
+            31
+          ],
+          "frame": 17,
+          "reason": "observed_descent_with_two_stable_intervals"
+        }
+      },
+      "cached_baseline_observations": {
+        "load_frame": 1,
+        "valid_ankle_lift_pairs_in_baseline_search": 45,
+        "total_ankle_pairs_in_baseline_search": 45,
+        "peak_ankle_lift_in_baseline_search": [
+          8,
+          0.015855707041919298
+        ],
+        "threshold_exceedances_before_load": []
+      },
+      "decision_evidence": {
+        "classifier_x_scale": 1.0,
+        "load_frame": 1,
+        "direct_consecutive_load_confirmed": null,
+        "front_ankle": "right_ankle",
+        "baseline_search_first_end_frame": 1,
+        "baseline_search_valid_pairs": 45,
+        "baseline_search_total_pairs": 45,
+        "baseline_search_peak_lift": {
+          "end_frame": 8,
+          "normalized_y_per_frame": 0.015855707041919298
+        },
+        "all_lift_threshold_exceedances": [
+          {
+            "end_frame": 8,
+            "normalized_y_per_frame": 0.015855707041919298
+          }
+        ],
+        "baseline_stride_onset": 8,
+        "baseline_rotation_onset": 32,
+        "baseline_rotation_qualifying_stable_pair_count": 10,
+        "baseline_rotation_return_source_line": 908,
+        "candidate_decision": "keep_baseline_window"
+      },
+      "aspect_matched": {
+        "baseline_window": [
+          8,
+          31
+        ],
+        "candidate_window": [
+          8,
+          31
+        ],
+        "baseline_frame": 17,
+        "candidate_frame": 17,
+        "decision_evidence": {
+          "classifier_x_scale": 1.3333333333333333,
+          "load_frame": 1,
+          "direct_consecutive_load_confirmed": null,
+          "front_ankle": "right_ankle",
+          "baseline_search_first_end_frame": 1,
+          "baseline_search_valid_pairs": 45,
+          "baseline_search_total_pairs": 45,
+          "baseline_search_peak_lift": {
+            "end_frame": 8,
+            "normalized_y_per_frame": 0.015855707041919298
+          },
+          "all_lift_threshold_exceedances": [
+            {
+              "end_frame": 8,
+              "normalized_y_per_frame": 0.015855707041919298
+            }
+          ],
+          "baseline_stride_onset": 8,
+          "baseline_rotation_onset": 31,
+          "baseline_rotation_qualifying_stable_pair_count": 6,
+          "baseline_rotation_return_source_line": 908,
+          "candidate_decision": "keep_baseline_window"
+        }
+      },
+      "reproduction": {
+        "direct_matches_prior_revised_window": false,
+        "direct_matches_prior_revised_frame": true,
+        "direct_matches_prior_revised_window_and_frame": false,
+        "aspect_matched_matches_prior_revised_window_and_frame": true
+      },
+      "reader_comparisons": {
+        "sol-a": {
+          "status": "observed",
+          "frame": 17,
+          "baseline_signed_error_frames": 0,
+          "candidate_signed_error_frames": 0,
+          "aspect_matched_baseline_signed_error_frames": 0,
+          "aspect_matched_candidate_signed_error_frames": 0
+        },
+        "sol-b": {
+          "status": "observed",
+          "frame": 17,
+          "baseline_signed_error_frames": 0,
+          "candidate_signed_error_frames": 0,
+          "aspect_matched_baseline_signed_error_frames": 0,
+          "aspect_matched_candidate_signed_error_frames": 0
+        }
+      },
+      "readers_agree_on_status_and_frame": true
+    },
+    {
+      "clip_id": "0301",
+      "swing_id": "01",
+      "frame_count": 53,
+      "fps": null,
+      "batting_direction": "right",
+      "media_sha256": "2f2e0bccd572bbb1176c98f35131551315578e6a45e50d040d7262e3b0f74a88",
+      "pose_sha256": "13a4c54d3746b54e54e223859d2592de99c4752d6729fc79e32529750381c4dd",
+      "frame_size": {
+        "width": 480,
+        "height": 360
+      },
+      "baseline_window": [
+        33,
+        40
+      ],
+      "candidate_window": [
+        33,
+        40
+      ],
+      "baseline_frame": null,
+      "candidate_frame": null,
+      "prior_predictions": {
+        "baseline": {
+          "stride_window": [
+            33,
+            40
+          ],
+          "frame": 39,
+          "reason": "legacy_low_vertical_motion_pair"
+        },
+        "revised": {
+          "stride_window": [
+            33,
+            40
+          ],
+          "frame": null,
+          "reason": "no_observed_descent_with_two_stable_intervals"
+        }
+      },
+      "cached_baseline_observations": {
+        "load_frame": 7,
+        "valid_ankle_lift_pairs_in_baseline_search": 46,
+        "total_ankle_pairs_in_baseline_search": 46,
+        "peak_ankle_lift_in_baseline_search": [
+          33,
+          0.03654125623611937
+        ],
+        "threshold_exceedances_before_load": []
+      },
+      "decision_evidence": {
+        "classifier_x_scale": 1.0,
+        "load_frame": 33,
+        "direct_consecutive_load_confirmed": null,
+        "front_ankle": "left_ankle",
+        "baseline_search_first_end_frame": 33,
+        "baseline_search_valid_pairs": 20,
+        "baseline_search_total_pairs": 20,
+        "baseline_search_peak_lift": {
+          "end_frame": 33,
+          "normalized_y_per_frame": 0.03654125623611937
+        },
+        "all_lift_threshold_exceedances": [
+          {
+            "end_frame": 33,
+            "normalized_y_per_frame": 0.03654125623611937
+          },
+          {
+            "end_frame": 36,
+            "normalized_y_per_frame": 0.02481327445970649
+          }
+        ],
+        "baseline_stride_onset": 33,
+        "baseline_rotation_onset": 40,
+        "baseline_rotation_qualifying_stable_pair_count": 11,
+        "baseline_rotation_return_source_line": 913,
+        "candidate_decision": "keep_baseline_window"
+      },
+      "aspect_matched": {
+        "baseline_window": [
+          33,
+          40
+        ],
+        "candidate_window": [
+          33,
+          40
+        ],
+        "baseline_frame": null,
+        "candidate_frame": null,
+        "decision_evidence": {
+          "classifier_x_scale": 1.3333333333333333,
+          "load_frame": 7,
+          "direct_consecutive_load_confirmed": null,
+          "front_ankle": "left_ankle",
+          "baseline_search_first_end_frame": 7,
+          "baseline_search_valid_pairs": 46,
+          "baseline_search_total_pairs": 46,
+          "baseline_search_peak_lift": {
+            "end_frame": 33,
+            "normalized_y_per_frame": 0.03654125623611937
+          },
+          "all_lift_threshold_exceedances": [
+            {
+              "end_frame": 33,
+              "normalized_y_per_frame": 0.03654125623611937
+            },
+            {
+              "end_frame": 36,
+              "normalized_y_per_frame": 0.02481327445970649
+            }
+          ],
+          "baseline_stride_onset": 33,
+          "baseline_rotation_onset": 40,
+          "baseline_rotation_qualifying_stable_pair_count": 11,
+          "baseline_rotation_return_source_line": 913,
+          "candidate_decision": "keep_baseline_window"
+        }
+      },
+      "reproduction": {
+        "direct_matches_prior_revised_window": true,
+        "direct_matches_prior_revised_frame": true,
+        "direct_matches_prior_revised_window_and_frame": true,
+        "aspect_matched_matches_prior_revised_window_and_frame": true
+      },
+      "reader_comparisons": {
+        "sol-a": {
+          "status": "unclear",
+          "frame": null,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        },
+        "sol-b": {
+          "status": "unclear",
+          "frame": null,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        }
+      },
+      "readers_agree_on_status_and_frame": true
+    },
+    {
+      "clip_id": "0331",
+      "swing_id": "01",
+      "frame_count": 52,
+      "fps": null,
+      "batting_direction": "right",
+      "media_sha256": "523b7ef10625f95349bef572cc16d4245cb519b7eb7d3de454557d26dbbd7d63",
+      "pose_sha256": "b0e887fcb9bccbc03cfb910cb667444b8b96f5f36648f5ff29952ffd726a7f0d",
+      "frame_size": {
+        "width": 480,
+        "height": 270
+      },
+      "baseline_window": null,
+      "candidate_window": null,
+      "baseline_frame": null,
+      "candidate_frame": null,
+      "prior_predictions": {
+        "baseline": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        },
+        "revised": {
+          "stride_window": null,
+          "frame": null,
+          "reason": "no_shared_stride_window"
+        }
+      },
+      "cached_baseline_observations": {
+        "load_frame": 3,
+        "valid_ankle_lift_pairs_in_baseline_search": 49,
+        "total_ankle_pairs_in_baseline_search": 49,
+        "peak_ankle_lift_in_baseline_search": [
+          11,
+          0.005048140400537693
+        ],
+        "threshold_exceedances_before_load": []
+      },
+      "decision_evidence": {
+        "classifier_x_scale": 1.0,
+        "load_frame": 6,
+        "direct_consecutive_load_confirmed": true,
+        "front_ankle": "left_ankle",
+        "baseline_search_first_end_frame": 6,
+        "baseline_search_valid_pairs": 46,
+        "baseline_search_total_pairs": 46,
+        "baseline_search_peak_lift": {
+          "end_frame": 11,
+          "normalized_y_per_frame": 0.005048140400537693
+        },
+        "all_lift_threshold_exceedances": [],
+        "baseline_stride_onset": null,
+        "baseline_rotation_onset": null,
+        "baseline_rotation_qualifying_stable_pair_count": null,
+        "baseline_rotation_return_source_line": 855,
+        "preload_search": {
+          "lookback_frames": 6,
+          "load_centered_bounds": [
+            0,
+            12
+          ],
+          "continuous_observed_front_ankle_bounds": [
+            0,
+            12
+          ],
+          "direct_front_ankle_frames_in_bounds": 13,
+          "eligible_lift_end_frame_bounds": [
+            1,
+            5
+          ],
+          "direct_preload_lift_threshold_exceedances": [],
+          "window_before_landing_filter": null,
+          "landing_frame_before_filter": null
+        },
+        "candidate_decision": "no_qualifying_lift_inside_preload_search"
+      },
+      "aspect_matched": {
+        "baseline_window": null,
+        "candidate_window": null,
+        "baseline_frame": null,
+        "candidate_frame": null,
+        "decision_evidence": {
+          "classifier_x_scale": 1.7777777777777777,
+          "load_frame": 3,
+          "direct_consecutive_load_confirmed": true,
+          "front_ankle": "left_ankle",
+          "baseline_search_first_end_frame": 3,
+          "baseline_search_valid_pairs": 49,
+          "baseline_search_total_pairs": 49,
+          "baseline_search_peak_lift": {
+            "end_frame": 11,
+            "normalized_y_per_frame": 0.005048140400537693
+          },
+          "all_lift_threshold_exceedances": [],
+          "baseline_stride_onset": null,
+          "baseline_rotation_onset": null,
+          "baseline_rotation_qualifying_stable_pair_count": null,
+          "baseline_rotation_return_source_line": 855,
+          "preload_search": {
+            "lookback_frames": 6,
+            "load_centered_bounds": [
+              -3,
+              9
+            ],
+            "continuous_observed_front_ankle_bounds": [
+              0,
+              9
+            ],
+            "direct_front_ankle_frames_in_bounds": 10,
+            "eligible_lift_end_frame_bounds": [
+              1,
+              2
+            ],
+            "direct_preload_lift_threshold_exceedances": [],
+            "window_before_landing_filter": null,
+            "landing_frame_before_filter": null
+          },
+          "candidate_decision": "no_qualifying_lift_inside_preload_search"
+        }
+      },
+      "reproduction": {
+        "direct_matches_prior_revised_window": true,
+        "direct_matches_prior_revised_frame": true,
+        "direct_matches_prior_revised_window_and_frame": true,
+        "aspect_matched_matches_prior_revised_window_and_frame": true
+      },
+      "reader_comparisons": {
+        "sol-a": {
+          "status": "absent",
+          "frame": null,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        },
+        "sol-b": {
+          "status": "absent",
+          "frame": null,
+          "baseline_signed_error_frames": null,
+          "candidate_signed_error_frames": null,
+          "aspect_matched_baseline_signed_error_frames": null,
+          "aspect_matched_candidate_signed_error_frames": null
+        }
+      },
+      "readers_agree_on_status_and_frame": true
+    }
+  ],
+  "reader_comparison": {
+    "reference_type": "two_independent_gpt_6_2_sol_visual_reviews",
+    "reference": "별도 세션의 GPT-6.2-Sol 영상 판독 두 건을 개별 기준으로 사용했다. 사람 독립 판독이나 조정 정답은 아직 없다. 두 세션이 같은 모델을 사용해 오류가 상관될 수 있다.",
+    "error_convention": "모델 프레임 − 판독 프레임. observed이면서 모델이 프레임을 반환한 경우에만 계산. 촬영 FPS가 미확인이라 시간 오차는 계산하지 않음.",
+    "files": [
+      {
+        "path": "sol_review/reader_a.jsonl",
+        "sha256": "e1c3d4c29db846fa34e0afe4c1b921663c72040afeb262147f457f627c37d35c"
+      },
+      {
+        "path": "sol_review/reader_b.jsonl",
+        "sha256": "70778b98792a172e32eb26324d2758bb426caf86e095fdc62dcacf5df9d42f7f"
+      }
+    ],
+    "exact_status_and_frame_agreement_count": 8,
+    "by_reader": {
+      "sol-a": {
+        "baseline": {
+          "by_reader_status": {
+            "observed": {
+              "clips": 4,
+              "returned": 1
+            },
+            "unclear": {
+              "clips": 5,
+              "returned": 0
+            },
+            "absent": {
+              "clips": 1,
+              "returned": 0
+            }
+          },
+          "observed_detection_rate": 0.25,
+          "mean_signed_error_frames_on_returned_observed": 0,
+          "mean_absolute_error_frames_on_returned_observed": 0
+        },
+        "candidate": {
+          "by_reader_status": {
+            "observed": {
+              "clips": 4,
+              "returned": 1
+            },
+            "unclear": {
+              "clips": 5,
+              "returned": 0
+            },
+            "absent": {
+              "clips": 1,
+              "returned": 0
+            }
+          },
+          "observed_detection_rate": 0.25,
+          "mean_signed_error_frames_on_returned_observed": 0,
+          "mean_absolute_error_frames_on_returned_observed": 0
+        },
+        "aspect_matched_baseline": {
+          "by_reader_status": {
+            "observed": {
+              "clips": 4,
+              "returned": 2
+            },
+            "unclear": {
+              "clips": 5,
+              "returned": 0
+            },
+            "absent": {
+              "clips": 1,
+              "returned": 0
+            }
+          },
+          "observed_detection_rate": 0.5,
+          "mean_signed_error_frames_on_returned_observed": 3.5,
+          "mean_absolute_error_frames_on_returned_observed": 3.5
+        },
+        "aspect_matched_candidate": {
+          "by_reader_status": {
+            "observed": {
+              "clips": 4,
+              "returned": 2
+            },
+            "unclear": {
+              "clips": 5,
+              "returned": 0
+            },
+            "absent": {
+              "clips": 1,
+              "returned": 0
+            }
+          },
+          "observed_detection_rate": 0.5,
+          "mean_signed_error_frames_on_returned_observed": 3.5,
+          "mean_absolute_error_frames_on_returned_observed": 3.5
+        }
+      },
+      "sol-b": {
+        "baseline": {
+          "by_reader_status": {
+            "observed": {
+              "clips": 6,
+              "returned": 1
+            },
+            "unclear": {
+              "clips": 3,
+              "returned": 0
+            },
+            "absent": {
+              "clips": 1,
+              "returned": 0
+            }
+          },
+          "observed_detection_rate": 0.16666666666666666,
+          "mean_signed_error_frames_on_returned_observed": 0,
+          "mean_absolute_error_frames_on_returned_observed": 0
+        },
+        "candidate": {
+          "by_reader_status": {
+            "observed": {
+              "clips": 6,
+              "returned": 1
+            },
+            "unclear": {
+              "clips": 3,
+              "returned": 0
+            },
+            "absent": {
+              "clips": 1,
+              "returned": 0
+            }
+          },
+          "observed_detection_rate": 0.16666666666666666,
+          "mean_signed_error_frames_on_returned_observed": 0,
+          "mean_absolute_error_frames_on_returned_observed": 0
+        },
+        "aspect_matched_baseline": {
+          "by_reader_status": {
+            "observed": {
+              "clips": 6,
+              "returned": 2
+            },
+            "unclear": {
+              "clips": 3,
+              "returned": 0
+            },
+            "absent": {
+              "clips": 1,
+              "returned": 0
+            }
+          },
+          "observed_detection_rate": 0.3333333333333333,
+          "mean_signed_error_frames_on_returned_observed": 3.5,
+          "mean_absolute_error_frames_on_returned_observed": 3.5
+        },
+        "aspect_matched_candidate": {
+          "by_reader_status": {
+            "observed": {
+              "clips": 6,
+              "returned": 2
+            },
+            "unclear": {
+              "clips": 3,
+              "returned": 0
+            },
+            "absent": {
+              "clips": 1,
+              "returned": 0
+            }
+          },
+          "observed_detection_rate": 0.3333333333333333,
+          "mean_signed_error_frames_on_returned_observed": 3.5,
+          "mean_absolute_error_frames_on_returned_observed": 3.5
+        }
+      }
+    }
+  },
+  "findings": {
+    "0196": "두 Sol 판독 모두 16프레임을 선택했다. 상승 임계값을 넘는 끝점 8·9·10은 기본 좌표 스케일(load 28, 허용 끝점 23–27)과 실제 영상 가로세로비(load 17, 허용 끝점 12–16) 모두 탐색 범위 밖이다. 직접 관측 load가 확인됐고 관측 누락 없이 탐색했지만 적격 상승이 없어 두 조건 모두 착지 검출을 호출하지 않았다.",
+    "candidate_effect": "10개 모두 후보와 기준의 구간·프레임이 같았다. preload 복구로 추가 검출된 사례는 0개다.",
+    "aspect_ratio_effect": "기본 1:1 스케일에서 0239의 load가 5에서 34로 바뀌어 기존 stride와 착지 29가 사라졌고, 0293의 stride 끝점은 31에서 32로 바뀌었다. 실제 가로세로비를 전달하면 기존 수정 예측의 구간·프레임이 모두 재현된다.",
+    "reader_scope": "기본 스케일은 0293(17)만 반환했다. 실제 가로세로비로는 0293(17)과 0239(29)를 반환했으며 0239는 두 Sol 판독(22)보다 7프레임 늦었다. 반환 건수가 다른 설정의 평균 오차는 직접적인 성능 비교로 해석할 수 없다."
+  }
+}
