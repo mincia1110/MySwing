@@ -1,0 +1,36 @@
+{
+  "backend": {
+    "command": "ORT_DISABLE_TELEMETRY=1 .venv/bin/pytest -q --disable-warnings --maxfail=3",
+    "passed": 1422,
+    "warnings": 3,
+    "elapsed_seconds": 30.65,
+    "scope": "complete repository automated suite, not a live DB/MinIO/Celery deployment"
+  },
+  "frontend": {
+    "build": "npm run build; successful",
+    "test_command": "npm run test:run",
+    "passed": 131,
+    "test_files": 23,
+    "scope": "automated component tests and production bundle build; unchanged since completed verification"
+  },
+  "python_lint": "Ruff passed for all new accuracy engine/service/scripts/tests",
+  "dependency_check": "pip check: No broken requirements found",
+  "patch_whitespace": "git diff --check passed",
+  "browser_execution": "Not performed: Chromium download blocked; HTML generation and JS parsing/regression tests succeeded",
+  "external_hardware": "No M4/RTX3070/Colab execution in this environment",
+  "telemetry_opt_out_regression": "Fresh subprocess confirms ORT_DISABLE_TELEMETRY=1 is set before ONNX Runtime import",
+  "trained_model_standalone_replay": {
+    "clip_id": "0170",
+    "frames": 49,
+    "mode": "replay actual raw RTMPose cache with saved temporal model",
+    "model_sha256": "1ff5837c731ba19cf17b1f99e29b4b42adb92c7a690323aac73c013a32d10a4d",
+    "analysis_sha256": "6ab56ca0e08bd88960e32ddc84be891dd26ccfd9fd68122b035098ff51492796",
+    "debug_html_bytes": 2913159,
+    "predictions": {
+      "backswing_end": 31,
+      "contact_boundary": 39
+    },
+    "physical_contact_status": "unavailable",
+    "scope": "CLI completed with analysis.json and embedded-frame debug.html; no new pose extraction or browser interaction claimed"
+  }
+}

@@ -2,20 +2,36 @@
 
 English | [한국어](README.ko.md)
 
-MySwing is a file-upload based baseball swing analysis service optimized for short clips that contain exactly one baseball swing. The ideal input is about 5 seconds; the recommended range is 3-7 seconds, and videos longer than 10 seconds are rejected before expensive analysis starts. It uses computer vision with an accuracy-first RTMPose ONNX backend (and a configurable MediaPipe fallback) plus wrist/elbow-based bat estimation to detect body posture and bat motion, then generates biomechanics and baseball-theory driven analysis reports.
+MySwing is a file-upload based baseball swing analysis service optimized for short clips that contain exactly one baseball swing. The ideal input is about 5 seconds; the recommended range is 3-7 seconds, and videos longer than 10 seconds are rejected before expensive analysis starts. It uses an RTMPose ONNX backend (and a configurable MediaPipe fallback) plus pose-guided image-based bat tracking to produce reports of projected body and bat motion, with measurement limitations recorded alongside the results.
 
 > This project is currently designed for local development and validation with Docker Compose. Production deployments must configure storage, CORS, file visibility, and a trusted authentication proxy; the API fails closed by default when that proxy is not configured.
 
 ## Features
 
+### Experimental accuracy engine
+
+An opt-in offline engine now provides independent motion-event evidence, conservative
+temporal pose identity refinement, a trainable NumPy/SciPy temporal boundary head,
+full-cohort evaluation, and a synchronized source-frame debugger. The production
+default remains the legacy path; a learned Penn phase boundary is not confirmed
+bat–ball contact. Normative scoring and 3D kinematic-sequence measurements are
+unavailable; the legacy projected estimates retain the limitations described below.
+
+- [Run and reproduce the experiments (한국어)](docs/accuracy_engine_runbook.ko.md)
+- [Measured results and limitations](docs/accuracy_engine_results.md)
+- [Architecture/research decision](docs/accuracy_engine_research.md)
+- [Engine contract](docs/accuracy_engine_contract.md) · [Frame debugger](docs/accuracy_debugging.md)
+
+### Existing service
+
 - **Single-swing video upload**: Direct S3-compatible upload with presigned URLs (mp4/mov/avi, up to 500 MB, hard maximum 10 seconds)
 - **Pose estimation**: RTMPose-m ONNX inference with single-batter selection, multi-frame tracking, and interpolation; MediaPipe remains available for comparison/fallback
-- **Bat estimation**: Wrist/elbow keypoint-based bat head estimation through `WristBatEstimator`
-- **Swing classification**: Six phases: Stance -> Load -> Stride -> Rotation -> Impact -> Follow-through
-- **Biomechanics analysis**: Bat speed, attack angle, kinematic chain, rotation analysis, and hand path efficiency
-- **Swing evaluation**: Level-aware reference comparison plus modern hitting principle checks
+- **Bat tracking**: `PoseConstrainedBatTracker` combines image-line evidence with pose constraints and distinguishes observed segments from predicted positions
+- **Swing classification**: Legacy six-phase labels: Stance -> Load -> Stride -> Rotation -> Impact -> Follow-through; the impact label is an estimate, not verified contact
+- **Motion measurements**: Conditional image-plane bat, joint-angle, displacement, and hand-path estimates; unavailable measurements include reasons
+- **Evaluation status**: Normative grades and hitting-principle evaluations remain unavailable because the reference ranges and required physical measurements are not validated
 - **Left-handed hitter support**: Mirrors left-handed videos into the canonical right-handed coordinate system and exposes normalization metadata
-- **Report generation**: H.264 overlay video, metrics table, drill recommendations, and trend charts
+- **Report generation**: H.264 overlay video, available measurements, measurement limitations, and trend charts
 
 ## Architecture
 
@@ -165,37 +181,41 @@ MySwing is optimized for **one swing per video**, not long-session analysis.
 ## Analysis Pipeline
 
 ```text
-Video Upload -> Preprocessing -> Pose Estimation -> Wrist-based Bat Estimation
+Video Upload -> Preprocessing -> Pose Estimation -> Pose-guided Bat Tracking
     -> Swing Classification -> Biomechanics Analysis
-    -> Swing Evaluation -> Report Generation
+    -> Measurement Availability -> Report Generation
 ```
 
 Each stage can fail independently. The pipeline uses graceful degradation to return the best available result when possible.
 
 ### Metrics
 
+These are legacy API fields for projected estimates. Values depend on the camera,
+tracking, estimated event frames, and any scale/FPS assumptions; they are not
+validated 3D measurements. A field can be unavailable when its current eligibility
+checks fail. The experimental engine reports its own evidence and observability
+status separately.
+
 | Metric | Unit | Description |
 |--------|------|-------------|
-| bat_speed | km/h | Estimated bat speed in the impact zone |
-| attack_angle | degrees | Bat path angle at impact. The API/report value is a positive magnitude used for reference-range comparison; low-level diagnostics retain the signed angle. |
-| hip_shoulder_separation | degrees | Maximum hip-shoulder separation, available mainly from front/rear camera views |
-| hand_path_efficiency | ratio | Hand path efficiency from 0.0 to 1.0 |
-| kinematic_chain | degrees/s | Peak angular velocities across joints |
-| stride_length | cm | Foot spacing at the start of rotation |
-| cog_sway / cog_drop | cm | Horizontal sway and vertical drop of the center of gravity |
-| head_stability | cm | Maximum head displacement during the swing |
-| front_knee_flexion | degrees | Front knee angle at stride landing |
-| spine_angle | degrees | Spine angle relative to vertical during load |
+| bat_speed | km/h | Legacy image-plane speed estimate from observed bat segments, assumed scale, and FPS near estimated impact; physical barrel speed is unvalidated |
+| attack_angle | degrees | Image-plane bat-path magnitude near estimated impact, with a signed diagnostic angle retained internally; neither pitch-relative nor validated 3D attack angle |
+| hip_shoulder_separation | degrees | Difference between projected shoulder and hip lines; not anatomical 3D axial separation |
+| hand_path_efficiency | ratio | Projected hand-path straightness from 0.0 to 1.0; not a swing-quality grade |
+| kinematic_chain | unavailable | Validated 3D segment angular velocities cannot be recovered from this monocular pose stream |
+| stride_length | cm | Scaled projected ankle spacing at estimated rotation start, with legacy fallback frames |
+| cog_sway / cog_drop | cm | Scaled projected hip-midpoint horizontal range / absolute vertical change; not measured center of mass or weight transfer |
+| head_stability | cm | Scaled 95th-percentile projected nose displacement from its mean |
+| front_knee_flexion | degrees | Projected hip-knee-ankle angle at estimated stride end; the legacy name denotes extension, with 180° near straight |
+| spine_angle | degrees | Projected shoulder-to-hip midpoint line relative to image vertical at estimated load |
 
 ### Drill Recommendation Logic
 
-When a metric is outside its reference range, MySwing recommends direction-specific correction drills:
-
-| Metric | When below range | When above range |
-|--------|------------------|------------------|
-| attack_angle | Upward swing path training | Level swing correction |
-| bat_speed | Power and explosiveness training | Control and contact-quality training |
-| hand_path_efficiency | Compact hand path training | Full extension training |
+The current service leaves normative evaluations empty and marks hitting-principle
+evaluation unavailable. As a result, it does not generate reference-range-based
+corrective drill recommendations. The existing recommendation modules are retained
+for future validation; bundled reference ranges are not established norms for these
+monocular measurements.
 
 ## User Profile
 
@@ -271,7 +291,7 @@ MySwing/
 
 ## Known Limitations
 
-- Bat trajectory is estimated from pose landmarks (wrists/elbows), not directly detected from the physical bat.
+- Bat tracking uses image-line evidence constrained by pose and predicted positions when observations fail. Physical bat endpoints and ball contact have not been validated against ground truth.
 - Metrics are approximate and should not be treated as professional tracking-device measurements.
 - Poor framing, occlusion, low light, low FPS, or multiple people can degrade results.
 - Long-video swing extraction is not currently supported; upload a short clip containing exactly one swing.
@@ -281,7 +301,7 @@ MySwing/
 - `.env.example` contains local Docker Compose defaults.
 - Real video analysis requires an ML backend; `.[ml]` installs both RTMPose/ONNX Runtime and MediaPipe, while `.[rtmpose]` installs only the default RTMPose runtime.
 - RTMPose model files are downloaded by `rtmlib` on first use and cached outside the repository. Set `MYSWING_POSE_BACKEND=mediapipe` to use the legacy comparison backend.
-- Bat trajectory currently uses wrist/elbow keypoint estimation rather than an object detection model.
+- Bat tracking uses `PoseConstrainedBatTracker`; wrist/elbow-only estimation remains a legacy component. An observed line is image evidence, not proof of correct barrel localization or contact.
 - Uploaded source and overlay videos are stored in S3-compatible storage. Local development uses MinIO.
 
 ## License

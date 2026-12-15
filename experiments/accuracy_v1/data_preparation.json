@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "e3e41bd99deb7b3beb9785f78b209de272bb0fa60ff4432ffa88118907a797de",
+  "canonical_manifest_sha256": "d05e37adfda74bad575c8b9a29dd67825f774e912bb1cb3ea7ff8d9a68c48d2d",
+  "local_manifest_sha256": "0d1e2fade78e37c799436147755f5d0417413003a702bb3d055aaabafb991782",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "clips": 173,
+  "source_frames": 7561,
+  "all_compressed_jpeg_packets_verified": true,
+  "source_fps_known": false
+}

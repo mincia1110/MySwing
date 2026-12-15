@@ -1,0 +1,220 @@
+{
+  "experiment": "real_pixel_mirror_equivariance_not_anatomical_ground_truth",
+  "model_metadata": [
+    {
+      "kind": "detector",
+      "file": "yolox_m_8xb8-300e_humanart-c2c7a14a.onnx",
+      "sha256": "3dea6513388889f0fff4b77bf7a26013600321b9eb9ceb0e9a400a82572f5f23",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "intra_op_threads": 0,
+      "inter_op_threads": 0,
+      "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+      "graph_optimization": "GraphOptimizationLevel.ORT_ENABLE_ALL"
+    },
+    {
+      "kind": "pose",
+      "file": "rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.onnx",
+      "sha256": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "intra_op_threads": 0,
+      "inter_op_threads": 0,
+      "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+      "graph_optimization": "GraphOptimizationLevel.ORT_ENABLE_ALL"
+    }
+  ],
+  "python": "3.12.16",
+  "numpy": "1.26.4",
+  "opencv": "4.11.0",
+  "onnxruntime": "1.32.0",
+  "pixel_transform": "cv2.flip(image,1); restore x=(width-1)-x_mirrored; preserve y",
+  "identity_reset_before_each_inference": true,
+  "joint_names": [
+    "left_shoulder",
+    "right_shoulder",
+    "left_elbow",
+    "right_elbow",
+    "left_wrist",
+    "right_wrist",
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+  ],
+  "confidence_comparison": "same joint cohort requires original, mirrored same-name, mirrored opposite-name all >=0.5",
+  "pooled": {
+    "same_all": {
+      "joint_count": 32,
+      "rms_euclidean_joint_distance_px": 43.42676861564981,
+      "mean_euclidean_joint_distance_px": 38.1160802595045,
+      "median_euclidean_joint_distance_px": 31.940522389170773,
+      "maximum_euclidean_joint_distance_px": 97.00055059727153
+    },
+    "swapped_all": {
+      "joint_count": 32,
+      "rms_euclidean_joint_distance_px": 4.137771423741211,
+      "mean_euclidean_joint_distance_px": 1.7033969855756999,
+      "median_euclidean_joint_distance_px": 0.6596511501676572,
+      "maximum_euclidean_joint_distance_px": 21.920448501378658
+    },
+    "same_common": {
+      "joint_count": 32,
+      "rms_euclidean_joint_distance_px": 43.42676861564981,
+      "mean_euclidean_joint_distance_px": 38.1160802595045,
+      "median_euclidean_joint_distance_px": 31.940522389170773,
+      "maximum_euclidean_joint_distance_px": 97.00055059727153
+    },
+    "swapped_common": {
+      "joint_count": 32,
+      "rms_euclidean_joint_distance_px": 4.137771423741211,
+      "mean_euclidean_joint_distance_px": 1.7033969855756999,
+      "median_euclidean_joint_distance_px": 0.6596511501676572,
+      "maximum_euclidean_joint_distance_px": 21.920448501378658
+    }
+  },
+  "limitations": [
+    "Three selected images only; not a statistical accuracy evaluation.",
+    "No ground-truth keypoints or event labels were used.",
+    "Named-joint consistency is measured against original-image detector output, not verified anatomical truth.",
+    "Detector/crop/preprocessing errors contribute along with pose-model equivariance.",
+    "Actual image+detector equivariance is distinct from algebraic coordinate-reflection invariance."
+  ],
+  "returned_keypoint_filter": "RTMPoseEstimator default min_confidence=0.5; missing joints retained as missing, not assigned zero error",
+  "artifact_scope": "Derived numeric diagnostic only; source pixels and keypoint coordinates excluded",
+  "reproduction": "python -m scripts.diagnose_pixel_mirror --data-root .accuracy-local/penn --samples 0168:0 0170:27 0200:20 --output .accuracy-local/rtmpose_pixel_mirror_diagnostic.json",
+  "clips": [
+    {
+      "clip_id": "0168",
+      "source_frame": 0,
+      "source_jpeg_sha256": "8951b07ea199bc19dc2433d49302b8e9f613e0131815408970fc651952848f27",
+      "width": 480,
+      "height": 270,
+      "runtimes_seconds_original_mirror": [
+        0.9842050400000062,
+        0.9212643979999484
+      ],
+      "same_names_all_finite": {
+        "joint_count": 12,
+        "rms_euclidean_joint_distance_px": 36.9886159160154,
+        "mean_euclidean_joint_distance_px": 34.06515498401518,
+        "median_euclidean_joint_distance_px": 32.804948426431515,
+        "maximum_euclidean_joint_distance_px": 58.37153532169487
+      },
+      "swapped_names_all_finite": {
+        "joint_count": 12,
+        "rms_euclidean_joint_distance_px": 1.2658532600604657,
+        "mean_euclidean_joint_distance_px": 0.7286729443423328,
+        "median_euclidean_joint_distance_px": 0.4619099144186165,
+        "maximum_euclidean_joint_distance_px": 4.055369590181419
+      },
+      "same_names_common_confidence_at_least_0_5": {
+        "joint_count": 12,
+        "rms_euclidean_joint_distance_px": 36.9886159160154,
+        "mean_euclidean_joint_distance_px": 34.06515498401518,
+        "median_euclidean_joint_distance_px": 32.804948426431515,
+        "maximum_euclidean_joint_distance_px": 58.37153532169487
+      },
+      "swapped_names_common_confidence_at_least_0_5": {
+        "joint_count": 12,
+        "rms_euclidean_joint_distance_px": 1.2658532600604657,
+        "mean_euclidean_joint_distance_px": 0.7286729443423328,
+        "median_euclidean_joint_distance_px": 0.4619099144186165,
+        "maximum_euclidean_joint_distance_px": 4.055369590181419
+      },
+      "requested_body_joint_count": 12,
+      "missing_common_joint_names": []
+    },
+    {
+      "clip_id": "0170",
+      "source_frame": 27,
+      "source_jpeg_sha256": "736bc939f226f6c3ce2bebdade35ad78026795b836d889a7d6ea8af4065ca568",
+      "width": 480,
+      "height": 270,
+      "runtimes_seconds_original_mirror": [
+        0.8388057869999557,
+        0.8137912240001697
+      ],
+      "same_names_all_finite": {
+        "joint_count": 12,
+        "rms_euclidean_joint_distance_px": 46.624083556483875,
+        "mean_euclidean_joint_distance_px": 37.27085273619292,
+        "median_euclidean_joint_distance_px": 29.19113744871519,
+        "maximum_euclidean_joint_distance_px": 97.00055059727153
+      },
+      "swapped_names_all_finite": {
+        "joint_count": 12,
+        "rms_euclidean_joint_distance_px": 1.0302186008961438,
+        "mean_euclidean_joint_distance_px": 0.9421085306656827,
+        "median_euclidean_joint_distance_px": 0.8262058593616155,
+        "maximum_euclidean_joint_distance_px": 1.7076288373548747
+      },
+      "same_names_common_confidence_at_least_0_5": {
+        "joint_count": 12,
+        "rms_euclidean_joint_distance_px": 46.624083556483875,
+        "mean_euclidean_joint_distance_px": 37.27085273619292,
+        "median_euclidean_joint_distance_px": 29.19113744871519,
+        "maximum_euclidean_joint_distance_px": 97.00055059727153
+      },
+      "swapped_names_common_confidence_at_least_0_5": {
+        "joint_count": 12,
+        "rms_euclidean_joint_distance_px": 1.0302186008961438,
+        "mean_euclidean_joint_distance_px": 0.9421085306656827,
+        "median_euclidean_joint_distance_px": 0.8262058593616155,
+        "maximum_euclidean_joint_distance_px": 1.7076288373548747
+      },
+      "requested_body_joint_count": 12,
+      "missing_common_joint_names": []
+    },
+    {
+      "clip_id": "0200",
+      "source_frame": 20,
+      "source_jpeg_sha256": "28cab75151e86a99b36e84fe2ffb8232b7780ba981af545c804ec90a19725d9d",
+      "width": 480,
+      "height": 270,
+      "runtimes_seconds_original_mirror": [
+        0.7495929049998722,
+        0.7556248369999139
+      ],
+      "same_names_all_finite": {
+        "joint_count": 8,
+        "rms_euclidean_joint_distance_px": 47.229150080135945,
+        "mean_euclidean_joint_distance_px": 45.460309457705854,
+        "median_euclidean_joint_distance_px": 48.44953582933155,
+        "maximum_euclidean_joint_distance_px": 62.661776550307486
+      },
+      "swapped_names_all_finite": {
+        "joint_count": 8,
+        "rms_euclidean_joint_distance_px": 8.030504788496192,
+        "mean_euclidean_joint_distance_px": 4.307415729790776,
+        "median_euclidean_joint_distance_px": 2.1300601110322055,
+        "maximum_euclidean_joint_distance_px": 21.920448501378658
+      },
+      "same_names_common_confidence_at_least_0_5": {
+        "joint_count": 8,
+        "rms_euclidean_joint_distance_px": 47.229150080135945,
+        "mean_euclidean_joint_distance_px": 45.460309457705854,
+        "median_euclidean_joint_distance_px": 48.44953582933155,
+        "maximum_euclidean_joint_distance_px": 62.661776550307486
+      },
+      "swapped_names_common_confidence_at_least_0_5": {
+        "joint_count": 8,
+        "rms_euclidean_joint_distance_px": 8.030504788496192,
+        "mean_euclidean_joint_distance_px": 4.307415729790776,
+        "median_euclidean_joint_distance_px": 2.1300601110322055,
+        "maximum_euclidean_joint_distance_px": 21.920448501378658
+      },
+      "requested_body_joint_count": 12,
+      "missing_common_joint_names": [
+        "left_wrist",
+        "right_wrist",
+        "left_ankle",
+        "right_ankle"
+      ]
+    }
+  ]
+}

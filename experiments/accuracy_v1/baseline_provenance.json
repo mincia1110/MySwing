@@ -1,0 +1,184 @@
+{
+  "reference_head": "ea5d91af8ef6ef77478cddee76c8ec1a0f735f20",
+  "frozen_worktree": "untouched detached checkout",
+  "function_ast_comparisons": {
+    "_run_wrist_bat_estimation": {
+      "baseline_ast_sha256": "d90a68e223ad5d8f65ff6dcbf2385b271b96d0f4950d10d186025c4c0c1bbecc",
+      "instrumented_ast_sha256": "d90a68e223ad5d8f65ff6dcbf2385b271b96d0f4950d10d186025c4c0c1bbecc",
+      "identical": true
+    },
+    "_run_pose_constrained_bat_tracking": {
+      "baseline_ast_sha256": "e52d00b1beb86c92eae9b05ab7c139a6ae6e3ab77f9bee4da18eb1266859e28d",
+      "instrumented_ast_sha256": "e52d00b1beb86c92eae9b05ab7c139a6ae6e3ab77f9bee4da18eb1266859e28d",
+      "identical": true
+    },
+    "_run_swing_classification": {
+      "baseline_ast_sha256": "d74e8da8b54f8cf15175b99871d776a5bff34cb85743d54a9eaf176e57f18cc1",
+      "instrumented_ast_sha256": "d74e8da8b54f8cf15175b99871d776a5bff34cb85743d54a9eaf176e57f18cc1",
+      "identical": true
+    },
+    "_estimate_impact_frame_from_bat_speed": {
+      "baseline_ast_sha256": "3f6c4ed165e62ecc190edb4d1da8f7a7f6a72b8ed98972f3ea79c16406e57b5e",
+      "instrumented_ast_sha256": "3f6c4ed165e62ecc190edb4d1da8f7a7f6a72b8ed98972f3ea79c16406e57b5e",
+      "identical": true
+    },
+    "_estimate_phases_from_speed": {
+      "baseline_ast_sha256": "6aa18b2c3632147efb9b3ffb8915aae83968cb78954299398afcf3a1abc0f16a",
+      "instrumented_ast_sha256": "6aa18b2c3632147efb9b3ffb8915aae83968cb78954299398afcf3a1abc0f16a",
+      "identical": true
+    },
+    "_run_biomechanics_analysis": {
+      "baseline_ast_sha256": "abd483d411051830d8b4136fd0f7bfbc583d21f60638ab35caf45a5d478da867",
+      "instrumented_ast_sha256": "abd483d411051830d8b4136fd0f7bfbc583d21f60638ab35caf45a5d478da867",
+      "identical": true
+    }
+  },
+  "unmodified_inference_files": {
+    "app/pipeline/biomechanics_analyzer.py": {
+      "sha256": "df414e6a6e06679ebd4f55c2b5178369a94dc13c5a19f198213426605a18c389",
+      "identical": true
+    },
+    "app/pipeline/constants.py": {
+      "sha256": "5e05b0f2f15d1ce3f6ae773ec12493771ea72f5b20453c1870648d9b40937df4",
+      "identical": true
+    },
+    "app/pipeline/pose_motion.py": {
+      "sha256": "b543fbb48614b3eb7cd38537e47dd739aba1d853d19cccfba4180b5acd68f520",
+      "identical": true
+    },
+    "app/pipeline/pose_backend.py": {
+      "sha256": "c13be9a6acd7f570327b997bab898759e22d1f40a7b6c3df8cf2a6b8d19e05d1",
+      "identical": true
+    },
+    "app/pipeline/pose_constrained_bat_tracker.py": {
+      "sha256": "8e82c17eb2d6053782b41143ccb29594e2731444ff7e6b4a118920fb9553e779",
+      "identical": true
+    },
+    "app/pipeline/wrist_bat_estimator.py": {
+      "sha256": "f47c23edb5e1868f4580dbe6a5de86e170fafd1a341b5c5a7cd4c3174f810fd9",
+      "identical": true
+    },
+    "app/pipeline/swing_classifier.py": {
+      "sha256": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+      "identical": true
+    },
+    "app/pipeline/__init__.py": {
+      "sha256": "19298a29257c0a45238a6fcb4577cac7ee2492d2073743b9ac62d4479ecc98bc",
+      "identical": true
+    },
+    "app/pipeline/bat_detector.py": {
+      "sha256": "159d9670482a0017dbe1b83407f83532b4e1dbd640a1319eff2ae3e589790f74",
+      "identical": true
+    },
+    "app/pipeline/swing_evaluator.py": {
+      "sha256": "3c5131dcaf2d3ffc78dd9d27b3b6f5862424e9776bdf37596f79fa0b935c98f0",
+      "identical": true
+    },
+    "app/pipeline/trajectory_predictor.py": {
+      "sha256": "aac4b1d8d8db1b711722a5a59fa7e5e0ad4200cd007c1b84496ab0f7b837e094",
+      "identical": true
+    },
+    "app/pipeline/report_generator.py": {
+      "sha256": "3abcd8e910f0e2d163deac42388c76e7543b8b602856d32409398cd95c95687e",
+      "identical": true
+    },
+    "app/pipeline/pose_tracker.py": {
+      "sha256": "fb74ff2d5b64947370c362991054c11b1e77ac8ce70fd3821b4e8f578808ee33",
+      "identical": true
+    },
+    "app/pipeline/pose_estimator.py": {
+      "sha256": "395708a76fd6441029bbc9e86de5a16be6319d7b47af5353fae7d11752f234b6",
+      "identical": true
+    },
+    "app/pipeline/bat_tracker.py": {
+      "sha256": "4d2782df800ab2b7cdae49b73fb83d86ec3e51660a60b848062fb006f2fd2072",
+      "identical": true
+    },
+    "app/pipeline/batter_identifier.py": {
+      "sha256": "144fba22140b91046f7c780215e90cac6b5e0ba6d506de43c6f5f99a1d5455bc",
+      "identical": true
+    },
+    "app/pipeline/rtmpose_estimator.py": {
+      "sha256": "7c96672043c1b70aaa9bed994626bc486ec0db84bc55acdea3283661ba48be22",
+      "identical": true
+    },
+    "app/services/video_normalizer.py": {
+      "sha256": "3157398a2f30570865df7cbf0036c5eb75ce6beda27d0e4c73150b6b567f610d",
+      "identical": true
+    },
+    "app/models/pose.py": {
+      "sha256": "ea6c0e4a2f195c0feedbd67715eb647cc1fd53b120995bfc0301bf8963247bd9",
+      "identical": true
+    },
+    "app/models/bat.py": {
+      "sha256": "3303b1b5f7af8b86f781364d6d89ce72031a308a0e5c136b0e1a0552f1a06e33",
+      "identical": true
+    }
+  },
+  "actual_video_check": {
+    "clip_id": "0168",
+    "source_media_sha256": "6192900199723cb8baa1d909adaec45763d22d30d6752a921464fe3ac64731ef",
+    "matched_media_hash": true,
+    "baseline_prediction": {
+      "decoded_frames": 38,
+      "frame": 7,
+      "source": "observed_bat",
+      "method": "smoothed_peak_speed",
+      "confidence": 0.4,
+      "reason": null,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 38,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 13
+      }
+    },
+    "instrumented_prediction": {
+      "decoded_frames": 38,
+      "frame": 7,
+      "source": "observed_bat",
+      "method": "smoothed_peak_speed",
+      "confidence": 0.4,
+      "reason": null,
+      "diagnostics": {
+        "pose_backend": "rtmpose",
+        "pose_backend_attempts": [
+          {
+            "backend": "rtmpose",
+            "available": true,
+            "inference_failure_count": 0
+          }
+        ],
+        "analyzed_frames": 38,
+        "analysis_fps": 30.0,
+        "bat_trajectory_method": "pose_constrained_bat_tracking",
+        "phase_source": "mixed_pose_and_observed_bat_contact",
+        "observed_bat_lines": 13
+      }
+    },
+    "predictions_identical": true,
+    "frozen_baseline_elapsed_seconds": 51.377318349999996,
+    "scope": "one actual video; not a rerun of the full cohort in the detached worktree"
+  },
+  "instrumentation_changes": [
+    "Retained raw pose without changing unmirrored tracker input",
+    "Captured existing pose/bat/phase outputs in optional evidence_sink",
+    "Threaded batting_direction argument with identical default right",
+    "Mirror-only anatomical-name fix does not execute for this unmirrored Penn cohort"
+  ],
+  "baseline_unit_tests": {
+    "passed": 1219,
+    "warnings": 3,
+    "elapsed_seconds": 26.77,
+    "scope": "untouched baseline worktree unit suite"
+  }
+}

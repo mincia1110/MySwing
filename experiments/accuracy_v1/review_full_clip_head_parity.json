@@ -1,0 +1,29 @@
+{
+  "schema_version": "myswing.frozen_full_clip_head_parity.v1",
+  "scope": "Direct full-clip head invocation, separate from the scoped and gated service",
+  "fit_or_tuning": false,
+  "strict_metadata_load_succeeded": true,
+  "validation_clips": 57,
+  "full_event_dictionaries_compared": 114,
+  "mismatches": [],
+  "input_sha256_before": {
+    "model": "1ff5837c731ba19cf17b1f99e29b4b42adb92c7a690323aac73c013a32d10a4d",
+    "manifest": "0d1e2fade78e37c799436147755f5d0417413003a702bb3d055aaabafb991782",
+    "pose_cache": "326e644d0b343568be2136c99530ba84218db13716125b4b9e1ec8b2968444d5",
+    "historical_report": "9b97d03b7d187d65a26e435b06923fa208b44b4bee44ab4410d2f89158ef23a2"
+  },
+  "input_sha256_after": {
+    "model": "1ff5837c731ba19cf17b1f99e29b4b42adb92c7a690323aac73c013a32d10a4d",
+    "manifest": "0d1e2fade78e37c799436147755f5d0417413003a702bb3d055aaabafb991782",
+    "pose_cache": "326e644d0b343568be2136c99530ba84218db13716125b4b9e1ec8b2968444d5",
+    "historical_report": "9b97d03b7d187d65a26e435b06923fa208b44b4bee44ab4410d2f89158ef23a2"
+  },
+  "inputs_unchanged": true,
+  "script_sha256": "3bc77311f574a7d4a0f590cf224d7b09c69b1021fd7cf3b722831180af5cee7f",
+  "code_sha256": {
+    "app/pipeline/accuracy/learned.py": "ac9a5b6b7864487160c2a5730bc47a3d28f9ac58c01ced79bb3689e0ff7075d6",
+    "app/services/accuracy_input.py": "82d7551c766c5eaa5746bb57b7f790f103f0b8dc81dd005fc13c754a98e96e95",
+    "app/services/analysis_timeline.py": "0e5dcdadb048c1e6bfb441f5a14a3ab362f477e75c92a863301312cbdbd7c769"
+  },
+  "conclusion": "Historical full-clip benchmark predictions are unchanged; this is not a current-service performance claim."
+}

@@ -135,8 +135,13 @@ def predict_normalized(
     preprocessing: dict[str, Any],
     source_frames: list[int],
     decoded_frames: int,
+    *,
+    evidence_sink: dict[str, Any] | None = None,
+    batting_direction: str = BATTING_DIRECTION,
 ) -> Prediction:
     pose = pipeline._run_pose_estimation(clip_id, preprocessing)
+    if evidence_sink is not None:
+        evidence_sink["pose_result"] = pose
     attempts = pose.get("pose_backend_attempts", [])
     diagnostics = {
         "pose_backend": pose.get("pose_backend"),
@@ -154,7 +159,7 @@ def predict_normalized(
         return Prediction(decoded_frames, reason=reason, diagnostics=diagnostics)
 
     wrist = pipeline._run_wrist_bat_estimation(
-        clip_id, pose, preprocessing, dominant_hand=BATTING_DIRECTION
+        clip_id, pose, preprocessing, dominant_hand=batting_direction
     )
     if wrist.get("error"):
         diagnostics["wrist_estimation_error"] = wrist["error"]
@@ -163,9 +168,11 @@ def predict_normalized(
     width = preprocessing["video_width"]
     height = preprocessing["video_height"]
     phases = pipeline._run_swing_classification(
-        clip_id, pose, bat, fps, batting_direction=BATTING_DIRECTION,
+        clip_id, pose, bat, fps, batting_direction=batting_direction,
         video_width=width, video_height=height,
     )
+    if evidence_sink is not None:
+        evidence_sink.update(bat_result=bat, legacy_phases=phases)
     if phases["status"] != "completed":
         raise RuntimeError(f"Swing classification failed: {phases.get('error')}")
     diagnostics["bat_trajectory_method"] = bat.get("method")

@@ -22,6 +22,7 @@ import type {
 import type { QualityCheckResponse } from "../types/video";
 import { useTranslation } from "../i18n";
 import { ComparisonView } from "./ComparisonView";
+import { AccuracyEvents } from "./AccuracyEvents";
 import { BiomechanicsMeasurements } from "./BiomechanicsMeasurements";
 import { DrillRecommendationCard } from "./DrillRecommendationCard";
 import { ImprovementAreasList } from "./ImprovementAreasList";
@@ -140,6 +141,8 @@ export function AnalysisReport({ report, trendData }: AnalysisReportProps) {
         biomechanics={report.biomechanics}
         phaseSource={report.phase_source}
       />
+
+      <AccuracyEvents analysis={report.accuracy_analysis} />
 
       <div
         className="analysis-report__insights"
