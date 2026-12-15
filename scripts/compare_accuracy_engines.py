@@ -88,7 +88,11 @@ def compare(manifest: Path, cache: Path, model: Path, output: Path, split: str =
             if clip.get("media_sha256") != row["media_sha256"]:
                 raise ValueError(f"{cid}: mismatched media cache/manifest SHA-256")
             old = clip.get("legacy_prediction", {})
-            new = analyze_cached_clip(clip, temporal_model_path=str(model))
+            new = analyze_cached_clip(
+                clip,
+                temporal_model_path=str(model),
+                expected_original_frame_count=row.get("frames"),
+            )
         old_frame = old.get("frame")
         legacy.append(
             {

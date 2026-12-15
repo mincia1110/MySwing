@@ -39,10 +39,14 @@ def _candidate_assurance(
     count = window.get("candidate_count")
     count = count if _integer(count) and count > 0 else None
     multiple = window.get("multiple_swing_detected")
-    explicit_multiple = multiple is True or (count is not None and count > 1)
+    candidates = window.get("candidates")
+    explicit_multiple = (
+        multiple is True
+        or (count is not None and count > 1)
+        or (isinstance(candidates, (list, tuple)) and len(candidates) > 1)
+    )
     if type(multiple) is not bool or count is None or multiple != (count > 1):
         return False, count, explicit_multiple
-    candidates = window.get("candidates")
     if not isinstance(candidates, (list, tuple)) or len(candidates) != count:
         return False, count, explicit_multiple
     intervals = []

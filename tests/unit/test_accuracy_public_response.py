@@ -29,9 +29,9 @@ def research_result():
             "private-event-id": {"status": "estimated", "source_frame": 9},
         },
         "analysis_scope": {
-            "status": "isolated_single_candidate", "isolation_applied": True,
+            "status": "full_clip_single_candidate", "isolation_applied": False,
             "learned_eligible": True, "analysis_frame_start": 0, "analysis_frame_end": 5,
-            "source_frame_start": 0, "source_frame_end": 10, "candidate_count": 2,
+            "source_frame_start": 0, "source_frame_end": 10, "candidate_count": 1,
             "raw_candidates": [{"private": "payload"}], "reason": "/private/internal/scope",
         },
         "learned_phase_analysis": {
@@ -134,3 +134,73 @@ async def test_report_endpoint_filters_previously_persisted_research_results():
     assert payload["status"] == "completed"
     assert payload["events"]["peak_hand_speed"]["source_frame"] == 0
     assert_no_research_details(payload)
+
+
+def test_projection_withholds_unscoped_legacy_rows_and_conflicting_learned_results():
+    legacy_r1 = {
+        "status": "completed",
+        "events": {"peak_hand_speed": {"status": "estimated", "source_frame": 95}},
+        "learned_phase_analysis": {
+            "status": "completed",
+            "events": {"contact_boundary": {"status": "estimated", "source_frame": 99}},
+        },
+    }
+    isolated_window = {"isolation_applied": True, "start_frame": 0, "end_frame": 44}
+    withheld = public_accuracy_analysis(legacy_r1, swing_window=isolated_window)
+    assert withheld["status"] == "unavailable"
+    assert withheld["reason_code"] == "single_swing_scope_unconfirmed"
+    assert withheld["events"] == {}
+    assert "learned_phase_analysis" not in withheld
+
+    conflicting_isolated = research_result()
+    conflicting_isolated["analysis_scope"].update(
+        status="isolated_single_candidate", isolation_applied=True, learned_eligible=True,
+        analysis_frame_start=0, analysis_frame_end=44,
+    )
+    projected = public_accuracy_analysis(conflicting_isolated, swing_window=isolated_window)
+    assert projected["status"] == "completed"
+    assert projected["analysis_scope"]["learned_eligible"] is False
+    assert projected["learned_phase_analysis"]["status"] == "unavailable"
+    assert projected["learned_phase_analysis"]["reason_code"] == "complete_swing_scope_unconfirmed"
+    assert projected["learned_phase_analysis"]["events"] == {}
+
+    mismatched_window = {"isolation_applied": True, "start_frame": 10, "end_frame": 44}
+    mismatched = public_accuracy_analysis(conflicting_isolated, swing_window=mismatched_window)
+    assert mismatched["status"] == "unavailable"
+    assert mismatched["events"] == {}
+
+
+@pytest.mark.asyncio
+async def test_report_endpoint_withholds_legacy_r1_accuracy_on_isolated_swing():
+    analysis_id, user_id = uuid.uuid4(), uuid.uuid4()
+    analysis = MagicMock(
+        id=analysis_id, user_id=user_id, video_id=uuid.uuid4(), status="completed",
+        created_at=datetime(2024, 1, 1, tzinfo=timezone.utc),
+    )
+    stored = MagicMock(
+        biomechanics_data={}, evaluations_data=[], improvements_data=[],
+        drill_recommendations=[], overlay_video_key=None,
+        swing_phases_data={
+            "swing_window": {"isolation_applied": True, "start_frame": 0, "end_frame": 44},
+            "accuracy_analysis": {
+                "status": "completed",
+                "events": {"peak_hand_speed": {"status": "estimated", "source_frame": 95}},
+                "learned_phase_analysis": {
+                    "status": "completed",
+                    "events": {"contact_boundary": {"status": "estimated", "source_frame": 99}},
+                },
+            },
+        },
+    )
+    db = AsyncMock()
+    db.execute.side_effect = [_scalar(analysis), _scalar(stored), _scalar(None)]
+    with patch("app.api.analyses.build_user_trends", new_callable=AsyncMock) as trends:
+        trends.side_effect = RuntimeError("trends not available in this test")
+        report = await get_analysis_report(
+            analysis_id=analysis_id, current_user_id=user_id, locale="en", db=db,
+        )
+    payload = report.model_dump(mode="json")["accuracy_analysis"]
+    assert payload["status"] == "unavailable"
+    assert payload["reason_code"] == "single_swing_scope_unconfirmed"
+    assert payload["events"] == {}
+    assert payload["learned_phase_analysis"] is None

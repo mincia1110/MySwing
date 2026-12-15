@@ -558,7 +558,8 @@ async def get_analysis_report(
         phase_source=phase_source,
         phase_evidence=phase_evidence,
         accuracy_analysis=public_accuracy_analysis(
-            phases_data.get("accuracy_analysis") if isinstance(phases_data, dict) else None
+            phases_data.get("accuracy_analysis") if isinstance(phases_data, dict) else None,
+            swing_window=phases_data.get("swing_window") if isinstance(phases_data, dict) else None,
         ),
         biomechanics=biomechanics,
         metric_evaluations=metric_evaluations,

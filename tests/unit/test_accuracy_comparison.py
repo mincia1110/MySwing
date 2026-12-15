@@ -228,3 +228,33 @@ def test_model_replacement_during_run_invalidates_report(comparison_case):
     with pytest.raises(ValueError, match="artifact changed"):
         _compare(case)
     assert not case.output.exists()
+
+
+def test_comparison_forwards_manifest_frame_count_and_rejects_length_mismatch(comparison_case):
+    case = comparison_case
+    _compare(case)
+    expected_counts = [
+        call.kwargs["expected_original_frame_count"] for call in case.analyzer.call_args_list
+    ]
+    assert expected_counts == [row["frames"] for row in case.rows if row["phase_split"] == "val"]
+
+    case.payload["clips"][0].update(
+        raw_pose_sequence=[{"frame_index": i, "keypoints": []} for i in range(6)],
+        timeline={
+            "analysis_width": 100, "analysis_height": 100,
+            "source_width": 100, "source_height": 100,
+            "source_frame_indices": list(range(6)),
+        },
+        legacy_prediction={"frame": 2, "decoded_frames": 6},
+    )
+    case.cache.write_text(json.dumps(case.payload))
+    from unittest.mock import patch
+
+    from app.services.accuracy_analysis import analyze_cached_clip
+
+    with patch(
+        "scripts.compare_accuracy_engines.analyze_cached_clip",
+        side_effect=analyze_cached_clip,
+    ):
+        with pytest.raises(ValueError, match="Cached original frame counts disagree"):
+            _compare(case)

@@ -198,6 +198,7 @@ def run_accuracy_analysis(
 def analyze_cached_clip(
     clip: dict, *, temporal_model_path: str | None = None,
     single_swing_confirmed: bool = False,
+    expected_original_frame_count: int | None = None,
 ) -> dict:
     """Validate cached provenance, then use the service feature/inference path.
 
@@ -205,7 +206,11 @@ def analyze_cached_clip(
     agree with the declared crop/resize/mirror geometry: the debug renderer uses
     that stored transform, while inference reconstructs it from the declaration.
     """
-    validated = validate_cached_accuracy_input(clip, allow_legacy_tracked=True)
+    validated = validate_cached_accuracy_input(
+        clip,
+        expected_original_frame_count=expected_original_frame_count,
+        allow_legacy_tracked=True,
+    )
     pose_input = (
         {"raw_pose_sequence": validated.pose_sequence}
         if validated.input_kind == "raw"

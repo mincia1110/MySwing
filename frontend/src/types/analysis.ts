@@ -164,6 +164,7 @@ export interface AccuracyEvent {
   timestamp_seconds?: number | null;
   interval_source_frames?: [number, number] | null;
   score?: number | null;
+  score_kind?: "uncalibrated_evidence" | "uncalibrated_model_score" | null;
   reason?: string | null;
   reason_code?: string | null;
   timestamp_verified?: boolean;
@@ -175,18 +176,23 @@ export interface AccuracyEvent {
 }
 
 export interface AccuracyAnalysis {
+  schema_version?: "myswing.accuracy.public.v1";
   status: "completed" | "unavailable";
   mode?: string;
+  engine_version?: "0.1.0" | null;
   events: Record<string, AccuracyEvent>;
-  reason?: string;
-  reason_code?: string;
+  reason?: string | null;
+  reason_code?: string | null;
   frame_unit?: "source_frame_zero_based";
   timestamp_unit?: "verified_capture_seconds_only";
   analysis_scope?: {
     status: "isolated_single_candidate" | "isolated_window_unconfirmed"
       | "full_clip_single_candidate" | "full_clip_declared_single_swing" | "full_clip_unconfirmed";
+    analysis_frame_start?: number | null;
+    analysis_frame_end?: number | null;
     source_frame_start?: number | null;
     source_frame_end?: number | null;
+    candidate_count?: number | null;
     isolation_applied: boolean;
     learned_eligible: boolean;
     reason_code?: string | null;
@@ -196,12 +202,12 @@ export interface AccuracyAnalysis {
     events?: Record<string, AccuracyEvent>;
     reason_code?: string | null;
     model?: {
-      model_version?: string;
-      feature_version?: string;
-      decoder_version?: string;
-      sha256?: string;
+      model_version?: string | null;
+      feature_version?: string | null;
+      decoder_version?: string | null;
+      sha256?: string | null;
     } | null;
-  };
+  } | null;
 }
 
 export interface AnalysisReportResponse {

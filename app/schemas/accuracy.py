@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Mapping
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
@@ -168,7 +169,23 @@ def _events(value: Any, *, learned: bool = False) -> dict:
     return result
 
 
-def public_accuracy_analysis(value: Any) -> dict | None:
+def _scope_matches_isolated_window(
+    scope: Mapping[str, Any] | None, swing_window: Mapping[str, Any]
+) -> bool:
+    if not isinstance(scope, Mapping) or scope.get("isolation_applied") is not True:
+        return False
+    start, end = swing_window.get("start_frame"), swing_window.get("end_frame")
+    if _index(start) is not None and _index(end) is not None:
+        return (
+            scope.get("analysis_frame_start") == start
+            and scope.get("analysis_frame_end") == end
+        )
+    return True
+
+
+def public_accuracy_analysis(
+    value: Any, *, swing_window: Mapping[str, Any] | None = None
+) -> dict | None:
     """Allowlist new and already-persisted reports without leaking arbitrary strings.
 
     Research provenance, raw/derived arrays, source paths, free-form reasons and
@@ -198,6 +215,8 @@ def public_accuracy_analysis(value: Any) -> dict | None:
         and isinstance(scope.get("status"), str)
         and scope["status"] in SCOPE_STATUSES
     ):
+        isolation_applied = scope.get("isolation_applied") is True
+        learned_eligible = False if isolation_applied else scope.get("learned_eligible") is True
         selected = {
             key: _index(scope.get(key)) for key in (
                 "analysis_frame_start", "analysis_frame_end", "source_frame_start",
@@ -205,8 +224,8 @@ def public_accuracy_analysis(value: Any) -> dict | None:
             )
         }
         selected.update(
-            status=scope["status"], isolation_applied=scope.get("isolation_applied") is True,
-            learned_eligible=scope.get("learned_eligible") is True,
+            status=scope["status"], isolation_applied=isolation_applied,
+            learned_eligible=learned_eligible,
         )
         if not selected["learned_eligible"]:
             selected["reason_code"] = (
@@ -214,16 +233,60 @@ def public_accuracy_analysis(value: Any) -> dict | None:
                 else "single_swing_scope_unconfirmed"
             )
         output["analysis_scope"] = selected
+    window_isolated = (
+        isinstance(swing_window, Mapping) and swing_window.get("isolation_applied") is True
+    )
+    if completed and window_isolated and not _scope_matches_isolated_window(
+        output.get("analysis_scope"), swing_window
+    ):
+        return AccuracyAnalysisResponse(
+            status="unavailable", reason_code="single_swing_scope_unconfirmed"
+        ).model_dump(mode="json", exclude_none=True)
     learned = value.get("learned_phase_analysis")
     if isinstance(learned, dict):
+        projected_scope = output.get("analysis_scope")
+        scope_blocks_learned = (
+            not completed
+            or window_isolated
+            or (
+                isinstance(projected_scope, dict)
+                and (
+                    projected_scope["isolation_applied"]
+                    or not projected_scope["learned_eligible"]
+                )
+            )
+            or (
+                projected_scope is None
+                and isinstance(swing_window, Mapping)
+                and swing_window.get("multiple_swing_detected") is True
+            )
+        )
+        learned_completed = learned.get("status") == "completed" and not scope_blocks_learned
         selected = {
-            "status": "completed" if learned.get("status") == "completed" else "unavailable",
-            "events": _events(learned.get("events"), learned=True),
+            "status": "completed" if learned_completed else "unavailable",
+            "events": _events(learned.get("events"), learned=True) if learned_completed else {},
         }
         if selected["status"] != "completed":
             selected["events"] = {}
-            selected["reason_code"] = _reason(
-                learned.get("reason_code"), "temporal_inference_unavailable"
+            default_reason: ErrorCode = (
+                "complete_swing_scope_unconfirmed"
+                if (
+                    window_isolated
+                    or (
+                        isinstance(projected_scope, dict)
+                        and projected_scope["isolation_applied"]
+                    )
+                )
+                else (
+                    "single_swing_scope_unconfirmed"
+                    if scope_blocks_learned and learned.get("status") == "completed"
+                    else "temporal_inference_unavailable"
+                )
+            )
+            selected["reason_code"] = (
+                default_reason
+                if scope_blocks_learned and learned.get("status") == "completed"
+                else _reason(learned.get("reason_code"), default_reason)
             )
         metadata = learned.get("model_metadata", learned.get("model", {}))
         identity = {}

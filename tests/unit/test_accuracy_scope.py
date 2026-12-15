@@ -294,6 +294,22 @@ def test_multiple_unisolated_candidates_cannot_be_overridden_by_declaration():
     assert scope.metadata["status"] == "full_clip_unconfirmed"
 
 
+def test_multiple_candidate_entries_without_count_flags_still_block_declaration():
+    pose, bat, preprocessing, phases = _two_swings()
+    window = {
+        "isolation_applied": False,
+        "candidates": [
+            {"start_frame": 0, "end_frame": 1, "peak_frame": 0},
+            {"start_frame": 4, "end_frame": 5, "peak_frame": 4},
+        ],
+    }
+    scope = scope_accuracy_inputs(
+        pose, bat, preprocessing, swing_window=window, single_swing_confirmed=True
+    )
+    assert scope.learned_eligible is False
+    assert scope.metadata["status"] == "full_clip_unconfirmed"
+
+
 def test_selected_window_with_ambiguous_candidate_support_abstains_without_expanding():
     pose, bat, preprocessing, phases = _two_swings()
     window = deepcopy(phases["swing_window"])
