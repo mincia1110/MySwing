@@ -158,6 +158,26 @@ export interface SwingWindowEvidence {
   selection_policy?: string;
 }
 
+export interface AccuracyEvent {
+  status: "estimated" | "unavailable";
+  source_frame?: number | null;
+  timestamp_seconds?: number | null;
+  interval_source_frames?: [number, number] | null;
+  score?: number | null;
+  reason?: string | null;
+}
+
+export interface AccuracyAnalysis {
+  status: "completed" | "unavailable";
+  mode?: string;
+  events: Record<string, AccuracyEvent>;
+  reason?: string;
+  learned_phase_analysis?: {
+    status: "completed" | "unavailable";
+    events?: Record<string, AccuracyEvent>;
+  };
+}
+
 export interface AnalysisReportResponse {
   analysis_id: string;
   user_id: string;
@@ -171,6 +191,7 @@ export interface AnalysisReportResponse {
   phase_source?: string | null;
   /** Omitted by legacy reports that predate phase provenance. */
   phase_evidence?: Record<string, unknown>;
+  accuracy_analysis?: AccuracyAnalysis | null;
   biomechanics: BiomechanicsResponse | null;
   metric_evaluations: MetricEvaluationResponse[];
   improvements: ImprovementAreaResponse[];

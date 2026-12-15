@@ -27,6 +27,11 @@ class Settings(BaseSettings):
     rtmpose_inference_backend: str = "onnxruntime"
     rtmpose_device: str = "cpu"
 
+    # Experimental evidence timeline. Legacy reports remain the default until
+    # independent video evaluation supports promotion of the new engine.
+    accuracy_engine_mode: Literal["off", "shadow"] = "off"
+    accuracy_temporal_model_path: str | None = None
+
     # Database
     database_url: str = "postgresql://myswing:myswing@localhost:5432/myswing"
 

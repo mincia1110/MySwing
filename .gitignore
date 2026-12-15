@@ -55,6 +55,9 @@ PROGRESS_SESSION.md
 *.onnx
 *.weights
 
+# Local accuracy experiments: source videos, pose caches, models, HTML debuggers
+.accuracy-local/
+
 # Node.js / Frontend
 node_modules/
 frontend/node_modules/

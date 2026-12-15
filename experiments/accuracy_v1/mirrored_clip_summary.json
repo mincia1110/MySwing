@@ -1,0 +1,349 @@
+{
+  "schema_version": "myswing.mirrored_clip_integration.v1",
+  "clip_id": "0170",
+  "scope": "One actual clip processed using left-handed preprocessing; mirror consistency and integration, not left-hander accuracy or anatomical ground truth.",
+  "privacy_runtime": {
+    "ORT_DISABLE_TELEMETRY": "1",
+    "reason": "Initial telemetry-enabled invocation was rejected by automatic approval review; official pre-initialization opt-out removed that unnecessary outbound behavior."
+  },
+  "source_video_sha256": "06e2eabd36cbb2003dc1a6527dbdae2e12e0ab545ee5fee33320a61b43def7b2",
+  "original_cache_sha256": "75b851a7cdbe9a64bb1969189e3d7cd2c4c621331cfc882c273b04158b84e583",
+  "mirrored_analysis_sha256": "e28994a1b4fc01c06fe6e9893a19bd6c449e7567b58ee1cee08efffacb3ebc28",
+  "atomic_artifacts": {
+    "analysis_json_valid": true,
+    "debug_html_present": true,
+    "analysis_tmp_absent": true
+  },
+  "original_pose_backend": "rtmpose",
+  "mirrored_pose_backend": "rtmpose",
+  "same_model_hashes": true,
+  "mirrored_extractor": {
+    "code_sha256": "538e892067bfb8f6ee5c4cb5a2622abf829a692cd424f4cdb60bed5da2efb745",
+    "code_files": {
+      "app/pipeline/__init__.py": "19298a29257c0a45238a6fcb4577cac7ee2492d2073743b9ac62d4479ecc98bc",
+      "app/pipeline/bat_detector.py": "159d9670482a0017dbe1b83407f83532b4e1dbd640a1319eff2ae3e589790f74",
+      "app/pipeline/bat_tracker.py": "4d2782df800ab2b7cdae49b73fb83d86ec3e51660a60b848062fb006f2fd2072",
+      "app/pipeline/batter_identifier.py": "144fba22140b91046f7c780215e90cac6b5e0ba6d506de43c6f5f99a1d5455bc",
+      "app/pipeline/biomechanics_analyzer.py": "df414e6a6e06679ebd4f55c2b5178369a94dc13c5a19f198213426605a18c389",
+      "app/pipeline/constants.py": "5e05b0f2f15d1ce3f6ae773ec12493771ea72f5b20453c1870648d9b40937df4",
+      "app/pipeline/pose_backend.py": "c13be9a6acd7f570327b997bab898759e22d1f40a7b6c3df8cf2a6b8d19e05d1",
+      "app/pipeline/pose_constrained_bat_tracker.py": "8e82c17eb2d6053782b41143ccb29594e2731444ff7e6b4a118920fb9553e779",
+      "app/pipeline/pose_estimator.py": "395708a76fd6441029bbc9e86de5a16be6319d7b47af5353fae7d11752f234b6",
+      "app/pipeline/pose_motion.py": "b543fbb48614b3eb7cd38537e47dd739aba1d853d19cccfba4180b5acd68f520",
+      "app/pipeline/pose_tracker.py": "fb74ff2d5b64947370c362991054c11b1e77ac8ce70fd3821b4e8f578808ee33",
+      "app/pipeline/report_generator.py": "3abcd8e910f0e2d163deac42388c76e7543b8b602856d32409398cd95c95687e",
+      "app/pipeline/rtmpose_estimator.py": "7c96672043c1b70aaa9bed994626bc486ec0db84bc55acdea3283661ba48be22",
+      "app/pipeline/swing_classifier.py": "654f302b37b65a6be6a007f1a3307b3bc0df0e633be40b23777da33b96624068",
+      "app/pipeline/swing_evaluator.py": "3c5131dcaf2d3ffc78dd9d27b3b6f5862424e9776bdf37596f79fa0b935c98f0",
+      "app/pipeline/trajectory_predictor.py": "aac4b1d8d8db1b711722a5a59fa7e5e0ad4200cd007c1b84496ab0f7b837e094",
+      "app/pipeline/wrist_bat_estimator.py": "f47c23edb5e1868f4580dbe6a5de86e170fafd1a341b5c5a7cd4c3174f810fd9",
+      "app/tasks/pipeline.py": "dff5a4ab31a781d38ff38ddce053d5494efe4eab8fc224af6ea80d83e3db9607",
+      "app/services/video_normalizer.py": "3157398a2f30570865df7cbf0036c5eb75ce6beda27d0e4c73150b6b567f610d",
+      "app/services/analysis_timeline.py": "0e5dcdadb048c1e6bfb441f5a14a3ab362f477e75c92a863301312cbdbd7c769",
+      "app/models/pose.py": "ea6c0e4a2f195c0feedbd67715eb647cc1fd53b120995bfc0301bf8963247bd9",
+      "app/models/bat.py": "3303b1b5f7af8b86f781364d6d89ce72031a308a0e5c136b0e1a0552f1a06e33",
+      "scripts/cache_swing_evidence.py": "d969efa7d1c81c82f5262f9d7123188b4de6ee2e6f9703bf4983979122492e55",
+      "scripts/penn_impact_baseline.py": "8334a99a2b072ded5e9bef1faffd8af03d8939959b8f1b6125f1c34fe9ad4ea5"
+    },
+    "pose_backend": "rtmpose",
+    "rtmpose_mode": "balanced",
+    "rtmpose_backend": "onnxruntime",
+    "device": "cpu",
+    "model_sha256": {
+      "rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.onnx": "5c0a4bf67953e6d2ac43ce15e77dc9d5d354ae18430a47d2c5963a7bc5683e3c",
+      "yolox_m_8xb8-300e_humanart-c2c7a14a.onnx": "3dea6513388889f0fff4b77bf7a26013600321b9eb9ceb0e9a400a82572f5f23"
+    },
+    "python": "3.12.16",
+    "packages": {
+      "numpy": "1.26.4",
+      "onnxruntime": "1.32.0",
+      "onnxruntime-gpu": null,
+      "rtmlib": "0.0.15",
+      "opencv-python": "4.11.0.86",
+      "opencv-python-headless": "4.11.0.86",
+      "opencv-contrib-python": "4.11.0.86"
+    },
+    "handedness": "left",
+    "normalization_target_fps": null
+  },
+  "mirrored_timeline": {
+    "source_frame_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ],
+    "source_width": 480,
+    "source_height": 270,
+    "analysis_width": 480,
+    "analysis_height": 270,
+    "crop_box": null,
+    "mirrored": true,
+    "presentation_timestamps_seconds": null,
+    "verified_capture_fps": null,
+    "schema_version": 1,
+    "coordinate_convention": "normalized_analysis_xy_to_source_pixel_centers",
+    "analysis_to_source_matrix": [
+      [
+        -480.0,
+        0.0,
+        479.0
+      ],
+      [
+        0.0,
+        270.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "physical_time_known": false
+  },
+  "pose_label_transform": "swap_bilateral_names_after_pixel_mirroring",
+  "inference_elapsed_seconds": 17.31405663600026,
+  "process_peak_rss_bytes": 592461824,
+  "joint_names": [
+    "left_shoulder",
+    "right_shoulder",
+    "left_elbow",
+    "right_elbow",
+    "left_wrist",
+    "right_wrist",
+    "left_hip",
+    "right_hip",
+    "left_knee",
+    "right_knee",
+    "left_ankle",
+    "right_ankle"
+  ],
+  "confidence_minimum": 0.5,
+  "coverage": {
+    "source_frames_original": 49,
+    "source_frames_mirrored": 49,
+    "shared_source_frames": 49,
+    "sources_missing_from_original": [],
+    "sources_missing_from_mirrored": [],
+    "possible_body_joint_slots": 588,
+    "original_qualified_joint_slots": 579,
+    "mirrored_qualified_joint_slots": 574,
+    "same_named_paired_qualified_joint_slots": 571,
+    "both_hypotheses_qualified_joint_slots": 559
+  },
+  "source_projected_same_names_paired_qualified": {
+    "joint_count": 571,
+    "rms_px": 1.727399048801004,
+    "mean_px": 1.222950522251742,
+    "median_px": 0.9254929473229697,
+    "p90_px": 2.207394772986588,
+    "max_px": 9.870783576810236
+  },
+  "matched_hypotheses_after_source_name_restoration": {
+    "joint_count": 559,
+    "rms_px": 1.6112483997095688,
+    "mean_px": 1.1627849928162088,
+    "median_px": 0.905607347248479,
+    "p90_px": 2.102768909957006,
+    "max_px": 9.870783576810236
+  },
+  "matched_hypotheses_if_source_name_restoration_were_undone": {
+    "joint_count": 559,
+    "rms_px": 50.47561622805645,
+    "mean_px": 42.08343658579446,
+    "median_px": 34.9913777954083,
+    "p90_px": 90.56606559383593,
+    "max_px": 121.22721618284092
+  },
+  "events": {
+    "body_motion_onset": {
+      "original_right_convention": {
+        "status": "estimated",
+        "source_frame": 27,
+        "reason": "onset_of_strongest_body_configuration_motion_burst_load_semantics_unverified",
+        "semantic": "body_configuration_motion_onset_proxy"
+      },
+      "mirrored_left_preprocessing": {
+        "status": "estimated",
+        "source_frame": 28,
+        "reason": "onset_of_strongest_body_configuration_motion_burst_load_semantics_unverified",
+        "semantic": "body_configuration_motion_onset_proxy"
+      }
+    },
+    "foot_motion_onset": {
+      "original_right_convention": {
+        "status": "estimated",
+        "source_frame": 24,
+        "reason": "independently_detected_2d_ankle_separation_motion",
+        "semantic": "relative_foot_motion_onset_proxy"
+      },
+      "mirrored_left_preprocessing": {
+        "status": "estimated",
+        "source_frame": 11,
+        "reason": "independently_detected_2d_ankle_separation_motion",
+        "semantic": "relative_foot_motion_onset_proxy"
+      }
+    },
+    "foot_plant_candidate": {
+      "original_right_convention": {
+        "status": "estimated",
+        "source_frame": 42,
+        "reason": "ankle_separation_settled_after_motion_ground_contact_not_observed",
+        "semantic": "ankle_settle_proxy_not_ground_contact"
+      },
+      "mirrored_left_preprocessing": {
+        "status": "unavailable",
+        "source_frame": null,
+        "reason": "foot_motion_has_no_continuously_observed_stable_suffix_ground_contact_unknown",
+        "semantic": "ankle_settle_proxy_not_ground_contact"
+      }
+    },
+    "hand_motion_onset": {
+      "original_right_convention": {
+        "status": "estimated",
+        "source_frame": 27,
+        "reason": "onset_of_selected_relative_hand_motion_burst_forward_swing_semantics_unverified",
+        "semantic": "main_hand_motion_onset_proxy"
+      },
+      "mirrored_left_preprocessing": {
+        "status": "estimated",
+        "source_frame": 28,
+        "reason": "onset_of_selected_relative_hand_motion_burst_forward_swing_semantics_unverified",
+        "semantic": "main_hand_motion_onset_proxy"
+      }
+    },
+    "peak_hand_speed": {
+      "original_right_convention": {
+        "status": "estimated",
+        "source_frame": 34,
+        "reason": "maximum_smoothed_projected_hand_speed_in_strongest_integrated_motion_burst",
+        "semantic": "projected_hand_speed_peak_not_contact"
+      },
+      "mirrored_left_preprocessing": {
+        "status": "estimated",
+        "source_frame": 35,
+        "reason": "maximum_smoothed_projected_hand_speed_in_strongest_integrated_motion_burst",
+        "semantic": "projected_hand_speed_peak_not_contact"
+      }
+    },
+    "bat_speed_peak": {
+      "original_right_convention": {
+        "status": "estimated",
+        "source_frame": 14,
+        "reason": "maximum_projected_observed_bat_head_speed_not_ball_contact",
+        "semantic": "image_bat_head_speed_peak_not_contact"
+      },
+      "mirrored_left_preprocessing": {
+        "status": "unavailable",
+        "source_frame": null,
+        "reason": "no_sustained_image_observed_bat_head_motion",
+        "semantic": "image_bat_head_speed_peak_not_contact"
+      }
+    },
+    "motion_end": {
+      "original_right_convention": {
+        "status": "unavailable",
+        "source_frame": null,
+        "reason": "selected_hand_burst_has_no_continuously_observed_stable_suffix",
+        "semantic": "motion_proxy"
+      },
+      "mirrored_left_preprocessing": {
+        "status": "unavailable",
+        "source_frame": null,
+        "reason": "selected_hand_burst_has_no_continuously_observed_stable_suffix",
+        "semantic": "motion_proxy"
+      }
+    },
+    "contact": {
+      "original_right_convention": {
+        "status": "unavailable",
+        "source_frame": null,
+        "reason": "ball_bat_contact_not_directly_observed_by_this_engine",
+        "semantic": "physical_ball_bat_contact"
+      },
+      "mirrored_left_preprocessing": {
+        "status": "unavailable",
+        "source_frame": null,
+        "reason": "ball_bat_contact_not_directly_observed_by_this_engine",
+        "semantic": "physical_ball_bat_contact"
+      }
+    }
+  },
+  "limits": [
+    "Original and mirrored pose predictions are both estimates, not human-verified joint labels.",
+    "All missing or confidence-excluded slots are reported separately; zero error is never imputed.",
+    "The original cache used unknown handedness/right convention while this invocation explicitly uses left. Event differences combine actual detector/track variation and that semantic routing.",
+    "No training, ground-truth labels, threshold tuning, temporal model, or physical-time inference was used.",
+    "Inference elapsed time was measured under concurrent workload and is not a controlled runtime comparison."
+  ],
+  "additional_evidence_coverage": {
+    "original_right_convention": {
+      "image_observed_bat_frames": 12,
+      "predicted_bat_frames": 33,
+      "ambiguous_ankle_samples": 0,
+      "corrected_ankle_samples": 0,
+      "hand_motion_burst_count": 2,
+      "foot_motion_burst_count": 1
+    },
+    "mirrored_left_preprocessing": {
+      "image_observed_bat_frames": 15,
+      "predicted_bat_frames": 31,
+      "ambiguous_ankle_samples": 0,
+      "corrected_ankle_samples": 0,
+      "hand_motion_burst_count": 2,
+      "foot_motion_burst_count": 1
+    }
+  },
+  "visual_review": {
+    "source_frame": 27,
+    "observation": "Viewed original-image overlays: restored mirrored raw skeleton aligns with original raw skeleton. This is geometric consistency, not anatomical verification."
+  },
+  "artifact_scope": "Derived numeric integration summary; no source pixels or keypoint-coordinate arrays",
+  "reproduction": "ORT_DISABLE_TELEMETRY=1 python -m scripts.analyze_swing_accuracy --video .accuracy-local/penn/media/0170.avi --batting-direction left --output .accuracy-local/mirrored_0170"
+}

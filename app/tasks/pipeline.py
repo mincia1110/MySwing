@@ -194,6 +194,11 @@ def _build_analysis_metadata(preprocessing_result: dict | None) -> dict[str, Any
         "analysis_video_width": preprocessing_result.get("video_width"),
         "analysis_video_height": preprocessing_result.get("video_height"),
         "analysis_frame_count": preprocessing_result.get("frame_count"),
+        "source_frame_indices": preprocessing_result.get("source_frame_indices"),
+        "presentation_timestamps_seconds": preprocessing_result.get(
+            "presentation_timestamps_seconds"
+        ),
+        "verified_capture_fps": preprocessing_result.get("verified_capture_fps"),
     }
 
     return {
@@ -203,6 +208,11 @@ def _build_analysis_metadata(preprocessing_result: dict | None) -> dict[str, Any
         ),
         "canonical_batting_direction": preprocessing_result.get(
             "canonical_batting_direction"
+        ),
+        "pose_label_convention": "source_anatomical",
+        "pose_label_transform": (
+            "swap_bilateral_names_after_pixel_mirroring"
+            if preprocessing_result.get("flip_horizontal", False) else "none"
         ),
     }
 
@@ -542,8 +552,9 @@ def analyze_swing_task(self, analysis_id: str) -> dict[str, Any]:
         video_width = analysis_data.get("video_width", 1920)
         video_height = analysis_data.get("video_height", 1080)
 
-        # Mirroring canonicalizes image coordinates, but pose landmark names remain
-        # anatomical. Keep the real handedness for every landmark consumer.
+        # Pose inference on a pixel-mirrored human also reverses bilateral labels.
+        # _run_pose_estimation restores source-side names before tracking, so
+        # landmark consumers should still receive the user's real handedness.
         batting_direction = (
             user_profile.get("batting_direction", "right") if user_profile else "right"
         )
@@ -591,6 +602,17 @@ def analyze_swing_task(self, analysis_id: str) -> dict[str, Any]:
             video_width=video_width,
             video_height=video_height,
         )
+
+        # Shadow evidence never changes legacy phases or measurement anchors.
+        # Failure of an experimental path must not discard the legacy report.
+        from app.core.config import settings
+        if settings.accuracy_engine_mode == "shadow":
+            from app.services.accuracy_analysis import run_accuracy_analysis
+            swing_phases_result["accuracy_analysis"] = run_accuracy_analysis(
+                pose_result, bat_result, preprocessing_result,
+                batting_direction=batting_direction,
+                temporal_model_path=settings.accuracy_temporal_model_path,
+            )
 
         # ---- Step 4: Biomechanics Analysis ----
         _update_analysis_status(analysis_id, STATUS_EVALUATING)
@@ -769,12 +791,14 @@ def _run_preprocessing(
         # Extract frames using OpenCV
         cap = cv2.VideoCapture(temp_video_path)
         frames: list[np.ndarray] = []
+        presentation_times: list[float] = []
         try:
             while True:
                 ret, frame = cap.read()
                 if not ret:
                     break
                 frames.append(frame)
+                presentation_times.append(float(cap.get(cv2.CAP_PROP_POS_MSEC)) / 1000.0)
         finally:
             cap.release()
 
@@ -782,6 +806,10 @@ def _run_preprocessing(
             raise ValueError("Video contains no decodable frames")
 
         original_frame_count = len(frames)
+        valid_presentation_times = (
+            all(math.isfinite(t) and t >= 0 for t in presentation_times)
+            and all(b > a for a, b in zip(presentation_times, presentation_times[1:]))
+        )
         normalization = normalize_frames_for_analysis(
             frames,
             source_fps=original_fps,
@@ -830,6 +858,13 @@ def _run_preprocessing(
             "normalization_sampled_frame_count": len(
                 normalization.sampled_frame_indices
             ),
+            "source_frame_indices": normalization.sampled_frame_indices,
+            "presentation_timestamps_seconds": (
+                [presentation_times[i] for i in normalization.sampled_frame_indices]
+                if valid_presentation_times else None
+            ),
+            # Container FPS alone does not verify capture cadence or slow motion.
+            "verified_capture_fps": None,
             "flip_horizontal": flip_horizontal,
             "quality_result": _serialize_dataclass(quality_result),
             "status": "completed",
@@ -1021,6 +1056,14 @@ def _run_pose_estimation(
                 "error": "No body pose could be detected in the video frames.",
             }
 
+        # Restore source-side names after inference on mirrored pixels. Merely
+        # reversing x coordinates does not undo the model's bilateral relabeling.
+        pose_label_transform = "none"
+        if preprocessing_result.get("flip_horizontal", False):
+            from app.services.analysis_timeline import restore_source_joint_names
+            pose_results = restore_source_joint_names(pose_results)
+            pose_label_transform = "swap_bilateral_names_after_pixel_mirroring"
+
         # Apply PoseTracker for multi-frame tracking + interpolation
         # Robust local-polynomial conditioning remains available as an
         # experiment, but increased segment-length variation on 5/6 local
@@ -1076,6 +1119,8 @@ def _run_pose_estimation(
         return {
             "analysis_id": analysis_id,
             "pose_sequence": serialized,
+            "raw_pose_sequence": _serialize_dataclass(pose_results),
+            "pose_label_transform": pose_label_transform,
             "pose_backend": selected_backend,
             "pose_backend_attempts": attempts,
             "pose_quality": tracked_quality,

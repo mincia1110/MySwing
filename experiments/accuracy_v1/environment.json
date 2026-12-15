@@ -1,0 +1,28 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "onnxruntime": "1.32.0",
+    "onnxruntime-gpu": null,
+    "rtmlib": "0.0.15",
+    "opencv-python": "4.11.0.86",
+    "opencv-python-headless": "4.11.0.86",
+    "opencv-contrib-python": "4.11.0.86",
+    "fastapi": "0.168.1",
+    "pydantic": "2.14.4",
+    "sqlalchemy": "2.0.59",
+    "pytest": "9.2.0",
+    "ruff": "0.17.7"
+  },
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "hardware_scope": "Linux CPU; CPUExecutionProvider; no access to user M4, RTX3070 SSH or authenticated Colab in this run",
+  "browser_validation": "Standalone debug HTML generated and JavaScript parsed; Playwright browser download blocked by network; no actual browser-interaction validation",
+  "telemetry_execution_change": {
+    "initial_segment": "121 clips captured before automatic approval review interrupted extraction; initial telemetry opt-out was not set",
+    "resumed_segment": "49 remaining clips launched with ORT_DISABLE_TELEMETRY=1 before initialization",
+    "source": "https://github.com/microsoft/onnxruntime/blob/main/docs/Privacy.md"
+  }
+}

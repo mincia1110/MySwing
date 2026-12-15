@@ -1,0 +1,104 @@
+{
+  "experiment_id": "accuracy-v1-penn-development-2026-12-15",
+  "reference_head": "ea5d91af8ef6ef77478cddee76c8ec1a0f735f20",
+  "configuration_fixed_before_first_candidate_training": true,
+  "parameter_selection": "Versioned defaults; no validation-driven hyperparameter search",
+  "feature_version": "body_relative_context.v3",
+  "pre_first_fit_amendments": [
+    {
+      "recorded_on": "2026-12-15",
+      "previous_feature_version": "body_relative_context.v2",
+      "feature_version": "body_relative_context.v3",
+      "reason": "Equal-weight horizontal mirror pairs make the convex linear softmax objective symmetric in reflection-odd x/vx coefficients; zero initialization preserves their zero gradient and regularization favors zero coefficients. The previous feature set therefore discarded horizontal coordinate and velocity evidence.",
+      "change": "Added reflection-invariant nonlinear absolute_relative_x and relative_speed descriptors alongside the existing joint slots. Centralized slot names/count and updated model archive dimension checks.",
+      "unchanged": "Context offsets, confidence/missing-data thresholds, optimizer settings, regularization, class/clip weighting, mirror augmentation, cohort and train/validation split remain fixed.",
+      "validation": "Synthetic constant-y horizontal-only regression with context_offsets=(0,) learns displaced boundaries; zeroing the new even descriptors reproduces constant probabilities. Mirror invariance and no-pickle serialization are tested.",
+      "first_real_temporal_candidate_fit_has_occurred": false,
+      "real_temporal_candidate_validation_evaluation_has_occurred": false,
+      "scope_note": "This amendment follows algebraic architecture review and synthetic tests, not real temporal validation scores. Separate baseline extraction and partial pose-coordinate audits have already occurred. Existing validation/pilot data remain development data."
+    }
+  ],
+  "joint_feature_names": [
+    "relative_x",
+    "relative_y",
+    "confidence",
+    "usable",
+    "observed",
+    "interpolated",
+    "relative_vx",
+    "relative_vy",
+    "velocity_valid",
+    "absolute_relative_x",
+    "relative_speed"
+  ],
+  "default_temporal_feature_dimension": 665,
+  "features": {
+    "context_offsets": [
+      -4,
+      -2,
+      0,
+      2,
+      4
+    ],
+    "confidence_threshold": 0.35,
+    "max_derivative_gap": 3
+  },
+  "training": {
+    "regularization": 0.01,
+    "max_iterations": 250,
+    "tolerance": 1e-08,
+    "mirror_augmentation": true,
+    "class_balance": true,
+    "min_valid_frames": 5,
+    "min_motion_extent": 0.03
+  },
+  "independent_engine": {
+    "version": "independent-evidence-1",
+    "min_keypoint_confidence": 0.5,
+    "max_sampling_gap_factor": 1.5,
+    "max_display_interpolation_samples": 2,
+    "identity_switch_penalty": 0.08,
+    "identity_margin": 0.06,
+    "identity_close_distance": 0.08,
+    "motion_noise_floor_scale": 0.008,
+    "motion_transition_penalty": 1.25,
+    "min_motion_samples": 3,
+    "min_stable_samples": 3,
+    "min_hand_travel_scale": 0.12,
+    "min_foot_travel_scale": 0.06,
+    "min_body_travel_scale": 0.06
+  },
+  "cohort": {
+    "all_baseball_clips": 173,
+    "all_source_frames": 7561,
+    "matched_phase_clips": 170,
+    "training_manifest_clips": 113,
+    "development_validation_clips": 57,
+    "independent_test_clips": 0
+  },
+  "constraints": [
+    "Only source-frame event errors; capture FPS unknown",
+    "Raw model-inferred pose is model input; MAT pose is for localization audit only",
+    "No final-test or athlete-independent claim",
+    "Existing pilot and validation are development data",
+    "Physical contact, first foot contact and bat endpoint references unavailable",
+    "All observable validation labels stay in coverage/tolerance denominators"
+  ],
+  "baselines": [
+    "Existing production prediction on the same input",
+    "Train-median phase boundary/frame-count ratio"
+  ],
+  "artifact_policy": "No source media, MAT labels, pose caches or model weights in this repository change",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "execution_amendments": [
+    {
+      "recorded_on": "2026-12-15",
+      "reason": "Automatic approval review blocked ONNX Runtime default telemetry: unverified unnecessary outbound payload.",
+      "safer_alternative": "Set ORT_DISABLE_TELEMETRY=1 at process launch before any native ORT initialization; application bootstrap now defaults to opt-out.",
+      "completed_prior_segment_clips": 121,
+      "remaining_segment_clips": 49,
+      "numerical_configuration_changed": false,
+      "provenance": "Preserve both extraction fingerprints and per-clip records; do not relabel old caches as telemetry-disabled."
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "schema_version": "myswing.accuracy_independent_audit.v1",
+  "audit_date": "2026-12-15",
+  "audit_type": "Separate post-fit verification of a frozen run; not external third-party certification or an independent test dataset.",
+  "verdict": "No implementation leakage, source-frame comparison defect, normalization leakage, saved-model mismatch, or denominator defect found in the checks performed.",
+  "audit_actions": {
+    "model_refit": false,
+    "hyperparameter_tuning": false,
+    "model_or_report_mutation": false,
+    "saved_model_reload_and_inference": true,
+    "source_and_cache_review": true,
+    "manual_metric_recalculation": true,
+    "only_file_created_by_this_persistence_step": "experiments/accuracy_v1/independent_audit.json"
+  },
+  "artifact_identity": [
+    {
+      "name": "trained_model",
+      "location": "accuracy_model/phase_head.npz",
+      "location_scope": "local_execution_artifact",
+      "sha256": "1ff5837c731ba19cf17b1f99e29b4b42adb92c7a690323aac73c013a32d10a4d"
+    },
+    {
+      "name": "local_manifest",
+      "location": "penn_local/manifest.jsonl",
+      "location_scope": "local_execution_artifact",
+      "sha256": "0d1e2fade78e37c799436147755f5d0417413003a702bb3d055aaabafb991782"
+    },
+    {
+      "name": "predicted_pose_cache",
+      "location": "penn_complete/pose_cache.json",
+      "location_scope": "local_execution_artifact",
+      "sha256": "326e644d0b343568be2136c99530ba84218db13716125b4b9e1ec8b2968444d5"
+    },
+    {
+      "name": "full_training_report",
+      "location": "accuracy_results/temporal_report.full.json",
+      "location_scope": "local_execution_artifact",
+      "sha256": "9b97d03b7d187d65a26e435b06923fa208b44b4bee44ab4410d2f89158ef23a2"
+    },
+    {
+      "name": "full_service_comparison",
+      "location": "accuracy_results/engine_comparison.full.json",
+      "location_scope": "local_execution_artifact",
+      "sha256": "380df3564a9e6c4eaee6319e69a4ff0df397144b03f69b9781fd6460b308e3a0"
+    },
+    {
+      "name": "canonical_manifest",
+      "location": "datasets/penn_action_baseball/manifest.jsonl",
+      "location_scope": "repository_artifact",
+      "sha256": "d05e37adfda74bad575c8b9a29dd67825f774e912bb1cb3ea7ff8d9a68c48d2d"
+    },
+    {
+      "name": "packaged_training_report",
+      "location": "experiments/accuracy_v1/temporal_report.json",
+      "location_scope": "repository_artifact",
+      "sha256": "aa04c6585ee3ffc49c5b96da2f2b0703de78ec5b84d090cff1b296e7963bb0bf"
+    },
+    {
+      "name": "packaged_service_comparison",
+      "location": "experiments/accuracy_v1/engine_comparison.json",
+      "location_scope": "repository_artifact",
+      "sha256": "1dc256279eb6b305e196d04840e9afd828102e93fba713ecb3669dc0d02a97f4"
+    }
+  ],
+  "training_rows_sha256": "b90efa2cebe63b3a8cd9343b0ebd1f4ccdc3fa73c54cc8b53287003383119ad8",
+  "checks": {
+    "artifact_checksums": {
+      "passed": true,
+      "checked": [
+        "NPZ matches report model_sha256",
+        "local manifest matches training provenance",
+        "complete pose cache matches training provenance",
+        "serialized training rows match training provenance",
+        "loaded metadata equals full report metadata"
+      ]
+    },
+    "cohort": {
+      "passed": true,
+      "training_clips": 113,
+      "validation_clips": 57,
+      "matched_cache_clips": 170,
+      "training_exclusions": 0,
+      "evaluation_missing_clips": 0,
+      "training_ids_exactly_match_manifest": true,
+      "cross_split_known_id_or_content_identity_overlap": false,
+      "athlete_disjointness_established": false
+    },
+    "train_only_normalization": {
+      "passed": true,
+      "method": "Reconstructed original and reflected valid training features, equal per-clip weights, training class balancing, weighted mean and variance without fitting a model. Compared with saved NPZ arrays.",
+      "maximum_absolute_mean_difference": 0.0,
+      "maximum_absolute_scale_difference": 0.0,
+      "training_source_frames": 4885,
+      "training_valid_frames": 4858,
+      "training_augmented_valid_frames": 9716
+    },
+    "raw_feature_alignment": {
+      "passed": true,
+      "clips_checked": 170,
+      "failures": 0,
+      "checks": [
+        "pose_sequence equals raw_pose_sequence",
+        "actual analysis canvas dimensions agree",
+        "per-pose source_frame_indices agree with timeline mapping",
+        "cache media SHA agrees with manifest",
+        "verified capture FPS is absent, as expected",
+        "all clips are unmirrored in this cohort"
+      ],
+      "feature_input_review": "The feature constructor consumes predicted coordinates, confidence, observation/interpolation masks, canvas dimensions, and source-frame maps. It does not consume phase labels, MAT joint coordinates, clip ID, or explicit clip progress."
+    },
+    "source_integrity": {
+      "passed": true,
+      "actual_media_files_hashed": 170,
+      "actual_mat_files_hashed": 170,
+      "hash_mismatches": 0,
+      "local_phase_split_frame_and_label_hash_fields_equal_canonical_repository_manifest": true,
+      "upstream_npy_archive_independently_rederived": false
+    },
+    "cross_split_exact_jpeg_duplicates": {
+      "passed": true,
+      "original_jpeg_frames_hashed": 7440,
+      "clip_folders_missing": 0,
+      "identical_sha256_pairs_crossing_train_and_val": 0,
+      "scope": "Exact original JPEG byte identity only; not a visual near-duplicate, athlete, or source-session audit."
+    },
+    "saved_model_predictions": {
+      "passed": true,
+      "validation_clips": 57,
+      "events_per_clip": 2,
+      "event_dictionary_comparisons": 114,
+      "mismatches": 0,
+      "comparison_includes": [
+        "source_frame",
+        "analysis frame_index",
+        "sample_index",
+        "score",
+        "temporal_support",
+        "status",
+        "semantics"
+      ]
+    },
+    "service_predictions": {
+      "passed": true,
+      "validation_clips": 57,
+      "contact_boundary_mismatches": 0,
+      "both_event_dictionary_mismatches": 0,
+      "source_report": "engine_comparison.full.json"
+    },
+    "manual_event_and_segmentation_metrics": {
+      "passed": true,
+      "method": "Rejoined predictions to manifest by clip ID, subtracted original source-frame boundaries, and reconstructed phase labels over every labeled source frame. Missing phase predictions count as incorrect."
+    },
+    "packaged_report_alignment": {
+      "passed": true,
+      "training_fields_equal_full_report": [
+        "model_sha256",
+        "labels",
+        "predictions",
+        "evaluation",
+        "coarse_phase_segmentation",
+        "frame_ratio_baseline"
+      ],
+      "comparison_fields_equal_full_report": [
+        "labels",
+        "baseline_predictions",
+        "candidate_predictions",
+        "comparison"
+      ],
+      "note": "Packaged reports are documented projections and consequently have different file hashes from full local reports."
+    }
+  },
+  "recalculated_metrics": {
+    "backswing_end": {
+      "observable_labels": 57,
+      "returned": 57,
+      "signed_bias_frames": -0.7894736842105263,
+      "mae_frames": 1.9824561403508771,
+      "median_absolute_error_frames": 2.0,
+      "p90_absolute_error_frames": 3.0,
+      "within_tolerance_counts": {
+        "0": 12,
+        "1": 23,
+        "2": 44,
+        "3": 52,
+        "5": 53
+      },
+      "maximum_absolute_error_frames": 10
+    },
+    "contact_boundary": {
+      "observable_labels": 57,
+      "returned": 57,
+      "absolute_error_sum_frames": 42,
+      "signed_bias_frames": 0.03508771929824561,
+      "mae_frames": 0.7368421052631579,
+      "median_absolute_error_frames": 0.0,
+      "p90_absolute_error_frames": 1.3999999999999986,
+      "within_tolerance_counts": {
+        "0": 31,
+        "1": 51,
+        "2": 53,
+        "3": 54,
+        "5": 56
+      },
+      "maximum_absolute_error_frames": 6
+    },
+    "coarse_phase_segmentation": {
+      "correct_frames": 2400,
+      "all_labeled_frames": 2555,
+      "missing_frames_counted_incorrect": 4,
+      "accuracy_all_labeled": 0.9393346379647749
+    },
+    "same_returned_cohort_comparison": {
+      "all_observed_labels": 57,
+      "both_returned": 55,
+      "baseline_only_returned": 0,
+      "candidate_only_returned": 2,
+      "neither_returned": 0,
+      "paired_baseline_frame_error": {
+        "n": 55,
+        "signed_bias": -4.036363636363636,
+        "mae": 8.4,
+        "median_absolute_error": 6.0,
+        "p90_absolute_error": 18.200000000000003
+      },
+      "paired_candidate_frame_error": {
+        "n": 55,
+        "signed_bias": -0.07272727272727272,
+        "mae": 0.6545454545454545,
+        "median_absolute_error": 0.0,
+        "p90_absolute_error": 1.0
+      },
+      "paired_mean_absolute_error_delta_candidate_minus_baseline": -7.745454545454545,
+      "paired_improved": 53,
+      "paired_worsened": 1,
+      "paired_equal": 1,
+      "all_observed_tolerance_accuracy_delta": {
+        "1": 0.8421052631578947,
+        "2": 0.6842105263157895,
+        "3": 0.6491228070175439,
+        "5": 0.5263157894736842
+      }
+    },
+    "legacy_missing_predictions": [
+      "0229",
+      "0301"
+    ],
+    "all_observed_contact_within_one_frame": {
+      "denominator": 57,
+      "legacy_correct": 3,
+      "candidate_correct": 51
+    },
+    "train_only_frame_ratio_baseline_mae_frames": {
+      "backswing_end": 3.3508771929824563,
+      "contact_boundary": 2.5789473684210527
+    }
+  },
+  "recorded_fit_metadata": {
+    "source": "Recorded artifact/report values; fitting was not rerun or retimed during this audit.",
+    "fit_seconds": 3.265319909000027,
+    "optimization_iterations": 107,
+    "optimization_converged": true,
+    "feature_version": "body_relative_context.v3",
+    "feature_dimension": 665
+  },
+  "nonblocking_provenance_observation": {
+    "field": "model_metadata.provenance.pose_model_sha256",
+    "value": [],
+    "explanation": "Per-clip model hashes are stored inside extractor metadata rather than a top-level pose_model_sha256 field. Actual RTMPose and YOLOX identities remain present in cache_metadata.extractor.shared_model_sha256 and both original extraction-segment records. This is a presentation inconsistency, not missing model identity."
+  },
+  "limitations": [
+    "Validation is development-only and has been used in prior project investigation. These metrics do not establish independent generalization.",
+    "Athlete and source-session identities are unavailable. No exact JPEG duplication was found, but shared athletes, shared source sessions, similar backgrounds, and visual near-duplicates across splits remain unverified.",
+    "The original upstream phase-label NPY ZIP was not locally available for a fresh independent rederivation. The audit verified the current local manifest against the repository manifest and reviewed its zero-based boundary construction in the dataset builder.",
+    "The learned contact_boundary denotes a public coarse phase annotation, not verified physical bat-ball contact. These results do not validate foot plant, physical speed, bat endpoints, or other biomechanical events.",
+    "The ordered decoder assumes one complete three-phase swing. Non-swings, absent events, incomplete clips, and multiple swings were not validated in this cohort.",
+    "No explicit clip-progress or ground-truth landmark feature is used. Context availability near clip edges and whole-clip pose statistics can nevertheless reflect curated editing conventions; the frame-ratio comparator does not rule out every dataset shortcut.",
+    "Original capture FPS is unknown. All timing errors are in source frames; no millisecond accuracy is established.",
+    "Cross-cadence behavior remains unvalidated. Source-frame context offsets and derivative-gap masking may reduce feature availability when deployment preprocessing downsamples high-frame-rate video.",
+    "This verification is a separate check within the same engineering effort, not an external human or third-party audit."
+  ],
+  "recommendation": "Report a substantial improvement on this fixed development-only Penn coarse-boundary task. Keep the learned engine experimental and off by default; obtain an independently grouped, manually verified evaluation before a default switch or physical-contact accuracy claim."
+}
