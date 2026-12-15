@@ -99,7 +99,12 @@ def test_projection_handles_old_failure_payloads_and_malformed_optional_fields()
         "reason_code": "private-error-code", "events": raw["learned_phase_analysis"]["events"],
     }
     projected = public_accuracy_analysis(raw)
-    assert "analysis_scope" not in projected
+    assert projected["analysis_scope"] == {
+        "status": "full_clip_unconfirmed",
+        "isolation_applied": False,
+        "learned_eligible": False,
+        "reason_code": "single_swing_scope_unconfirmed",
+    }
     assert "score" not in projected["events"]["peak_hand_speed"]
     assert projected["learned_phase_analysis"]["events"] == {}
     assert_no_research_details(projected)
@@ -127,6 +132,12 @@ def _single_candidate_window():
         "selected_impact_frame": 3,
         "candidates": [{"start_frame": 1, "end_frame": 4, "peak_frame": 3}],
     }
+
+
+def _assert_scope_round_trip(projected, window):
+    serialized = AccuracyAnalysisResponse.model_validate(projected).model_dump(mode="json")
+    assert public_accuracy_analysis(serialized) == projected
+    assert public_accuracy_analysis(serialized, swing_window=window) == projected
 
 
 async def _report_accuracy_payload(phases_data):
@@ -336,6 +347,115 @@ def test_legacy_positive_scope_survives_projection_without_inventing_source_boun
     assert public_accuracy_analysis(serialized) == projected
 
 
+@pytest.mark.parametrize(("timeline", "eligible"), [
+    ({"source_frame_indices": [4, 6, 9, 13, 18, 24]}, True),
+    ({"source_frame_indices": (4, 6, 9, 13, 18, 24)}, True),
+    ({"source_frame_indices": [4, 6, 9, 13, 18]}, False),
+    ({"source_frame_indices": [4, 6, 9, 13, 18, True]}, False),
+    ({"source_frame_indices": [4, 6, 9, 13, 18, 24.0]}, False),
+    ({"source_frame_indices": [4, 6, 9, 13, 18, -1]}, False),
+    ({"source_frame_indices": {}}, False),
+    ({"source_frame_indices": []}, False),
+    ({}, False),
+    (None, False),
+    ([], False),
+])
+def test_legacy_recovery_uses_the_analysis_frame_count_from_a_valid_timeline(timeline, eligible):
+    window = _single_candidate_window()
+    raw = dict(_legacy_research_result(), timeline=timeline)
+    projected = public_accuracy_analysis(raw, swing_window=window)
+    assert projected["status"] == "completed"
+    assert projected["events"]["peak_hand_speed"]["source_frame"] == 0
+    learned = projected["learned_phase_analysis"]
+    scope = projected["analysis_scope"]
+    assert scope["learned_eligible"] is eligible
+    if eligible:
+        assert scope["status"] == "full_clip_single_candidate"
+        assert scope.get("source_frame_start") is None
+        assert learned["status"] == "completed"
+        assert learned["events"]["contact_boundary"]["source_frame"] == 4
+    else:
+        assert scope["status"] == "full_clip_unconfirmed"
+        assert scope["reason_code"] == learned["reason_code"] == "single_swing_scope_unconfirmed"
+        assert learned["status"] == "unavailable"
+        assert learned["events"] == {}
+    _assert_scope_round_trip(projected, window)
+
+
+@pytest.mark.parametrize(("scope_patch", "window_patch", "eligible"), [
+    ({"status": "full_clip_declared_single_swing", "candidate_count": None}, {}, True),
+    ({"candidate_count": None}, {}, True),
+    ({"candidate_count": 0}, {}, False),
+    ({"candidate_count": 2}, {}, False),
+    ({"status": "full_clip_declared_single_swing", "candidate_count": 2}, {}, False),
+    ({"status": "full_clip_unconfirmed"}, {}, False),
+    ({"isolation_applied": None}, {}, False),
+    ({"isolation_applied": 0}, {}, False),
+    ({}, {"multiple_swing_detected": True}, False),
+    ({}, {"candidate_count": 2}, False),
+    ({}, {"candidates": [{}, {}]}, False),
+    ({}, {"candidates": ({}, {})}, False),
+])
+def test_persisted_scope_cannot_override_conflicting_evidence(scope_patch, window_patch, eligible):
+    raw = research_result()
+    raw["analysis_scope"].update(scope_patch)
+    window = dict(_single_candidate_window(), **window_patch)
+    projected = public_accuracy_analysis(raw, swing_window=window)
+    assert projected["status"] == "completed"
+    assert projected["events"]["peak_hand_speed"]["source_frame"] == 0
+    scope = projected["analysis_scope"]
+    learned = projected["learned_phase_analysis"]
+    assert scope["status"] == raw["analysis_scope"]["status"]
+    assert scope["learned_eligible"] is eligible
+    if eligible:
+        assert learned["status"] == "completed"
+        assert learned["events"]["contact_boundary"]["source_frame"] == 4
+    else:
+        assert scope["reason_code"] == learned["reason_code"] == "single_swing_scope_unconfirmed"
+        assert learned["status"] == "unavailable"
+        assert learned["events"] == {}
+    _assert_scope_round_trip(projected, window)
+
+
+@pytest.mark.parametrize(("scope_bounds", "window_bounds", "matches"), [
+    ((0, 5), (0, 5), True),
+    ((5, 5), (5, 5), True),
+    ((4, 5), (0, None), False),
+    ((4, 5), (None, 5), False),
+    ((4, 5), (4, 6), False),
+    ((5, 4), (5, 4), False),
+    ((-1, 5), (-1, 5), False),
+    ((0, 5), (False, 5), False),
+    ((0, 5), (0, 5.0), False),
+    ((False, 5), (0, 5), False),
+    ((0, 5.0), (0, 5), False),
+    ((0, None), (0, 5), False),
+])
+def test_isolated_scope_requires_matching_integer_bounds(scope_bounds, window_bounds, matches):
+    raw = research_result()
+    raw["analysis_scope"].update(
+        status="isolated_single_candidate", isolation_applied=True,
+        analysis_frame_start=scope_bounds[0], analysis_frame_end=scope_bounds[1],
+    )
+    window = {
+        "isolation_applied": True, "start_frame": window_bounds[0], "end_frame": window_bounds[1],
+    }
+    projected = public_accuracy_analysis(raw, swing_window=window)
+    if matches:
+        assert projected["status"] == "completed"
+        assert projected["events"]["peak_hand_speed"]["source_frame"] == 0
+        reason = "complete_swing_scope_unconfirmed"
+        assert projected["analysis_scope"]["reason_code"] == reason
+        assert projected["learned_phase_analysis"]["reason_code"] == reason
+        assert projected["learned_phase_analysis"]["events"] == {}
+    else:
+        assert projected["status"] == "unavailable"
+        assert projected["reason_code"] == "single_swing_scope_unconfirmed"
+        assert projected["events"] == {}
+        assert "learned_phase_analysis" not in projected
+    _assert_scope_round_trip(projected, window)
+
+
 @pytest.mark.parametrize("scope", [
     {"status": "full_clip_unconfirmed", "isolation_applied": False, "learned_eligible": False},
     {"status": "isolated_single_candidate", "isolation_applied": True, "learned_eligible": True},
@@ -354,6 +474,31 @@ def test_legacy_candidate_recovery_never_overrides_existing_scope_blockers(scope
         "complete_swing_scope_unconfirmed"
         if scope["isolation_applied"] else "single_swing_scope_unconfirmed"
     )
+
+
+@pytest.mark.parametrize("scope", [[], False, {}, {"status": "unknown"}, {"status": ["malformed"]}])
+@pytest.mark.parametrize("isolated", [False, True])
+def test_malformed_scope_stays_explicitly_withheld(scope, isolated):
+    raw = dict(research_result(), analysis_scope=scope)
+    window = dict(_single_candidate_window(), isolation_applied=isolated)
+    projected = public_accuracy_analysis(raw, swing_window=window)
+    reason = "complete_swing_scope_unconfirmed" if isolated else "single_swing_scope_unconfirmed"
+    assert projected["analysis_scope"] == {
+        "status": "isolated_window_unconfirmed" if isolated else "full_clip_unconfirmed",
+        "isolation_applied": isolated,
+        "learned_eligible": False,
+        "reason_code": reason,
+    }
+    if isolated:
+        assert projected["status"] == "unavailable"
+        assert projected["events"] == {}
+    else:
+        assert projected["status"] == "completed"
+        assert projected["events"]["peak_hand_speed"]["source_frame"] == 0
+        assert projected["learned_phase_analysis"]["status"] == "unavailable"
+        assert projected["learned_phase_analysis"]["events"] == {}
+        assert projected["learned_phase_analysis"]["reason_code"] == reason
+    _assert_scope_round_trip(projected, window)
 
 
 @pytest.mark.asyncio
@@ -398,4 +543,78 @@ async def test_report_endpoint_recovers_supported_legacy_scope_and_model_identit
     assert again["learned_phase_analysis"]["status"] == "completed"
     assert again["learned_phase_analysis"]["events"]["contact_boundary"]["source_frame"] == 4
     assert again["learned_phase_analysis"]["model"]["sha256"] == "a" * 64
+    assert_no_research_details(payload)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("case", "status", "learned_status", "scope_status"), [
+    ("ok", "completed", "completed", "full_clip_single_candidate"),
+    ("missing", "completed", "unavailable", None),
+    ("isolated", "unavailable", None, None),
+    ("multi", "completed", "unavailable", None),
+    ("far", "completed", "unavailable", "full_clip_unconfirmed"),
+    ("partial", "completed", "unavailable", None),
+    ("invalid", "completed", "unavailable", "full_clip_unconfirmed"),
+    ("conflict", "completed", "unavailable", "full_clip_single_candidate"),
+    ("unknown", "completed", "unavailable", "full_clip_unconfirmed"),
+    ("badbounds", "unavailable", None, None),
+], ids=[
+    "ok", "missing", "isolated", "multi", "far", "partial",
+    "invalid", "conflict", "unknown", "badbounds",
+])
+async def test_report_round_trip_covers_r3_cases(case, status, learned_status, scope_status):
+    single = _single_candidate_window()
+    multi = dict(single, candidate_count=2, multiple_swing_detected=True, candidates=[
+        {"start_frame": index, "end_frame": index + 1, "peak_frame": index} for index in (0, 4)
+    ])
+    far = dict(single, end_frame=12, selected_impact_frame=10, candidates=[
+        {"start_frame": 9, "end_frame": 11, "peak_frame": 10},
+    ])
+    stored_scope = {
+        "status": "full_clip_single_candidate", "isolation_applied": False,
+        "learned_eligible": True, "candidate_count": 1,
+    }
+    cases = {
+        "ok": (single, None),
+        "missing": (None, None),
+        "isolated": (dict(single, isolation_applied=True), None),
+        "multi": (multi, None),
+        "far": (far, None),
+        "partial": (dict(single, start_frame=2), None),
+        "invalid": (single, {"status": "invalid"}),
+        "conflict": (multi, stored_scope),
+        "unknown": (None, dict(stored_scope, status="full_clip_unconfirmed", candidate_count=2)),
+        "badbounds": (dict(single, isolation_applied=True, end_frame=None), {
+            "status": "isolated_single_candidate", "isolation_applied": True,
+            "analysis_frame_start": 4, "analysis_frame_end": 5,
+        }),
+    }
+    window, scope = cases[case]
+    raw = dict(_legacy_research_result(), analysis_scope=scope)
+    raw["timeline"] = {"source_frame_indices": list(range(6))}
+    projected = public_accuracy_analysis(raw, swing_window=window)
+    payload = await _report_accuracy_payload({"accuracy_analysis": raw, "swing_window": window})
+    assert payload == AccuracyAnalysisResponse.model_validate(projected).model_dump(mode="json")
+    assert public_accuracy_analysis(payload) == projected
+    assert public_accuracy_analysis(payload, swing_window=window) == projected
+    assert payload["status"] == status
+    if status == "completed":
+        assert payload["events"]["peak_hand_speed"]["source_frame"] == 0
+    else:
+        assert payload["events"] == {}
+    if scope_status is None:
+        assert payload["analysis_scope"] is None
+    else:
+        assert payload["analysis_scope"]["status"] == scope_status
+        assert payload["analysis_scope"]["learned_eligible"] is (learned_status == "completed")
+    learned = payload["learned_phase_analysis"]
+    if learned_status is None:
+        assert learned is None
+    else:
+        assert learned["status"] == learned_status
+        if learned_status == "completed":
+            assert learned["events"]["contact_boundary"]["source_frame"] == 4
+        else:
+            assert learned["events"] == {}
+            assert learned["reason_code"] == "single_swing_scope_unconfirmed"
     assert_no_research_details(payload)

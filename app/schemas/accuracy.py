@@ -174,16 +174,29 @@ def _scope_matches_isolated_window(
 ) -> bool:
     if not isinstance(scope, Mapping) or scope.get("isolation_applied") is not True:
         return False
-    start, end = swing_window.get("start_frame"), swing_window.get("end_frame")
-    if _index(start) is not None and _index(end) is not None:
-        return (
-            scope.get("analysis_frame_start") == start
-            and scope.get("analysis_frame_end") == end
-        )
-    return True
+    start, end = (_index(swing_window.get(key)) for key in ("start_frame", "end_frame"))
+    return (
+        start is not None and end is not None and start <= end
+        and _index(scope.get("analysis_frame_start")) == start
+        and _index(scope.get("analysis_frame_end")) == end
+    )
 
 
-def _legacy_window_confirms_single_swing(window: Mapping[str, Any] | None) -> bool:
+def _window_has_multiple_candidates(window: Mapping[str, Any] | None) -> bool:
+    if not isinstance(window, Mapping):
+        return False
+    count = window.get("candidate_count")
+    candidates = window.get("candidates")
+    return (
+        window.get("multiple_swing_detected") is True
+        or (isinstance(count, (int, float)) and count > 1)
+        or (isinstance(candidates, (list, tuple)) and len(candidates) > 1)
+    )
+
+
+def _legacy_window_confirms_single_swing(
+    window: Mapping[str, Any] | None, *, report: Mapping[str, Any] | None = None
+) -> bool:
     """Recover positive candidate evidence from reports predating analysis_scope.
 
     Missing multiplicity flags are not evidence of a single swing. The legacy
@@ -214,6 +227,15 @@ def _legacy_window_confirms_single_swing(window: Mapping[str, Any] | None) -> bo
     )
     if any(value is None for value in (start, end, anchor, first, last, peak)):
         return False
+    if report is not None and "timeline" in report:
+        timeline = report["timeline"]
+        frames = timeline.get("source_frame_indices") if isinstance(timeline, dict) else None
+        if (
+            not isinstance(frames, (list, tuple))
+            or end >= len(frames)
+            or any(_index(frame) is None for frame in frames)
+        ):
+            return False
     return start <= first <= peak <= last <= end and first <= anchor <= last
 
 
@@ -243,20 +265,36 @@ def public_accuracy_analysis(
     version = engine.get("version") if isinstance(engine, dict) else value.get("engine_version")
     if version == "0.1.0":
         output["engine_version"] = version
+    window_isolated = (
+        isinstance(swing_window, Mapping) and swing_window.get("isolation_applied") is True
+    )
     scope = value.get("analysis_scope")
+    withheld_scope = None
     if (
         isinstance(scope, dict)
         and isinstance(scope.get("status"), str)
         and scope["status"] in SCOPE_STATUSES
     ):
         isolation_applied = scope.get("isolation_applied") is True
-        learned_eligible = False if isolation_applied else scope.get("learned_eligible") is True
         selected = {
             key: _index(scope.get(key)) for key in (
                 "analysis_frame_start", "analysis_frame_end", "source_frame_start",
                 "source_frame_end", "candidate_count",
             )
         }
+        count = selected["candidate_count"]
+        count_is_consistent = (
+            scope.get("candidate_count") is None
+            or count == 1
+            or (count == 0 and scope["status"] == "full_clip_declared_single_swing")
+        )
+        learned_eligible = (
+            scope.get("learned_eligible") is True
+            and scope.get("isolation_applied") is False
+            and scope["status"] in {"full_clip_single_candidate", "full_clip_declared_single_swing"}
+            and count_is_consistent
+            and not _window_has_multiple_candidates(swing_window)
+        )
         selected.update(
             status=scope["status"], isolation_applied=isolation_applied,
             learned_eligible=learned_eligible,
@@ -267,7 +305,7 @@ def public_accuracy_analysis(
                 else "single_swing_scope_unconfirmed"
             )
         output["analysis_scope"] = selected
-    elif scope is None and _legacy_window_confirms_single_swing(swing_window):
+    elif scope is None and _legacy_window_confirms_single_swing(swing_window, report=value):
         # Carry the recovered assurance into the public DTO so serialization and
         # a second projection without the legacy window preserve its meaning.
         # The legacy window's analysis bounds cannot identify source coordinates.
@@ -277,15 +315,29 @@ def public_accuracy_analysis(
             "isolation_applied": False,
             "learned_eligible": True,
         }
-    window_isolated = (
-        isinstance(swing_window, Mapping) and swing_window.get("isolation_applied") is True
-    )
+    elif scope is not None or (
+        "timeline" in value and _legacy_window_confirms_single_swing(swing_window)
+    ):
+        # A malformed scope or rejected timeline must survive DTO serialization,
+        # which drops the timeline and would otherwise permit legacy recovery.
+        withheld_scope = {
+            "status": "isolated_window_unconfirmed" if window_isolated else "full_clip_unconfirmed",
+            "isolation_applied": window_isolated,
+            "learned_eligible": False,
+            "reason_code": (
+                "complete_swing_scope_unconfirmed" if window_isolated
+                else "single_swing_scope_unconfirmed"
+            ),
+        }
+        output["analysis_scope"] = withheld_scope
     if completed and window_isolated and not _scope_matches_isolated_window(
         output.get("analysis_scope"), swing_window
     ):
-        return AccuracyAnalysisResponse(
-            status="unavailable", reason_code="single_swing_scope_unconfirmed"
-        ).model_dump(mode="json", exclude_none=True)
+        return AccuracyAnalysisResponse.model_validate({
+            "status": "unavailable",
+            "reason_code": "single_swing_scope_unconfirmed",
+            "analysis_scope": withheld_scope,
+        }).model_dump(mode="json", exclude_none=True)
     learned = value.get("learned_phase_analysis")
     if isinstance(learned, dict):
         projected_scope = output.get("analysis_scope")
