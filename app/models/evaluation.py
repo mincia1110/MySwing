@@ -21,10 +21,10 @@ class MetricEvaluation:
 
 @dataclass
 class WeightTransferResult:
-    """Weight transfer timing analysis result (Requirement 7.4)."""
+    """Weight transfer timing in milliseconds, with None for unavailable intervals."""
 
-    stride_to_foot_plant_ms: float
-    foot_plant_to_hip_rotation_ms: float
+    stride_to_foot_plant_ms: float | None = None
+    foot_plant_to_hip_rotation_ms: float | None = None
 
 
 @dataclass

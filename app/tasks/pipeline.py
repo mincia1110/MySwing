@@ -364,6 +364,7 @@ def _deserialize_pose_sequence(data: list[dict]) -> list:
             Keypoint(
                 x=kp["x"], y=kp["y"], z=kp["z"],
                 confidence=kp["confidence"], name=kp["name"],
+                is_interpolated=kp.get("is_interpolated", False),
             )
             for kp in item.get("keypoints", [])
         ]
@@ -2218,6 +2219,7 @@ def _run_swing_evaluation(
             LaunchAngleResult,
             RotationResult,
         )
+        from app.models.evaluation import WeightTransferResult
         from app.pipeline.report_generator import DrillRecommender
         from app.pipeline.swing_evaluator import (
             ImprovementRanker,
@@ -2294,7 +2296,7 @@ def _run_swing_evaluation(
 
         # Weight transfer analysis
         pose_sequence_data = pose_result.get("pose_sequence", [])
-        weight_transfer_result = {}
+        weight_transfer_result = WeightTransferResult()
         if pose_sequence_data:
             from app.models.swing import SwingPhaseResult as SwingPhaseResultModel
 
@@ -2320,10 +2322,9 @@ def _run_swing_evaluation(
                 except (ValueError, TypeError):
                     pass
 
-            wt_result = wt_analyzer.analyze_weight_transfer(
+            weight_transfer_result = wt_analyzer.analyze_weight_transfer(
                 pose_sequence, spr, fps, batting_direction=batting_direction
             )
-            weight_transfer_result = _serialize_dataclass(wt_result)
 
         # Rank improvements
         ranker = ImprovementRanker()
@@ -2339,7 +2340,7 @@ def _run_swing_evaluation(
             "improvements": _serialize_dataclass(improvements),
             "drill_recommendations": _serialize_dataclass(drill_recommendations),
             "principles_evaluation": principles_evaluation,
-            "weight_transfer": weight_transfer_result,
+            "weight_transfer": _serialize_dataclass(weight_transfer_result),
             "status": "completed",
         }
 

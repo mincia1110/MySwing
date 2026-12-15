@@ -4,6 +4,8 @@ Tests for Task 10.2: ModernPrinciplesEvaluator, WeightTransferAnalyzer,
 and BatPathFlatnessEvaluator classes.
 """
 
+import json
+
 import pytest
 
 from app.models.bat import BatDetectionResult, BatTrajectory
@@ -16,6 +18,7 @@ from app.models.enums import SwingPhase
 from app.models.evaluation import WeightTransferResult
 from app.models.pose import Keypoint, PoseResult
 from app.models.swing import SwingPhaseResult
+from app.pipeline.pose_tracker import PoseTracker
 from app.pipeline.swing_evaluator import (
     BatPathFlatnessEvaluator,
     ModernPrinciplesEvaluator,
@@ -403,7 +406,7 @@ class TestWeightTransferAnalyzer:
                 keypoints.append(_make_keypoint("left_ankle", 0.3, y_val))
             elif i <= 21:
                 # Foot moving forward and down
-                y_val = 0.82 + (i - 15) * 0.015
+                y_val = 0.82 + (i - 15) * (0.9 - 0.82) / (22 - 15)
                 keypoints.append(_make_keypoint("left_ankle", 0.3, y_val))
             else:
                 # Foot planted (stable y)
@@ -413,10 +416,9 @@ class TestWeightTransferAnalyzer:
 
         # Rotation phase: hip rotation starts at frame 27
         for i in range(26, 41):
-            hip_angle_offset = 0.0 if i < 27 else (i - 27) * 0.01
             keypoints = [
-                _make_keypoint("left_hip", 0.4 + hip_angle_offset, 0.5),
-                _make_keypoint("right_hip", 0.6 - hip_angle_offset, 0.5),
+                _make_keypoint("left_hip", 0.4, 0.5),
+                _make_keypoint("right_hip", 0.6, 0.5 if i < 27 else 0.52),
                 _make_keypoint("left_ankle", 0.3, 0.9),
             ]
             pose_sequence.append(_make_pose(i, keypoints))
@@ -436,19 +438,19 @@ class TestWeightTransferAnalyzer:
         )
 
         assert isinstance(result, WeightTransferResult)
-        assert result.stride_to_foot_plant_ms >= 0.0
-        assert result.foot_plant_to_hip_rotation_ms >= 0.0
-        # The stride to foot plant should be positive (foot plant after stride)
-        assert result.stride_to_foot_plant_ms > 0.0
+        assert result.stride_to_foot_plant_ms == pytest.approx((22 - 12) / fps * 1000)
+        assert result.foot_plant_to_hip_rotation_ms == pytest.approx((27 - 22) / fps * 1000)
 
     def test_left_handed_batter_uses_right_ankle_as_front_foot(self):
         """Left-handed weight transfer timing should track the right ankle."""
         fps = 60.0
         pose_sequence = []
+        right_stride = dict(enumerate((0.88, 0.86, 0.84, 0.86, 0.88), start=12))
+        left_stride = {20: 0.87, 21: 0.84}
 
         for i in range(10, 26):
-            right_y = 0.9 if i <= 11 else 0.82
-            left_y = 0.9 if i <= 19 else 0.82
+            right_y = right_stride.get(i, 0.9)
+            left_y = left_stride.get(i, 0.9)
             pose_sequence.append(
                 _make_pose(
                     i,
@@ -492,14 +494,17 @@ class TestWeightTransferAnalyzer:
             pose_sequence, swing_phases, fps, batting_direction="right"
         )
 
-        assert left_result.stride_to_foot_plant_ms > right_result.stride_to_foot_plant_ms
+        assert left_result.stride_to_foot_plant_ms == pytest.approx((17 - 12) / fps * 1000)
+        assert right_result.stride_to_foot_plant_ms == pytest.approx((22 - 20) / fps * 1000)
+        assert left_result.foot_plant_to_hip_rotation_ms == pytest.approx((25 - 17) / fps * 1000)
+        assert right_result.foot_plant_to_hip_rotation_ms == pytest.approx((25 - 22) / fps * 1000)
 
     def test_weight_transfer_with_missing_phases(self):
-        """Test that missing phases return zero timing."""
+        """Missing rotation leaves the stride-to-plant interval available."""
         fps = 60.0
         pose_sequence = [
-            _make_pose(0, [_make_keypoint("left_ankle", 0.3, 0.9)]),
-            _make_pose(1, [_make_keypoint("left_ankle", 0.3, 0.9)]),
+            _make_pose(i, [_make_keypoint("left_ankle", 0.3, y)])
+            for i, y in enumerate((0.9, 0.82, 0.9, 0.9, 0.9))
         ]
 
         # Missing rotation phase
@@ -514,8 +519,110 @@ class TestWeightTransferAnalyzer:
             pose_sequence, swing_phases, fps
         )
 
-        assert result.stride_to_foot_plant_ms == 0.0
-        assert result.foot_plant_to_hip_rotation_ms == 0.0
+        assert result.stride_to_foot_plant_ms == pytest.approx(1000 / fps)
+        assert result.foot_plant_to_hip_rotation_ms is None
+
+    @pytest.mark.parametrize(
+        "samples",
+        [
+            [(0, 0.9), (1, 0.9), (2, 0.9), (3, 0.9)],
+            [(0, 0.7), (1, 0.8)],
+            [(0, 0.7), (1, 0.8), (2, 0.8)],
+            [(0, 0.9), (1, 0.8), (2, 0.85), (3, 0.9)],
+            [(0, 0.8), (1, 0.7), (2, 0.7), (3, 0.7)],
+            [(0, 0.8), (1, 0.9), (2, 0.8), (3, 0.8), (4, 0.8)],
+            [(0, 0.7), (1, 0.8), (2, None), (3, 0.8), (4, 0.8), (5, 0.8)],
+            [(0, 0.7), (1, 0.8), (3, 0.8), (4, 0.8), (5, 0.8)],
+            [(0, 0.7), (1, 0.8), (2, float("nan")), (3, 0.8), (4, 0.8), (5, 0.8)],
+        ],
+        ids=[
+            "stationary", "too-short", "one-stable-interval", "still-moving",
+            "lift-and-hold", "lift-interrupts-descent",
+            "missing-ankle", "missing-frame", "non-finite-ankle",
+        ],
+    )
+    def test_foot_plant_requires_contiguous_motion_and_stability(self, samples):
+        poses = [
+            _make_pose(i, [] if y is None else [_make_keypoint("left_ankle", 0.3, y)])
+            for i, y in samples
+        ]
+        phases = SwingPhaseResult(phases={SwingPhase.STRIDE: (0, 5), SwingPhase.ROTATION: (5, 8)})
+
+        result = self.analyzer.analyze_weight_transfer(poses, phases, fps=60)
+
+        assert result == WeightTransferResult(None, None)
+
+    def test_foot_plant_skips_raised_pause_and_returns_first_stable_landing_frame(self):
+        poses = [
+            _make_pose(i, [_make_keypoint("left_ankle", 0.3, y)])
+            for i, y in enumerate((0.8, 0.7, 0.7, 0.7, 0.8, 0.8, 0.8))
+        ]
+
+        assert self.analyzer._detect_foot_plant(poses, (0, 6), "left_ankle") == 4
+
+    def test_new_motion_after_gap_can_support_plant(self):
+        poses = [
+            _make_pose(i, [_make_keypoint("left_ankle", 0.3, y)])
+            for i, y in [(0, 0.7), (1, 0.8), (4, 0.8), (5, 0.9), (6, 0.9), (7, 0.9)]
+        ]
+
+        assert self.analyzer._detect_foot_plant(poses[::-1], (0, 7), "left_ankle") == 5
+
+    @pytest.mark.parametrize("fps", [0, -60, float("nan"), float("inf")])
+    def test_unknown_timing_with_unusable_fps(self, fps):
+        poses = [
+            _make_pose(i, [_make_keypoint("left_ankle", 0.3, y)])
+            for i, y in enumerate((0.7, 0.8, 0.8, 0.8))
+        ]
+        phases = SwingPhaseResult(phases={SwingPhase.STRIDE: (0, 3), SwingPhase.ROTATION: (3, 5)})
+
+        assert self.analyzer.analyze_weight_transfer(poses, phases, fps) == WeightTransferResult()
+
+    @pytest.mark.parametrize("confidence", [None, 0.3, 0.9], ids=["no-pose", "recovered", "legacy"])
+    def test_evaluation_serializes_unknown_timing_and_preserves_zero(self, confidence):
+        from app.tasks import pipeline
+
+        pose_data = []
+        detected = confidence == 0.9
+        if confidence is not None:
+            poses = [
+                _make_pose(
+                    i,
+                    [
+                        _make_keypoint("left_ankle", 0.3, y, confidence if i == 3 else 0.9),
+                        _make_keypoint("left_hip", 0.4, 0.5),
+                        _make_keypoint("right_hip", 0.6, 0.5 if i < 2 else 0.52),
+                    ],
+                )
+                for i, y in enumerate((0.9, 0.8, 0.9, 0.9, 0.9, 0.9))
+            ]
+            if not detected:
+                untracked = pipeline._serialize_dataclass(poses)
+                untracked_result = pipeline._run_swing_evaluation(
+                    "analysis-id", {}, {}, {"pose_sequence": untracked},
+                    {"phases": {"stride": [0, 5], "rotation": [0, 5]}}, None, 60,
+                )
+                assert untracked_result["weight_transfer"]["stride_to_foot_plant_ms"] is None
+                poses = PoseTracker(recover_low_confidence=True).track_across_frames(poses)
+                ankle = next(kp for kp in poses[3].keypoints if kp.name == "left_ankle")
+                assert ankle.is_interpolated and ankle.confidence >= 0.5
+            pose_data = pipeline._serialize_dataclass(poses)
+            if detected:
+                for pose in pose_data:
+                    for keypoint in pose["keypoints"]:
+                        del keypoint["is_interpolated"]
+
+        result = pipeline._run_swing_evaluation(
+            "analysis-id", {}, {}, {"pose_sequence": pose_data},
+            {"phases": {"stride": [0, 5], "rotation": [0, 5]}}, None, 60,
+        )
+
+        assert result["status"] == "completed"
+        timings = json.loads(json.dumps(result["weight_transfer"]))
+        assert timings == {
+            "stride_to_foot_plant_ms": pytest.approx(1000 / 60) if detected else None,
+            "foot_plant_to_hip_rotation_ms": 0.0 if detected else None,
+        }
 
 
 # --- BatPathFlatnessEvaluator Tests ---

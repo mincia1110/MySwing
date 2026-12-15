@@ -419,6 +419,7 @@ class PoseTracker:
                             confidence=confidence_decay
                             * min(prev_kp.confidence, next_kp.confidence),
                             name=name,
+                            is_interpolated=True,
                         )
                     )
 

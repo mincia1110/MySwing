@@ -602,46 +602,32 @@ class WeightTransferAnalyzer:
 
         Returns:
             WeightTransferResult with stride_to_foot_plant_ms and
-            foot_plant_to_hip_rotation_ms timing values.
+            foot_plant_to_hip_rotation_ms timing values, or None for unavailable intervals.
         """
-        if fps <= 0 or len(pose_sequence) < 2:
-            return WeightTransferResult(
-                stride_to_foot_plant_ms=0.0,
-                foot_plant_to_hip_rotation_ms=0.0,
-            )
+        if not math.isfinite(fps) or fps <= 0 or len(pose_sequence) < 2:
+            return WeightTransferResult()
 
-        # Get stride and rotation phase boundaries
         stride_phase = swing_phases.phases.get(SwingPhase.STRIDE)
-        rotation_phase = swing_phases.phases.get(SwingPhase.ROTATION)
-
-        if stride_phase is None or rotation_phase is None:
-            return WeightTransferResult(
-                stride_to_foot_plant_ms=0.0,
-                foot_plant_to_hip_rotation_ms=0.0,
-            )
+        if stride_phase is None:
+            return WeightTransferResult()
 
         front_ankle = self._front_ankle_name(batting_direction)
+        foot_plant = self._detect_foot_plant(pose_sequence, stride_phase, front_ankle)
+        if foot_plant is None:
+            return WeightTransferResult()
 
-        # Detect key events
         stride_initiation = self._detect_stride_initiation(
             pose_sequence, stride_phase, front_ankle
         )
-        foot_plant = self._detect_foot_plant(pose_sequence, stride_phase, front_ankle)
-        hip_rotation_onset = self._detect_hip_rotation_onset(
-            pose_sequence, rotation_phase
-        )
-
-        # Calculate timing
-        stride_to_foot_plant_ms = (
-            (foot_plant - stride_initiation) / fps * 1000.0
-        )
-        foot_plant_to_hip_rotation_ms = (
-            (hip_rotation_onset - foot_plant) / fps * 1000.0
-        )
+        rotation_phase = swing_phases.phases.get(SwingPhase.ROTATION)
+        foot_plant_to_hip_rotation_ms = None
+        if rotation_phase is not None:
+            hip_rotation_onset = self._detect_hip_rotation_onset(pose_sequence, rotation_phase)
+            foot_plant_to_hip_rotation_ms = max(0.0, (hip_rotation_onset - foot_plant) / fps * 1000)
 
         return WeightTransferResult(
-            stride_to_foot_plant_ms=max(0.0, stride_to_foot_plant_ms),
-            foot_plant_to_hip_rotation_ms=max(0.0, foot_plant_to_hip_rotation_ms),
+            stride_to_foot_plant_ms=max(0.0, (foot_plant - stride_initiation) / fps * 1000),
+            foot_plant_to_hip_rotation_ms=foot_plant_to_hip_rotation_ms,
         )
 
     def _detect_stride_initiation(
@@ -694,47 +680,40 @@ class WeightTransferAnalyzer:
         pose_sequence: List[PoseResult],
         stride_phase: tuple[int, int],
         front_ankle_name: str,
-    ) -> int:
-        """Detect the frame where the front foot stabilizes (foot plant).
-
-        The foot plant is detected by finding the frame where the front
-        foot's vertical velocity approaches zero after the stride
-        (y-coordinate stops changing significantly).
-
-        Args:
-            pose_sequence: List of PoseResult.
-            stride_phase: Tuple of (start_frame, end_frame) for stride phase.
-            front_ankle_name: Keypoint name for the batter's front ankle.
-
-        Returns:
-            Frame index of foot plant.
-        """
+    ) -> int | None:
+        """Return the first frame of ankle stability after an observed descent."""
         start_frame, end_frame = stride_phase
-
-        # Filter poses within stride phase
         stride_poses = sorted(
             [p for p in pose_sequence if start_frame <= p.frame_index <= end_frame],
             key=lambda p: p.frame_index,
         )
-
-        if len(stride_poses) < 3:
-            return end_frame
-
-        # Look for front foot stabilization (velocity near zero after movement)
-        # Search from the end of stride phase backward
         stability_threshold = 0.003  # Minimal y-change indicates stability
+        previous_frame = -1
+        previous_y = None
+        stable_start = None
+        stable_intervals = 0
+        for pose in stride_poses:
+            ankle = self._find_keypoint(pose, front_ankle_name)
+            y = (
+                ankle.y
+                if ankle is not None and not ankle.is_interpolated and math.isfinite(ankle.y)
+                else None
+            )
+            if y is None or previous_y is None or pose.frame_index != previous_frame + 1:
+                stable_start = None
+                stable_intervals = 0
+            elif abs(y - previous_y) > stability_threshold:
+                # In image coordinates, only increasing y starts a landing candidate.
+                stable_start = pose.frame_index if y > previous_y else None
+                stable_intervals = 0
+            elif stable_start is not None:
+                stable_intervals += 1
+                if stable_intervals == 2:
+                    return stable_start
 
-        for i in range(len(stride_poses) - 1, 1, -1):
-            curr_ankle = self._find_keypoint(stride_poses[i], front_ankle_name)
-            prev_ankle = self._find_keypoint(stride_poses[i - 1], front_ankle_name)
+            previous_frame, previous_y = pose.frame_index, y
 
-            if curr_ankle is not None and prev_ankle is not None:
-                y_change = abs(curr_ankle.y - prev_ankle.y)
-                if y_change <= stability_threshold:
-                    return stride_poses[i].frame_index
-
-        # Default to stride phase end
-        return end_frame
+        return None
 
     @staticmethod
     def _front_ankle_name(batting_direction: str) -> str:

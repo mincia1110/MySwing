@@ -12,6 +12,7 @@ class Keypoint:
     z: float  # depth estimate
     confidence: float  # 0-1
     name: str  # e.g., "left_hip", "right_wrist"
+    is_interpolated: bool = False
 
 
 @dataclass
