@@ -1,0 +1,151 @@
+{
+  "parent_commit": "d5ff39ea177ec83e470633b16120a0ff0e2f3410",
+  "source_cache_sha256": "326e644d0b343568be2136c99530ba84218db13716125b4b9e1ec8b2968444d5",
+  "model_sha256": "1ff5837c731ba19cf17b1f99e29b4b42adb92c7a690323aac73c013a32d10a4d",
+  "original_service_commit": "506c5ce29034f296a3a9692f00f6d1c2edff1481",
+  "protocol": "Replayed existing pose caches and frozen model with original service module; compared before/after public projection and real API function with mocked DB. No new pose inference, training, or live DB deployment.",
+  "clips": [
+    {
+      "clip_id": "0198",
+      "window_present": false,
+      "before_projection": {
+        "status": "completed",
+        "analysis_scope": null,
+        "learned_status": "completed",
+        "reason_code": null,
+        "event_frames": {
+          "backswing_end": 19,
+          "contact_boundary": 28
+        }
+      },
+      "after_projection": {
+        "status": "completed",
+        "analysis_scope": null,
+        "learned_status": "unavailable",
+        "reason_code": "single_swing_scope_unconfirmed",
+        "event_frames": {}
+      },
+      "current_service": {
+        "status": "completed",
+        "analysis_scope": {
+          "schema_version": 1,
+          "status": "full_clip_unconfirmed",
+          "analysis_frame_start": 0,
+          "analysis_frame_end": 31,
+          "source_frame_start": 0,
+          "source_frame_end": 31,
+          "candidate_count": null,
+          "isolation_applied": false,
+          "learned_eligible": false,
+          "reason": "single_swing_scope_unconfirmed",
+          "empty_pose_frame_placeholders": 0
+        },
+        "learned_status": "unavailable",
+        "reason_code": "single_swing_scope_unconfirmed",
+        "event_frames": {}
+      },
+      "api_matches_projection": true,
+      "body_events_unchanged": true,
+      "serialization_round_trip_equal": true
+    },
+    {
+      "clip_id": "0168",
+      "window_present": true,
+      "before_projection": {
+        "status": "completed",
+        "analysis_scope": null,
+        "learned_status": "completed",
+        "reason_code": null,
+        "event_frames": {
+          "backswing_end": 22,
+          "contact_boundary": 30
+        }
+      },
+      "after_projection": {
+        "status": "completed",
+        "analysis_scope": {
+          "status": "full_clip_single_candidate",
+          "candidate_count": 1,
+          "isolation_applied": false,
+          "learned_eligible": true
+        },
+        "learned_status": "completed",
+        "reason_code": null,
+        "event_frames": {
+          "backswing_end": 22,
+          "contact_boundary": 30
+        }
+      },
+      "current_service": {
+        "status": "completed",
+        "analysis_scope": {
+          "schema_version": 1,
+          "status": "full_clip_single_candidate",
+          "analysis_frame_start": 0,
+          "analysis_frame_end": 37,
+          "source_frame_start": 0,
+          "source_frame_end": 37,
+          "candidate_count": 1,
+          "isolation_applied": false,
+          "learned_eligible": true,
+          "reason": "one_substantial_candidate",
+          "empty_pose_frame_placeholders": 0
+        },
+        "learned_status": "completed",
+        "reason_code": null,
+        "event_frames": {
+          "backswing_end": 22,
+          "contact_boundary": 30
+        }
+      },
+      "api_matches_projection": true,
+      "body_events_unchanged": true,
+      "serialization_round_trip_equal": true
+    }
+  ],
+  "scope_policy_compatibility": {
+    "cached_clips": 170,
+    "eligible_in_both": 161,
+    "ineligible_in_both": 9,
+    "mismatches": 0,
+    "protocol": "Independent reviewer compared the implemented legacy predicate with existing service candidate assurance plus the no-isolation gate on all stored windows. Synthetic legacy event payloads were projected using these real windows; this is policy compatibility, not an event accuracy measurement.",
+    "direct_projection_round_trip_mismatches": 0,
+    "pydantic_nullable_round_trip_mismatches": 0
+  },
+  "verification": {
+    "backend": {
+      "command": "ORT_DISABLE_TELEMETRY=1 .venv/bin/pytest -q --disable-warnings --maxfail=3",
+      "passed": 1572,
+      "warnings": 3,
+      "elapsed_seconds": 9.74
+    },
+    "public_response_tests": {
+      "passed": 33,
+      "new_cases": 28,
+      "pre_fix_failures_confirmed": 5,
+      "pre_fix_stop_after_failures": 5
+    },
+    "frontend": {
+      "command": "npm run test:run -- src/components/AccuracyEvents.test.tsx",
+      "test_files": 1,
+      "passed": 6,
+      "scope": "Related component only; full frontend suite/build passed in the parent-commit review and were not rerun for this Python-only fix."
+    },
+    "python_ruff": {
+      "files": [
+        "app/schemas/accuracy.py",
+        "tests/unit/test_accuracy_public_response.py"
+      ],
+      "passed": true
+    },
+    "unperformed": [
+      "live database deployment",
+      "rendered browser interaction",
+      "new pose model inference or training"
+    ]
+  },
+  "current_code_sha256": {
+    "app/schemas/accuracy.py": "be22d39392a8f6af39fe585ae3c4205dc0670354bd5ecba962e9ca4aa523ab94",
+    "tests/unit/test_accuracy_public_response.py": "44303e580edca372307fed592e0d98c76744cc165e8d1e5f1ce328e7ae402153"
+  }
+}

@@ -9,7 +9,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 
 from app.api.analyses import get_analysis_report
-from app.schemas.accuracy import public_accuracy_analysis
+from app.schemas.accuracy import AccuracyAnalysisResponse, public_accuracy_analysis
 
 
 def research_result():
@@ -111,6 +111,46 @@ def _scalar(value):
     return query
 
 
+def _legacy_research_result():
+    value = research_result()
+    del value["analysis_scope"]
+    return value
+
+
+def _single_candidate_window():
+    return {
+        "isolation_applied": False,
+        "multiple_swing_detected": False,
+        "candidate_count": 1,
+        "start_frame": 0,
+        "end_frame": 5,
+        "selected_impact_frame": 3,
+        "candidates": [{"start_frame": 1, "end_frame": 4, "peak_frame": 3}],
+    }
+
+
+async def _report_accuracy_payload(phases_data):
+    """Exercise the real report response, including its nullable model defaults."""
+    analysis_id, user_id = uuid.uuid4(), uuid.uuid4()
+    analysis = MagicMock(
+        id=analysis_id, user_id=user_id, video_id=uuid.uuid4(), status="completed",
+        created_at=datetime(2024, 1, 1, tzinfo=timezone.utc),
+    )
+    stored = MagicMock(
+        biomechanics_data={}, evaluations_data=[], improvements_data=[],
+        drill_recommendations=[], overlay_video_key=None,
+        swing_phases_data=phases_data,
+    )
+    db = AsyncMock()
+    db.execute.side_effect = [_scalar(analysis), _scalar(stored), _scalar(None)]
+    with patch("app.api.analyses.build_user_trends", new_callable=AsyncMock) as trends:
+        trends.side_effect = RuntimeError("trends not available in this test")
+        report = await get_analysis_report(
+            analysis_id=analysis_id, current_user_id=user_id, locale="en", db=db,
+        )
+    return report.model_dump(mode="json")["accuracy_analysis"]
+
+
 @pytest.mark.asyncio
 async def test_report_endpoint_filters_previously_persisted_research_results():
     analysis_id, user_id = uuid.uuid4(), uuid.uuid4()
@@ -204,3 +244,158 @@ async def test_report_endpoint_withholds_legacy_r1_accuracy_on_isolated_swing():
     assert payload["reason_code"] == "single_swing_scope_unconfirmed"
     assert payload["events"] == {}
     assert payload["learned_phase_analysis"] is None
+
+
+@pytest.mark.parametrize("window", [None, {}, {
+    "isolation_applied": False,
+    "multiple_swing_detected": False,
+    "candidate_count": 1,
+}], ids=["null-window", "missing-evidence", "count-without-candidate"])
+def test_legacy_unknown_scope_withholds_only_learned_events(window):
+    projected = public_accuracy_analysis(_legacy_research_result(), swing_window=window)
+    assert projected["status"] == "completed"
+    assert projected["events"]["peak_hand_speed"]["source_frame"] == 0
+    learned = projected["learned_phase_analysis"]
+    assert learned["status"] == "unavailable"
+    assert learned["reason_code"] == "single_swing_scope_unconfirmed"
+    assert learned["events"] == {}
+    assert learned["model"]["sha256"] == "a" * 64
+    assert public_accuracy_analysis(projected) == projected
+
+
+@pytest.mark.parametrize("patch_window", [
+    {"isolation_applied": 0},
+    {"multiple_swing_detected": 0},
+    {"multiple_swing_detected": True},
+    {"candidate_count": True},
+    {"candidate_count": 1.0},
+    {"candidates": []},
+    {"candidates": [
+        {"start_frame": 1, "end_frame": 2, "peak_frame": 1},
+        {"start_frame": 3, "end_frame": 4, "peak_frame": 3},
+    ]},
+    {"candidates": [{"start_frame": 1.0, "end_frame": 4, "peak_frame": 3}]},
+    {"candidates": [{"start_frame": -1, "end_frame": 4, "peak_frame": 3}]},
+    {"candidates": [{"start_frame": 4, "end_frame": 1, "peak_frame": 3}]},
+    {"candidates": [{"start_frame": 1, "end_frame": 4, "peak_frame": 5}]},
+    {"selected_impact_frame": True},
+    {"selected_impact_frame": 5},
+    {"start_frame": 0.0},
+    {"start_frame": -1},
+    {"start_frame": 5, "end_frame": 0},
+    {"start_frame": 2},
+], ids=[
+    "nonboolean-isolation", "nonboolean-multiplicity", "explicit-multiplicity",
+    "boolean-count", "float-count", "empty-candidates", "count-list-disagreement",
+    "float-candidate-bound", "negative-candidate-bound", "reversed-candidate",
+    "peak-outside-candidate", "boolean-anchor", "anchor-outside-candidate",
+    "float-window-bound", "negative-window-bound", "reversed-window",
+    "window-does-not-enclose-candidate",
+])
+def test_legacy_candidate_evidence_must_be_complete_and_consistent(patch_window):
+    window = _single_candidate_window()
+    window.update(patch_window)
+    projected = public_accuracy_analysis(_legacy_research_result(), swing_window=window)
+    assert projected["status"] == "completed"
+    assert projected["events"]["peak_hand_speed"]["source_frame"] == 0
+    learned = projected["learned_phase_analysis"]
+    assert learned["status"] == "unavailable"
+    assert learned["reason_code"] == "single_swing_scope_unconfirmed"
+    assert learned["events"] == {}
+
+
+@pytest.mark.parametrize("null_scope", [False, True], ids=["missing-scope", "null-scope"])
+def test_legacy_positive_scope_survives_projection_without_inventing_source_bounds(null_scope):
+    original = _legacy_research_result()
+    if null_scope:
+        original["analysis_scope"] = None
+    before = copy.deepcopy(original)
+    projected = public_accuracy_analysis(original, swing_window=_single_candidate_window())
+    assert projected["status"] == "completed"
+    assert projected["events"]["peak_hand_speed"]["source_frame"] == 0
+    learned = projected["learned_phase_analysis"]
+    assert learned["status"] == "completed"
+    assert learned["events"]["contact_boundary"]["source_frame"] == 4
+    assert learned["model"]["sha256"] == "a" * 64
+    scope = projected["analysis_scope"]
+    assert scope["status"] == "full_clip_single_candidate"
+    assert scope["learned_eligible"] is True
+    assert scope["isolation_applied"] is False
+    assert scope["candidate_count"] == 1
+    # Legacy window numbers are analysis-frame indices, not a source frame map
+    # or full-clip bounds; neither kind of bounds can be reconstructed here.
+    for field in (
+        "analysis_frame_start", "analysis_frame_end", "source_frame_start", "source_frame_end",
+    ):
+        assert scope.get(field) is None
+    assert_no_research_details(projected)
+    assert original == before
+    assert public_accuracy_analysis(projected) == projected
+    serialized = AccuracyAnalysisResponse.model_validate(projected).model_dump(mode="json")
+    assert serialized["analysis_scope"]["source_frame_start"] is None
+    assert public_accuracy_analysis(serialized) == projected
+
+
+@pytest.mark.parametrize("scope", [
+    {"status": "full_clip_unconfirmed", "isolation_applied": False, "learned_eligible": False},
+    {"status": "isolated_single_candidate", "isolation_applied": True, "learned_eligible": True},
+    {"status": "invalid-existing-scope", "isolation_applied": False, "learned_eligible": True},
+], ids=["existing-abstention", "existing-isolation", "invalid-existing-scope"])
+def test_legacy_candidate_recovery_never_overrides_existing_scope_blockers(scope):
+    original = _legacy_research_result()
+    original["analysis_scope"] = scope
+    projected = public_accuracy_analysis(original, swing_window=_single_candidate_window())
+    assert projected["status"] == "completed"
+    assert projected["events"]["peak_hand_speed"]["source_frame"] == 0
+    learned = projected["learned_phase_analysis"]
+    assert learned["status"] == "unavailable"
+    assert learned["events"] == {}
+    assert learned["reason_code"] == (
+        "complete_swing_scope_unconfirmed"
+        if scope["isolation_applied"] else "single_swing_scope_unconfirmed"
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("window_fields", [{}, {"swing_window": None}], ids=["missing", "null"])
+async def test_report_endpoint_withholds_unknown_legacy_scope_after_serialization(window_fields):
+    payload = await _report_accuracy_payload({
+        **window_fields, "accuracy_analysis": _legacy_research_result(),
+    })
+    assert payload["status"] == "completed"
+    assert payload["events"]["peak_hand_speed"]["source_frame"] == 0
+    assert payload["analysis_scope"] is None
+    learned = payload["learned_phase_analysis"]
+    assert learned["status"] == "unavailable"
+    assert learned["reason_code"] == "single_swing_scope_unconfirmed"
+    assert learned["events"] == {}
+    assert learned["model"]["sha256"] == "a" * 64
+    again = public_accuracy_analysis(payload)
+    assert again["events"]["peak_hand_speed"]["source_frame"] == 0
+    assert again["learned_phase_analysis"]["status"] == "unavailable"
+    assert again["learned_phase_analysis"]["reason_code"] == "single_swing_scope_unconfirmed"
+    assert again["learned_phase_analysis"]["events"] == {}
+    assert_no_research_details(payload)
+
+
+@pytest.mark.asyncio
+async def test_report_endpoint_recovers_supported_legacy_scope_and_model_identity():
+    payload = await _report_accuracy_payload({
+        "swing_window": _single_candidate_window(),
+        "accuracy_analysis": _legacy_research_result(),
+    })
+    learned = payload["learned_phase_analysis"]
+    assert payload["status"] == "completed"
+    assert payload["events"]["peak_hand_speed"]["source_frame"] == 0
+    assert learned["status"] == "completed"
+    assert learned["events"]["contact_boundary"]["source_frame"] == 4
+    assert learned["model"]["sha256"] == "a" * 64
+    assert learned["model"]["model_version"] == "myswing.temporal_phase.v1"
+    assert payload["analysis_scope"]["learned_eligible"] is True
+    assert payload["analysis_scope"]["source_frame_start"] is None
+    assert payload["analysis_scope"]["source_frame_end"] is None
+    again = public_accuracy_analysis(payload)
+    assert again["learned_phase_analysis"]["status"] == "completed"
+    assert again["learned_phase_analysis"]["events"]["contact_boundary"]["source_frame"] == 4
+    assert again["learned_phase_analysis"]["model"]["sha256"] == "a" * 64
+    assert_no_research_details(payload)

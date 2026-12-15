@@ -183,6 +183,40 @@ def _scope_matches_isolated_window(
     return True
 
 
+def _legacy_window_confirms_single_swing(window: Mapping[str, Any] | None) -> bool:
+    """Recover positive candidate evidence from reports predating analysis_scope.
+
+    Missing multiplicity flags are not evidence of a single swing. The legacy
+    selector's window is expressed in analysis frames and is not a source-frame
+    map or the extent of the full clip, so it must not supply public frame bounds.
+    """
+    if not isinstance(window, Mapping):
+        return False
+    if (
+        window.get("isolation_applied") is not False
+        or window.get("multiple_swing_detected") is not False
+        or _index(window.get("candidate_count")) != 1
+    ):
+        return False
+    candidates = window.get("candidates")
+    if not isinstance(candidates, (list, tuple)) or len(candidates) != 1:
+        return False
+    candidate = candidates[0]
+    if not isinstance(candidate, Mapping):
+        return False
+    start, end, anchor = (
+        _index(window.get(key))
+        for key in ("start_frame", "end_frame", "selected_impact_frame")
+    )
+    first, last, peak = (
+        _index(candidate.get(key))
+        for key in ("start_frame", "end_frame", "peak_frame")
+    )
+    if any(value is None for value in (start, end, anchor, first, last, peak)):
+        return False
+    return start <= first <= peak <= last <= end and first <= anchor <= last
+
+
 def public_accuracy_analysis(
     value: Any, *, swing_window: Mapping[str, Any] | None = None
 ) -> dict | None:
@@ -233,6 +267,16 @@ def public_accuracy_analysis(
                 else "single_swing_scope_unconfirmed"
             )
         output["analysis_scope"] = selected
+    elif scope is None and _legacy_window_confirms_single_swing(swing_window):
+        # Carry the recovered assurance into the public DTO so serialization and
+        # a second projection without the legacy window preserve its meaning.
+        # The legacy window's analysis bounds cannot identify source coordinates.
+        output["analysis_scope"] = {
+            "status": "full_clip_single_candidate",
+            "candidate_count": 1,
+            "isolation_applied": False,
+            "learned_eligible": True,
+        }
     window_isolated = (
         isinstance(swing_window, Mapping) and swing_window.get("isolation_applied") is True
     )
@@ -255,11 +299,7 @@ def public_accuracy_analysis(
                     or not projected_scope["learned_eligible"]
                 )
             )
-            or (
-                projected_scope is None
-                and isinstance(swing_window, Mapping)
-                and swing_window.get("multiple_swing_detected") is True
-            )
+            or projected_scope is None
         )
         learned_completed = learned.get("status") == "completed" and not scope_blocks_learned
         selected = {

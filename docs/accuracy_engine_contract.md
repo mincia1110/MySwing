@@ -81,6 +81,17 @@ keep independent evidence but abstain from learned decoding with
 a cropped window or override explicitly detected multiplicity. These decisions
 do not depend on successful load/stride phase detection.
 
+The report API applies the same abstention policy to results saved before
+`analysis_scope` existed. A missing/null scope needs positive legacy evidence:
+explicit false isolation/multiplicity flags, exactly one candidate with valid
+integer bounds and peak, an impact anchor inside that candidate, and an enclosing
+legacy analysis window. Missing or contradictory evidence withholds only learned
+boundaries with `single_swing_scope_unconfirmed`; independent body evidence stays
+available. A malformed non-null scope is not upgraded using legacy metadata.
+Recovered assurance is carried in a minimal public `full_clip_single_candidate`
+scope so response serialization and repeated projection preserve the decision.
+Legacy window bounds are not copied into source-frame or full-clip bounds.
+
 ### Actual pixels versus abstract coordinate reflection
 
 The engine's algebraic mirror tests hold joint names fixed while reflecting x.
