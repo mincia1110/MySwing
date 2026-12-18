@@ -154,6 +154,8 @@ class CoachingLLMService:
                 response_format={"type": "json_object"},
                 max_tokens=cfg.coaching_llm_max_tokens,
             )
+            if cfg.coaching_llm_reasoning_effort is not None:
+                body["reasoning_effort"] = cfg.coaching_llm_reasoning_effort
             with httpx.Client(timeout=cfg.coaching_llm_timeout_seconds) as client:
                 response = client.post(
                     cfg.coaching_llm_base_url.rstrip("/") + "/chat/completions",

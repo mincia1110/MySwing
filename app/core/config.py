@@ -36,8 +36,9 @@ class Settings(BaseSettings):
     coaching_llm_api_key: SecretStr | None = None
     coaching_llm_model: str = "gpt-4o-mini"
     coaching_llm_input_mode: Literal["multimodal", "text_only"] = "multimodal"
+    coaching_llm_reasoning_effort: Literal["none", "low", "medium", "high"] | None = None
     coaching_llm_timeout_seconds: float = Field(default=45.0, ge=5.0, le=180.0)
-    coaching_llm_max_tokens: int = Field(default=1600, ge=256, le=4096)
+    coaching_llm_max_tokens: int = Field(default=1600, ge=256, le=16384)
     coaching_default_language: Literal["ko", "en"] = "ko"
 
     # Experimental evidence timeline. Legacy reports remain the default until

@@ -209,3 +209,57 @@ def test_biomechanics_failure_does_not_expose_exception(monkeypatch):
     pack = build_evidence_pack({}, {}, {}, result, {}, {})
     assert "private@example.org" not in json.dumps(pack)
     assert pack["unmeasurable_metrics"][0]["reason"] == "Biomechanics analysis failed"
+
+
+def test_reasoning_effort_forwarded_when_configured(monkeypatch):
+    captured = {}
+
+    class _Resp:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "summary": "요약",
+                                    "strengths": [],
+                                    "priorities": [],
+                                    "drills": [],
+                                    "limitations": [],
+                                    "abstained_topics": [],
+                                }
+                            )
+                        },
+                    }
+                ]
+            }
+
+    class _Client:
+        def __init__(self, timeout):
+            self.timeout = timeout
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def post(self, url, headers=None, json=None):
+            captured["json"] = json
+            return _Resp()
+
+    monkeypatch.setattr("app.services.coaching_llm.httpx.Client", _Client)
+    cfg = Settings(
+        coaching_llm_enabled=True,
+        coaching_llm_api_key="test-key",
+        coaching_llm_reasoning_effort="none",
+        coaching_llm_input_mode="text_only",
+    )
+    report = CoachingLLMService(cfg).generate({"keyframes": []}, "ko")
+    assert report.status == "available"
+    assert captured["json"]["reasoning_effort"] == "none"
