@@ -1,3 +1,4 @@
+import type { Pose3DData, KeyframesData, CoachingReportData } from "./coaching";
 /**
  * Type definitions for analysis API.
  *
@@ -211,6 +212,9 @@ export interface AccuracyAnalysis {
 }
 
 export interface AnalysisReportResponse {
+  pose3d?: Pose3DData | null;
+  keyframes?: KeyframesData | null;
+  coaching?: CoachingReportData | null;
   analysis_id: string;
   user_id: string;
   created_at: string;

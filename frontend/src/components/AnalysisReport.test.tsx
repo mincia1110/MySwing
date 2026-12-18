@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { I18nProvider } from "../i18n";
@@ -346,4 +346,105 @@ describe("AnalysisReport", () => {
     expect(meta).toHaveTextContent("2025.");
     expect(meta.textContent).toMatch(/오전|오후/);
   });
+});
+
+it("links coaching and keyframes to replay above the collapsed legacy report", async () => {
+  const report: AnalysisReportResponse = {
+    ...baseReport,
+    coaching: {
+      schema_version: "myswing.coaching.v1",
+      status: "available",
+      language: "en",
+      reason: null,
+      provider_model: null,
+      input_mode: null,
+      generated_at: null,
+      available_languages: ["en"],
+      summary: "Smooth rotation",
+      priorities: [],
+      drills: [],
+      limitations: [],
+      abstained_topics: [],
+      strengths: [
+        {
+          title: "Balance",
+          detail: "Stable",
+          confidence: "high",
+          evidence_frames: [15],
+        },
+      ],
+    },
+    pose3d: {
+      schema_version: "myswing.pose3d.v1",
+      status: "available",
+      reason: null,
+      backend: null,
+      coordinate_space: "canonical_rhb_camera_centered",
+      batting_direction: "right",
+      fps: 30,
+      joint_names: ["pelvis"],
+      bones: [],
+      descriptors: null,
+      frames: [0, 15, 24].map((frame_index) => ({
+        frame_index,
+        timestamp_sec: null,
+        joints: [[0, 0, 0, 1]],
+      })),
+    },
+    keyframes: {
+      status: "available",
+      reason: null,
+      items: [
+        {
+          keyframe_id: "end",
+          frame_index: 24,
+          timestamp_sec: null,
+          image_url: null,
+          label: "Finish",
+        },
+      ],
+    },
+  };
+  renderInLanguage(<AnalysisReport report={report} />, "en");
+  const card = screen.getByRole("region", { name: "AI swing coaching" });
+  const viewer = await screen.findByRole("region", { name: "3D swing replay" });
+  const strip = screen.getByRole("region", { name: "Keyframes" });
+  const details = screen.getByTestId("analysis-report-reference-details");
+  for (const [before, after] of [
+    [card, viewer],
+    [viewer, strip],
+    [strip, details],
+  ]) {
+    expect(
+      before.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  }
+  fireEvent.click(within(card).getByText("#15"));
+  expect(within(viewer).getByText(/Frame 15/)).toBeVisible();
+  fireEvent.click(within(strip).getByRole("button"));
+  expect(within(viewer).getByText(/Frame 24/)).toBeVisible();
+  fireEvent.change(within(viewer).getByRole("slider"), {
+    target: { value: "0" },
+  });
+  expect(within(strip).getByRole("button")).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  fireEvent.click(within(strip).getByRole("button"));
+  expect(screen.getByText(/Frame 24/)).toBeVisible();
+  const toggle = screen.getByText("Reference 2D Measurements & Legacy Details");
+  expect(details).not.toHaveAttribute("open");
+  fireEvent.click(toggle);
+  expect(details).toHaveAttribute("open");
+  for (const id of [
+    "quality-check",
+    "biomechanics-measurements",
+    "metrics-table",
+    "improvements",
+    "analysis-report-drills",
+    "comparison-view",
+  ])
+    expect(within(details).getByTestId(id)).toBeVisible();
+  fireEvent.click(toggle);
+  expect(details).not.toHaveAttribute("open");
 });

@@ -4,6 +4,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   createAnalysis,
+  regenerateCoaching,
   getAnalysisMetrics,
   getAnalysisOverlay,
   getAnalysisReport,
@@ -140,4 +141,25 @@ describe("getUserTrends", () => {
     );
     expect(fake.get).toHaveBeenCalledWith("/me/trends");
   });
+});
+
+describe("regenerateCoaching", () => {
+  it.each([{ language: "ko" }, { language: "en", force: true }] as const)(
+    "posts the language and optional force flag to the encoded analysis path",
+    async (request) => {
+      const data = { status: "available", language: request.language };
+      const fake = makeFakeAxios(data);
+      const result = await regenerateCoaching(
+        "a/b?",
+        request,
+        fake as unknown as Parameters<typeof regenerateCoaching>[2],
+      );
+      expect(fake.post).toHaveBeenCalledWith(
+        "/analyses/a%2Fb%3F/coaching",
+        request,
+        { timeout: 210_000 },
+      );
+      expect(result).toBe(data);
+    },
+  );
 });

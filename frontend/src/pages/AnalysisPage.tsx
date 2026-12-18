@@ -8,10 +8,10 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getAnalysisReport, getUserTrends } from "../api/analysis";
+import { getAnalysisReport, getUserTrends, regenerateCoaching } from "../api/analysis";
 import { AnalysisReport } from "../components/AnalysisReport";
 import { AnalysisStatusPolling } from "../components/AnalysisStatusPolling";
-import { useTranslation } from "../i18n";
+import { coachingUnavailableMessage, coachingLabels, type Language, useTranslation } from "../i18n";
 import type {
   AnalysisReportResponse,
   AnalysisStatusResponse,
@@ -28,10 +28,41 @@ export function AnalysisPage() {
   const [report, setReport] = useState<AnalysisReportResponse | null>(null);
   const [trendData, setTrendData] = useState<TrendDataResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isRegenerating, setRegenerating] = useState(false);
+  const [regenerateError, setRegenerateError] = useState<string | null>(null);
   const requestSequenceRef = useRef(0);
   const completedAnalysisRef = useRef<string | null>(null);
   const requestContextRef = useRef({ analysisId, language });
   requestContextRef.current = { analysisId, language };
+
+  async function handleRegenerate(options: { language: Language; force: boolean }) {
+    if (!analysisId || options.language !== language || isRegenerating) return;
+    const sequence = ++requestSequenceRef.current;
+    const isCurrent = () =>
+      sequence === requestSequenceRef.current &&
+      analysisId === requestContextRef.current.analysisId &&
+      language === requestContextRef.current.language;
+
+    setRegenerating(true);
+    setRegenerateError(null);
+    try {
+      const coaching = await regenerateCoaching(analysisId, options);
+      if (!isCurrent()) return;
+      if (coaching.language !== language) {
+        setRegenerateError(coachingLabels[language].error);
+        return;
+      }
+      if (coaching.status === "unavailable" && report?.coaching?.status === "available") {
+        setRegenerateError(coachingUnavailableMessage(language, coaching.reason));
+        return;
+      }
+      setReport(current => current && { ...current, coaching });
+    } catch {
+      if (isCurrent()) setRegenerateError(coachingLabels[language].error);
+    } finally {
+      if (isCurrent()) setRegenerating(false);
+    }
+  }
 
   const loadReport = useCallback(async () => {
     if (!analysisId) return;
@@ -42,6 +73,8 @@ export function AnalysisPage() {
       requestContext.analysisId === requestContextRef.current.analysisId &&
       requestContext.language === requestContextRef.current.language;
 
+    setRegenerating(false);
+    setRegenerateError(null);
     setPhase("loading");
     setError(null);
     try {
@@ -149,7 +182,13 @@ export function AnalysisPage() {
         </div>
       ) : null}
       {phase === "ready" && report ? (
-        <AnalysisReport report={report} trendData={trendData} />
+        <AnalysisReport
+          report={report}
+          trendData={trendData}
+          onRegenerateCoaching={handleRegenerate}
+          isRegenerating={isRegenerating}
+          regenerateError={regenerateError}
+        />
       ) : null}
     </main>
   );

@@ -1,0 +1,82 @@
+.swing3d {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.swing3d h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.swing3d-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.swing3d button,
+.swing3d select {
+  color: inherit;
+  font: inherit;
+  border: 1px solid #475569;
+  background: #1e293b;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.swing3d button[aria-pressed="true"],
+.swing3d button:hover {
+  color: #042f2e;
+  background: #5eead4;
+}
+.swing3d button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.swing3d input {
+  margin: 0;
+  width: 100%;
+  accent-color: #2dd4bf;
+}
+.swing3d output {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.swing3d-stage {
+  position: relative;
+  height: clamp(240px, 48vw, 420px);
+  background: radial-gradient(ellipse at center, #1e293b, #020617);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.swing3d-stage canvas,
+.swing3d-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.swing3d-stage canvas:active {
+  cursor: grabbing;
+}
+.swing3d-summary span {
+  background: #1e293b;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.swing3d small {
+  display: block;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+.swing3d-row small {
+  margin-left: auto;
+}

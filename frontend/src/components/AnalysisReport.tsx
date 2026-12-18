@@ -1,19 +1,9 @@
-/**
- * Composite analysis report view (Requirement 8.1).
- *
- * Combines:
- *  - Overlay video player (8.2)
- *  - Metrics table with color-coded ratings (8.3 / 8.6)
- *  - Top-3 improvement areas (7.6 / 8.4)
- *  - Drill recommendation cards (8.4)
- *  - Comparison view: user vs professional reference (8.5)
- *  - Trend chart (8.7 / 8.8)
- *
- * Trend data is optional. When supplied to the parent (typically via
- * `getUserTrends`), this component delegates rendering to `TrendChart`.
- * When fewer than 2 recordings exist, `TrendChart` itself displays the
- * "minimum recordings" message (Requirement 8.8).
- */
+import { lazy, Suspense, useState } from "react";
+import {
+  CoachingReportCard,
+  type CoachingReportCardProps,
+} from "./CoachingReportCard";
+import { KeyframeStrip } from "./KeyframeStrip";
 import type {
   AnalysisReportResponse,
   SwingWindowEvidence,
@@ -32,13 +22,22 @@ import { QualityCheckResult } from "./QualityCheckResult";
 import { TrendChart } from "./TrendChart";
 import "./AnalysisReport.css";
 
+const Swing3DViewer = lazy(async () => ({
+  default: (await import("./Swing3DViewer")).Swing3DViewer,
+}));
+
 export interface AnalysisReportProps {
+  onRegenerateCoaching?: CoachingReportCardProps["onRegenerate"];
+  isRegenerating?: boolean;
+  regenerateError?: string | null;
   report: AnalysisReportResponse;
   /** Optional trend data fetched separately via getUserTrends. */
   trendData?: TrendDataResponse | null;
 }
 
-function isQualityStatus(value: unknown): value is QualityCheckResponse["brightness_status"] {
+function isQualityStatus(
+  value: unknown,
+): value is QualityCheckResponse["brightness_status"] {
   return value === "pass" || value === "warning";
 }
 
@@ -84,7 +83,29 @@ function extractIsolatedSwingWindow(
   return { candidateCount };
 }
 
-export function AnalysisReport({ report, trendData }: AnalysisReportProps) {
+export function AnalysisReport({
+  report,
+  trendData,
+  onRegenerateCoaching,
+  isRegenerating,
+  regenerateError,
+}: AnalysisReportProps) {
+  // Playback updates the strip without feeding each tick back as a pause command.
+  const [selectedFrameIndex, setSelectedFrameIndex] = useState<number | null>(
+    null,
+  );
+  const [jump, setJump] = useState({
+    index: null as number | null,
+    revision: 0,
+  });
+  function selectFrame(index: number) {
+    setSelectedFrameIndex(index);
+    // Replaying the same evidence after scrubbing must also pause and seek.
+    setJump((prev) => ({
+      index,
+      revision: prev.revision + Number(prev.index === index),
+    }));
+  }
   const { t, language } = useTranslation();
   const effectiveTrendData = trendData ?? report.trend_data ?? null;
   const isolatedSwingWindow = extractIsolatedSwingWindow(report.phase_evidence);
@@ -128,57 +149,89 @@ export function AnalysisReport({ report, trendData }: AnalysisReportProps) {
         </p>
       ) : null}
 
+      <CoachingReportCard
+        coaching={report.coaching}
+        language={language}
+        onSelectFrame={selectFrame}
+        onRegenerate={onRegenerateCoaching}
+        isRegenerating={isRegenerating}
+        regenerateError={regenerateError}
+      />
+
       <div className="analysis-report__hero" data-testid="analysis-report-hero">
+        <Suspense fallback={<p>{t("evidence.loading")}</p>}>
+          <Swing3DViewer
+            key={jump.revision}
+            pose3d={report.pose3d}
+            selectedFrameIndex={jump.index}
+            onFrameChange={setSelectedFrameIndex}
+            language={language}
+          />
+        </Suspense>
         <OverlayVideoPlayer
           videoUrl={report.overlay_video_url}
           phases={report.swing_phases}
           fps={overlayFps}
         />
-        {qualityCheck ? <QualityCheckResult result={qualityCheck} /> : null}
       </div>
-
-      <BiomechanicsMeasurements
-        biomechanics={report.biomechanics}
-        phaseSource={report.phase_source}
+      <KeyframeStrip
+        keyframes={report.keyframes}
+        selectedFrameIndex={selectedFrameIndex}
+        onSelectFrame={selectFrame}
       />
 
-      <AccuracyEvents analysis={report.accuracy_analysis} />
-
-      <div
-        className="analysis-report__insights"
-        data-testid="analysis-report-insights"
+      <details
+        className="analysis-report__reference-details"
+        data-testid="analysis-report-reference-details"
       >
-        <MetricsTable metrics={report.metric_evaluations} />
-        <ImprovementAreasList improvements={report.improvements} />
-      </div>
+        <summary>{t("evidence.reference")}</summary>
+        {qualityCheck ? <QualityCheckResult result={qualityCheck} /> : null}
 
-      <section
-        className="analysis-report__section"
-        aria-label={t("report.drillsAria")}
-        data-testid="analysis-report-drills"
-      >
-        <h3 className="analysis-report__section-title">{t("report.drillsTitle")}</h3>
-        {report.drill_recommendations.length === 0 ? (
-          <p data-testid="analysis-report-drills-empty">
-            {t("report.noDrills")}
-          </p>
-        ) : (
-          <div className="analysis-report__drills-grid">
-            {report.drill_recommendations.map((drill, idx) => (
-              <DrillRecommendationCard
-                key={`${drill.drill_name}-${idx}`}
-                drill={drill}
-              />
-            ))}
-          </div>
-        )}
-      </section>
+        <BiomechanicsMeasurements
+          biomechanics={report.biomechanics}
+          phaseSource={report.phase_source}
+        />
 
-      <ComparisonView userPhases={report.swing_phases} />
+        <AccuracyEvents analysis={report.accuracy_analysis} />
 
-      {effectiveTrendData ? (
-        <TrendChart trendData={effectiveTrendData} />
-      ) : null}
+        <div
+          className="analysis-report__insights"
+          data-testid="analysis-report-insights"
+        >
+          <MetricsTable metrics={report.metric_evaluations} />
+          <ImprovementAreasList improvements={report.improvements} />
+        </div>
+
+        <section
+          className="analysis-report__section"
+          aria-label={t("report.drillsAria")}
+          data-testid="analysis-report-drills"
+        >
+          <h3 className="analysis-report__section-title">
+            {t("report.drillsTitle")}
+          </h3>
+          {report.drill_recommendations.length === 0 ? (
+            <p data-testid="analysis-report-drills-empty">
+              {t("report.noDrills")}
+            </p>
+          ) : (
+            <div className="analysis-report__drills-grid">
+              {report.drill_recommendations.map((drill, idx) => (
+                <DrillRecommendationCard
+                  key={`${drill.drill_name}-${idx}`}
+                  drill={drill}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+
+        <ComparisonView userPhases={report.swing_phases} />
+
+        {effectiveTrendData ? (
+          <TrendChart trendData={effectiveTrendData} />
+        ) : null}
+      </details>
     </article>
   );
 }

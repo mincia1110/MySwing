@@ -9,6 +9,7 @@ Provides endpoints for:
 """
 
 import logging
+from asyncio import to_thread
 from datetime import datetime, timedelta, timezone
 from typing import Any
 from uuid import UUID
@@ -43,6 +44,14 @@ from app.schemas.analysis import (
     SwingPhaseResponse,
     TrendDataResponse,
 )
+from app.schemas.coaching import (
+    CoachingRegenerateRequest,
+    CoachingReportResponse,
+    KeyframesResponse,
+)
+from app.schemas.pose3d import Pose3DResponse
+from app.services.coaching_llm import CoachingLLMService, resolve_coaching_response, update_store
+from app.services.keyframe_extractor import build_keyframes_response, download_keyframes
 from app.services.localization import (
     localize_drill_recommendations,
     localize_unmeasurable_metrics,
@@ -340,6 +349,7 @@ async def get_analysis_report(
     locale: str = Query(default="ko", description="Response language: ko or en"),
     current_user_id: UUID = Depends(get_current_user_id),
     db: AsyncSession = Depends(get_async_db),
+    lang: str | None = None,
 ) -> AnalysisReportResponse:
     """Retrieve the complete analysis report.
 
@@ -461,7 +471,7 @@ async def get_analysis_report(
             drill_recommendations.append(DrillRecommendationResponse(**drill_item))
         except Exception:
             logger.warning("Skipping invalid drill item: %s", drill_item)
-    response_locale = normalize_locale(locale)
+    response_locale = normalize_locale(lang or (locale if isinstance(locale, str) else "ko"))
     drill_recommendations = localize_drill_recommendations(
         drill_recommendations,
         response_locale,
@@ -546,7 +556,28 @@ async def get_analysis_report(
     except Exception as e:
         logger.warning("Failed to build trend data: %s", e)
 
+    pose3d = keyframes = coaching = None
+    pose_data = getattr(analysis_result, "pose3d_data", None)
+    if isinstance(pose_data, dict):
+        try:
+            pose3d = Pose3DResponse.model_validate(pose_data)
+        except ValueError:
+            pose3d = Pose3DResponse(status="unavailable", reason="invalid_pose3d")
+    keys = getattr(analysis_result, "keyframes_data", None)
+    if isinstance(keys, dict):
+        try:
+            client = get_s3_client() if keys.get("status") == "available" else None
+            keyframes = build_keyframes_response(keys, client, analysis_id)
+        except Exception:
+            keyframes = KeyframesResponse(status="unavailable", reason="keyframe_signing_failed")
+    store = getattr(analysis_result, "coaching_data", None)
+    if isinstance(store, dict):
+        coaching = resolve_coaching_response(store, response_locale)
+
     return AnalysisReportResponse(
+        pose3d=pose3d,
+        keyframes=keyframes,
+        coaching=coaching,
         analysis_id=str(analysis.id),
         user_id=str(analysis.user_id),
         created_at=analysis.created_at,
@@ -568,6 +599,52 @@ async def get_analysis_report(
         overlay_video_url=overlay_video_url,
         trend_data=trend_data,
     )
+
+
+@router.post("/{analysis_id}/coaching", response_model=CoachingReportResponse)
+async def regenerate_coaching(
+    analysis_id: UUID,
+    request: CoachingRegenerateRequest,
+    current_user_id: UUID = Depends(get_current_user_id),
+    db: AsyncSession = Depends(get_async_db),
+) -> CoachingReportResponse:
+    query = await db.execute(select(AnalysisTable).where(AnalysisTable.id == analysis_id))
+    analysis = query.scalar_one_or_none()
+    if analysis is None or analysis.user_id != current_user_id:
+        raise HTTPException(status_code=404, detail="Analysis not found")
+    if analysis.status != "completed":
+        raise HTTPException(status_code=409, detail="Analysis is not completed")
+    query = await db.execute(
+        select(AnalysisResultTable).where(AnalysisResultTable.analysis_id == analysis_id)
+    )
+    result = query.scalar_one_or_none()
+    if result is None:
+        raise HTTPException(status_code=409, detail="Analysis result missing")
+    store = result.coaching_data or {}
+    cached = resolve_coaching_response(store, request.language)
+    if not request.force and cached.status == "available":
+        return cached
+    pack = store.get("evidence_pack")
+    if not pack:
+        raise HTTPException(status_code=409, detail="Coaching evidence missing")
+    keys = result.keyframes_data
+    # Release the read transaction before waiting for object storage or inference.
+    await db.commit()
+    service = CoachingLLMService()
+    images = []
+    if service.configured and service.config.coaching_llm_input_mode == "multimodal":
+        images = await to_thread(download_keyframes, keys, analysis_id)
+    report = await to_thread(service.generate, pack, request.language, images)
+    # Merge against the latest row to preserve parallel generations in other languages.
+    await db.refresh(result, attribute_names=["coaching_data"], with_for_update=True)
+    latest = result.coaching_data or {}
+    if latest.get("evidence_pack") != pack:
+        raise HTTPException(status_code=409, detail="Coaching evidence changed")
+    updated = update_store(pack, report, latest)
+    result.coaching_data = updated
+    await db.commit()
+    report.available_languages = sorted(updated["by_language"])
+    return report
 
 
 @router.get(

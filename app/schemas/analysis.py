@@ -7,6 +7,8 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 from app.schemas.accuracy import AccuracyAnalysisResponse
+from app.schemas.coaching import CoachingReportResponse, KeyframesResponse
+from app.schemas.pose3d import Pose3DResponse
 
 
 class AnalysisCreateRequest(BaseModel):
@@ -203,3 +205,6 @@ class AnalysisReportResponse(BaseModel):
     drill_recommendations: list[DrillRecommendationResponse] = Field(default_factory=list)
     overlay_video_url: Optional[str] = None
     trend_data: Optional[TrendDataResponse] = None
+    pose3d: Optional[Pose3DResponse] = None
+    keyframes: Optional[KeyframesResponse] = None
+    coaching: Optional[CoachingReportResponse] = None

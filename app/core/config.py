@@ -26,6 +26,19 @@ class Settings(BaseSettings):
     rtmpose_mode: Literal["lightweight", "balanced", "performance"] = "balanced"
     rtmpose_inference_backend: str = "onnxruntime"
     rtmpose_device: str = "cpu"
+    pose3d_enabled: bool = True
+    pose3d_backend: Literal["auto", "onnx_lifter", "mediapipe_world", "off"] = "auto"
+    pose3d_onnx_model_path: str | None = None
+    pose3d_onnx_auto_download: bool = False
+    pose3d_cache_dir: str = ".cache/myswing/pose3d"
+    coaching_llm_enabled: bool = True
+    coaching_llm_base_url: str = "https://api.openai.com/v1"
+    coaching_llm_api_key: SecretStr | None = None
+    coaching_llm_model: str = "gpt-4o-mini"
+    coaching_llm_input_mode: Literal["multimodal", "text_only"] = "multimodal"
+    coaching_llm_timeout_seconds: float = Field(default=45.0, ge=5.0, le=180.0)
+    coaching_llm_max_tokens: int = Field(default=1600, ge=256, le=4096)
+    coaching_default_language: Literal["ko", "en"] = "ko"
 
     # Experimental evidence timeline. Legacy reports remain the default until
     # independent video evaluation supports promotion of the new engine.

@@ -11,6 +11,7 @@
  */
 
 import type { AxiosInstance } from "axios";
+import type { CoachingReportData } from "../types/coaching";
 import { apiClient as defaultClient } from "./client";
 import type {
   AnalysisCreateResponse,
@@ -137,5 +138,19 @@ export async function getUserTrends(
   client: AxiosInstance = defaultClient,
 ): Promise<TrendDataResponse> {
   const response = await client.get<TrendDataResponse>("/me/trends");
+  return response.data;
+}
+
+export async function regenerateCoaching(
+  analysisId: string,
+  request: { language: "ko" | "en"; force?: boolean },
+  client: AxiosInstance = defaultClient,
+): Promise<CoachingReportData> {
+  const response = await client.post<CoachingReportData>(
+    `/analyses/${encodeURIComponent(analysisId)}/coaching`,
+    request,
+    // Allow the server’s maximum 180s inference timeout plus image retrieval.
+    { timeout: 210_000 },
+  );
   return response.data;
 }

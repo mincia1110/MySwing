@@ -17,6 +17,12 @@ type TranslationParams = Record<string, string | number>;
 const STORAGE_KEY = "myswing.language";
 
 const ko = {
+  evidence: {
+    title: "주요 장면",
+    empty: "표시할 주요 장면이 없습니다.",
+    reference: "참고용 2D 측정 데이터 & 기존 상세 지표",
+    loading: "3D 동작 불러오는 중…",
+  },
   app: {
     language: "언어",
     korean: "한국어",
@@ -231,6 +237,8 @@ const ko = {
     referenceDuration: "프로 {phase} 지속시간",
   },
   phases: {
+    impact_proxy: "추정 임팩트",
+    swing: "스윙",
     stance: "준비",
     load: "로드",
     stride: "스트라이드",
@@ -283,6 +291,12 @@ const ko = {
 } satisfies TranslationTree;
 
 const en = {
+  evidence: {
+    title: "Keyframes",
+    empty: "No keyframes available.",
+    reference: "Reference 2D Measurements & Legacy Details",
+    loading: "Loading 3D replay…",
+  },
   app: {
     language: "Language",
     korean: "한국어",
@@ -496,6 +510,8 @@ const en = {
     referenceDuration: "Pro {phase} duration",
   },
   phases: {
+    impact_proxy: "Estimated impact",
+    swing: "Swing",
     stance: "Stance",
     load: "Load",
     stride: "Stride",
@@ -623,4 +639,81 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
 export function useTranslation(): I18nContextValue {
   return useContext(I18nContext) ?? fallbackI18n;
+}
+
+// Coaching cards can be rendered independently with an explicit report language.
+export const coachingLabels = {
+  ko: {
+    title: "AI 스윙 코칭",
+    generate: "코칭 생성",
+    regenerate: "코칭 다시 생성",
+    retry: "다시 시도",
+    busy: "코칭 생성 중…",
+    unavailable: "아직 코칭 보고서가 없습니다.",
+    error: "코칭을 생성하지 못했습니다. 다시 시도해 주세요.",
+    invalid_llm_output: "AI 코칭 응답을 확인할 수 없습니다.",
+    llm_not_configured: "AI 코칭 서비스가 설정되지 않았습니다.",
+    language_not_generated: "한국어 코칭이 아직 생성되지 않았습니다.",
+    llm_timeout: "AI 코칭 요청 시간이 초과되었습니다.",
+    llm_error: "AI 코칭 서비스에 오류가 발생했습니다.",
+    multimodal: "이미지 및 텍스트",
+    text_only: "텍스트 전용",
+    priorities: "우선 개선 과제",
+    strengths: "강점",
+    drills: "추천 훈련",
+    why: "중요한 이유",
+    cue: "실전 팁",
+    high: "신뢰도 높음",
+    medium: "신뢰도 보통",
+    low: "신뢰도 낮음",
+    limits: "관찰의 한계",
+    abstained: "판단을 보류한 항목",
+    target: "훈련 목표",
+    focus: "횟수 또는 집중할 점",
+  },
+  en: {
+    title: "AI swing coaching",
+    generate: "Generate coaching",
+    regenerate: "Regenerate coaching",
+    retry: "Try again",
+    busy: "Generating coaching…",
+    unavailable: "No coaching report is available yet.",
+    error: "Could not generate coaching. Please try again.",
+    invalid_llm_output: "The coaching response could not be validated.",
+    llm_not_configured: "AI coaching has not been configured.",
+    language_not_generated: "English coaching has not been generated yet.",
+    llm_timeout: "The coaching request timed out.",
+    llm_error: "The AI coaching service encountered an error.",
+    multimodal: "Images and text",
+    text_only: "Text only",
+    priorities: "Top priorities",
+    strengths: "Strengths",
+    drills: "Recommended drills",
+    why: "Why it matters",
+    cue: "Cue",
+    high: "High confidence",
+    medium: "Medium confidence",
+    low: "Low confidence",
+    limits: "Observation limitations",
+    abstained: "Topics left unassessed",
+    target: "Training goal",
+    focus: "Reps or focus",
+  },
+};
+
+export function coachingUnavailableMessage(
+  language: Language,
+  reason?: string | null,
+) {
+  const text = coachingLabels[language];
+  switch (reason) {
+    case "llm_not_configured":
+    case "language_not_generated":
+    case "llm_timeout":
+    case "llm_error":
+    case "invalid_llm_output":
+      return text[reason];
+    default:
+      return text.unavailable;
+  }
 }

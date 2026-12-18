@@ -157,10 +157,13 @@ def _get_analysis_data(analysis_id: str) -> dict[str, Any] | None:
                 "batting_direction": user_profile.batting_direction,
                 "weight": user_profile.weight,
                 "level": user_profile.level,
+                "camera_direction": user_profile.camera_direction,
                 "age_group": user_profile.age_group,
             }
 
         return result
+    except SoftTimeLimitExceeded:
+        raise
     except Exception as e:
         logger.error("Failed to get analysis data for %s: %s", analysis_id, str(e))
         return None
@@ -260,6 +263,9 @@ def _save_analysis_result(
     processing_time_seconds: float | None = None,
     video_id: str | None = None,
     quality_result: dict | None = None,
+    pose3d_data: dict | None = None,
+    keyframes_data: dict | None = None,
+    coaching_data: dict | None = None,
 ) -> None:
     """Save analysis results to the database.
 
@@ -295,6 +301,9 @@ def _save_analysis_result(
 
         if existing:
             existing.biomechanics_data = biomechanics_data
+            existing.pose3d_data = pose3d_data
+            existing.keyframes_data = keyframes_data
+            existing.coaching_data = coaching_data
             existing.swing_phases_data = swing_phases_data
             existing.evaluations_data = evaluations_data
             existing.improvements_data = improvements_data
@@ -305,6 +314,9 @@ def _save_analysis_result(
             result = AnalysisResultTable(
                 analysis_id=uuid.UUID(analysis_id),
                 biomechanics_data=biomechanics_data,
+                pose3d_data=pose3d_data,
+                keyframes_data=keyframes_data,
+                coaching_data=coaching_data,
                 swing_phases_data=swing_phases_data,
                 evaluations_data=evaluations_data,
                 improvements_data=improvements_data,
@@ -566,7 +578,7 @@ def analyze_swing_task(self, analysis_id: str) -> dict[str, Any]:
 
         # ---- Step 1: Preprocess Video ----
         preprocessing_result = _run_preprocessing(
-            analysis_id, video_file_key, flip_horizontal=flip_horizontal
+            analysis_id, video_file_key, flip_horizontal=flip_horizontal, retain_source=True
         )
         preprocessing_result["analysis_coordinate_system"] = analysis_coordinate_system
         preprocessing_result["canonical_batting_direction"] = "right"
@@ -638,6 +650,11 @@ def analyze_swing_task(self, analysis_id: str) -> dict[str, Any]:
             swing_phases_result, preprocessing_result, pose_result, bat_result
         )
 
+        artifacts = _coaching_artifacts(
+            analysis_id, preprocessing_result, pose_result, swing_phases_result,
+            biomechanics_result, user_profile or {},
+        )
+
         # ---- Complete ----
         processing_time = time.time() - start_time
 
@@ -655,6 +672,7 @@ def analyze_swing_task(self, analysis_id: str) -> dict[str, Any]:
             processing_time_seconds=processing_time,
             video_id=analysis_data.get("video_id"),
             quality_result=preprocessing_result.get("quality_result"),
+            **artifacts,
         )
 
         _update_analysis_status(
@@ -731,6 +749,8 @@ def analyze_swing_task(self, analysis_id: str) -> dict[str, Any]:
         if temp_dir and os.path.isdir(temp_dir):
             try:
                 shutil.rmtree(temp_dir)
+            except SoftTimeLimitExceeded:
+                raise
             except Exception:
                 logger.warning("Failed to clean up temp dir: %s", temp_dir)
 
@@ -740,9 +760,73 @@ def analyze_swing_task(self, analysis_id: str) -> dict[str, Any]:
 # ============================================================================
 
 
+def _coaching_artifacts(analysis_id, video, pose_result, phases, biomechanics, profile):
+    """Optional stages use source indices, leaving legacy analysis coordinates untouched."""
+    from app.core.config import settings
+    from app.pipeline.pose3d import Pose3DService
+    from app.services.coaching_llm import CoachingLLMService, unavailable, update_store
+    from app.services.evidence_pack import build_evidence_pack
+    from app.services.keyframe_extractor import KeyframeExtractor
+
+    source = video.get("source_frame_indices")
+    fps = video.get("original_fps") or video.get("fps")
+    path = video.get("video_path")
+    indices = []
+    try:
+        poses = _deserialize_pose_sequence(pose_result.get("pose_sequence") or [])
+        bounds = _isolated_swing_window_bounds(phases.get("swing_window"))
+        if bounds:
+            poses = [p for p in poses if bounds[0] <= p.frame_index <= bounds[1]]
+        indices = [p.frame_index for p in poses]
+        if source is not None:
+            for pose in poses:
+                pose.frame_index = int(source[pose.frame_index])
+        pose3d = Pose3DService().lift(
+            poses, video_path=path, fps=fps, frame_width=video.get("video_width"),
+            frame_height=video.get("video_height"),
+            batting_direction=profile.get("batting_direction", "right"),
+        ).model_dump(mode="json")
+    except SoftTimeLimitExceeded:
+        raise
+    except Exception:
+        pose3d = {"status": "unavailable", "reason": "pose3d_failed"}
+
+    try:
+        if len(indices) < 4 and video.get("frame_count"):
+            indices = range(video.get("frame_count") or 0)
+            bounds = _isolated_swing_window_bounds(phases.get("swing_window"))
+            if bounds:
+                indices = indices[bounds[0]:bounds[1] + 1]
+        keys, images = KeyframeExtractor().extract_and_upload(
+            analysis_id, path, indices=indices, phases=phases.get("phases") or {},
+            fps=fps, source_indices=source, impact_frame=biomechanics.get("impact_frame"),
+        )
+    except SoftTimeLimitExceeded:
+        raise
+    except Exception:
+        keys = {"status": "unavailable", "reason": "keyframe_extraction_failed", "items": []}
+        images = []
+
+    language = settings.coaching_default_language
+    pack = {}
+    try:
+        pack = build_evidence_pack(profile, video, phases, biomechanics, pose3d, keys)
+        report = CoachingLLMService().generate(pack, language, images)
+    except SoftTimeLimitExceeded:
+        raise
+    except Exception:
+        report = unavailable(language, "llm_error" if pack else "evidence_unavailable")
+    return {
+        "pose3d_data": pose3d,
+        "keyframes_data": keys,
+        "coaching_data": update_store(pack, report),
+    }
+
+
 def _run_preprocessing(
     analysis_id: str, video_file_key: str | None,
     flip_horizontal: bool = False,
+    retain_source: bool = False,
 ) -> dict[str, Any]:
     """Run video preprocessing step.
 
@@ -833,8 +917,11 @@ def _run_preprocessing(
         quality_checker = VideoQualityChecker()
         quality_result = quality_checker.check_quality(temp_video_path)
 
-        # Clean up temp video file
-        os.unlink(temp_video_path)
+        # The orchestrator owns frames_dir and removes it on every exit path.
+        if retain_source:
+            temp_video_path = shutil.move(temp_video_path, os.path.join(frames_dir, "source.mp4"))
+        else:
+            os.unlink(temp_video_path)
 
         return {
             "analysis_id": analysis_id,
@@ -951,6 +1038,8 @@ def _infer_pose_backend(
                 results.append(
                     estimator.process_frame(frame, frame_index=frame_index)
                 )
+            except SoftTimeLimitExceeded:
+                raise
             except Exception:
                 failures += 1
                 logger.warning(
@@ -960,6 +1049,8 @@ def _infer_pose_backend(
                     exc_info=True,
                 )
                 results.append(_empty_pose_result(frame_index))
+    except SoftTimeLimitExceeded:
+        raise
     except Exception:
         failures = len(frames)
         logger.warning(
@@ -1128,6 +1219,8 @@ def _run_pose_estimation(
             "status": "completed",
         }
 
+    except SoftTimeLimitExceeded:
+        raise
     except Exception as e:
         logger.warning(
             "Pose estimation partially failed for analysis_id=%s: %s",
@@ -1191,6 +1284,8 @@ def _run_wrist_bat_estimation(
             "method": "wrist_estimation",
         }
 
+    except SoftTimeLimitExceeded:
+        raise
     except Exception as e:
         logger.warning(
             "Wrist bat estimation failed for analysis_id=%s: %s",
@@ -1272,6 +1367,8 @@ def _run_pose_constrained_bat_tracking(
             "fallback_method": wrist_bat_result.get("method", "wrist_estimation"),
         }
 
+    except SoftTimeLimitExceeded:
+        raise
     except Exception as e:
         logger.warning(
             "Pose-constrained bat tracking failed for analysis_id=%s: %s",
@@ -1919,6 +2016,8 @@ def _run_swing_classification(
             "status": "completed",
         }
 
+    except SoftTimeLimitExceeded:
+        raise
     except Exception as e:
         logger.warning(
             "Swing classification partially failed for analysis_id=%s: %s",
@@ -2201,6 +2300,8 @@ def _run_biomechanics_analysis(
         serialized["status"] = "completed"
         return serialized
 
+    except SoftTimeLimitExceeded:
+        raise
     except Exception as e:
         logger.warning(
             "Biomechanics analysis partially failed for analysis_id=%s: %s",
@@ -2209,7 +2310,7 @@ def _run_biomechanics_analysis(
         )
         unmeasurable_metrics.append({
             "metric_name": "all",
-            "reason": str(e),
+            "reason": "Biomechanics analysis failed",
         })
         return {
             "analysis_id": analysis_id,
@@ -2390,6 +2491,8 @@ def _run_swing_evaluation(
             "status": "completed",
         }
 
+    except SoftTimeLimitExceeded:
+        raise
     except Exception as e:
         logger.warning(
             "Swing evaluation partially failed for analysis_id=%s: %s",
@@ -2496,6 +2599,8 @@ def _run_report_generation(
                     overlay_video_key = renderer._upload_to_s3(
                         temp_overlay_path, s3_client
                     )
+                except SoftTimeLimitExceeded:
+                    raise
                 except Exception as upload_err:
                     logger.warning(
                         "Failed to upload overlay video: %s", str(upload_err)
@@ -2546,6 +2651,8 @@ def _run_report_generation(
             "status": "completed",
         }
 
+    except SoftTimeLimitExceeded:
+        raise
     except Exception as e:
         logger.warning(
             "Report generation partially failed for analysis_id=%s: %s",

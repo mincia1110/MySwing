@@ -1,0 +1,112 @@
+.coaching {
+  background: white;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  padding: clamp(14px, 3vw, 24px);
+  color: #0f172a;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.coaching header,
+.coaching footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.coaching h3,
+.coaching h4,
+.coaching h5,
+.coaching p {
+  margin: 0;
+}
+.coaching h3 {
+  font-size: 20px;
+}
+.coaching h4 {
+  font-size: 17px;
+  margin: 18px 0 8px;
+}
+.coaching h5 {
+  font-size: 16px;
+}
+.coaching p,
+.coaching footer {
+  margin-top: 8px;
+}
+.coaching small,
+.coaching button {
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12px;
+}
+.coaching button {
+  border: 1px solid #99d6cf;
+  cursor: pointer;
+  background: #f0fdfa;
+  color: #115e59;
+  font-weight: 600;
+  min-height: 32px;
+}
+.coaching header button {
+  margin-left: auto;
+  background: #0f766e;
+  color: white;
+  padding: 8px 14px;
+  border: 0;
+}
+.coaching button:hover {
+  background: #134e4a;
+  color: white;
+}
+.coaching button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.coaching .coaching__summary {
+  font-size: 16px;
+  padding: 14px;
+  background: #f0fdfa;
+  border-left: 4px solid #0d9488;
+  margin-top: 16px;
+}
+.coaching__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+}
+.coaching article {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px;
+}
+.coaching .coaching__priority {
+  background: #f8fafc;
+}
+.coaching__priority span {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: #0f172a;
+  color: white;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.coaching__cue {
+  color: #115e59;
+}
+.coaching aside,
+.coaching [role="alert"] {
+  background: #fffbeb;
+  color: #854d0e;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+.coaching aside p:first-child {
+  margin: 0;
+}
